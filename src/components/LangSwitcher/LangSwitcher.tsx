@@ -1,89 +1,76 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router";
-import { useTranslation } from "react-i18next";
+import { useEffect, useRef } from "react";
+import { Link, useLocation } from "react-router";
 import { supportedLanguages, type Locale } from "~/i18n/config";
-import { Icon } from "../Icon/Icon";
-import { Flag } from "./Flag";
-import { event } from "~/lib/analytics";
+import { localizedPath } from "~/i18n/route";
+import { useRouteLocale } from "~/i18n/useRouteLocale";
+import { useT } from "~/i18n/useT";
+import { rememberLocale } from "./rememberLocale";
 import styles from "./LangSwitcher.module.css";
 
-const NATIVE: Record<Locale, string> = {
-  en: "English",
-  uk: "Українська",
-  pl: "Polski",
-};
-
-function pathForLocale(locale: Locale): string {
-  return locale === "en" ? "/" : `/${locale}`;
-}
+const CODES: Record<Locale, string> = { en: "EN", uk: "UA", pl: "PL" };
 
 export function LangSwitcher() {
-  const [open, setOpen] = useState(false);
-  const { i18n, t } = useTranslation();
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const navigate = useNavigate();
-
-  const current = (i18n.language as Locale) || "en";
+  const { t } = useT();
+  const current = useRouteLocale();
+  const { pathname } = useLocation();
+  const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    function onDocClick(e: MouseEvent) {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
+    function onClick(e: MouseEvent) {
+      const menu = ref.current;
+      if (menu && !menu.contains(e.target as Node)) menu.open = false;
     }
-    document.addEventListener("mousedown", onDocClick);
-    return () => document.removeEventListener("mousedown", onDocClick);
-  }, [open]);
-
-  function selectLocale(locale: Locale, e: React.MouseEvent) {
-    e.preventDefault();
-    try {
-      localStorage.setItem("miia.lang", locale);
-    } catch {
-      // storage unavailable — ignore
+    function onKeyDown(e: KeyboardEvent) {
+      const menu = ref.current;
+      if (e.key !== "Escape" || !menu?.open) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
     }
-    event("lang_switch", { to: locale });
-    setOpen(false);
-    navigate(pathForLocale(locale));
-  }
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   return (
-    <div className={styles.wrap} ref={wrapRef}>
-      <button
-        type="button"
-        className={`${styles.button}${open ? ` ${styles.buttonOpen}` : ""}`}
-        onClick={() => setOpen((v) => !v)}
-        aria-haspopup="true"
-        aria-expanded={open}
-      >
-        <Icon name="globe" />
-        <span className={styles.label}>{current.toUpperCase()}</span>
-        <span className={`${styles.chevron}${open ? ` ${styles.chevronOpen}` : ""}`}>
-          <Icon name="chevronDown" />
-        </span>
-      </button>
-      <div className={styles.menu} data-open={open} role="menu">
-        {supportedLanguages.map((loc) => (
-          <a
-            key={loc}
-            href={pathForLocale(loc)}
-            className={styles.item}
-            data-active={loc === current}
-            onClick={(e) => selectLocale(loc, e)}
-            role="menuitem"
-          >
-            <Flag locale={loc} />
-            <span className={styles.itemMain}>
-              <span className={styles.itemNative}>{NATIVE[loc]}</span>
-              <span className={styles.itemEnglish}>{t(`lang.${loc}`)}</span>
-            </span>
-            <span className={styles.check}>
-              <Icon name="checkmark" />
-            </span>
-          </a>
+    <details className={styles.lang} ref={ref}>
+      <summary>
+        <span className="vh">{t("nav.language")}: </span>
+        <span>{CODES[current]}</span>
+        <svg
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M1.5 1.5 6 6l4.5-4.5" />
+        </svg>
+      </summary>
+      <ul>
+        {supportedLanguages.map((locale) => (
+          <li key={locale}>
+            <Link
+              to={localizedPath(pathname, locale)}
+              lang={locale}
+              hrefLang={locale}
+              aria-current={locale === current ? "true" : undefined}
+              onClick={() => {
+                rememberLocale(locale);
+                if (ref.current) ref.current.open = false;
+              }}
+            >
+              {t(`lang.${locale}`)}
+            </Link>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </details>
   );
 }

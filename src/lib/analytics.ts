@@ -11,6 +11,8 @@ export function initAnalytics() {
   if (initialized) return;
   const id = import.meta.env.VITE_GA_MEASUREMENT_ID;
   if (!id) return;
+  // The payment page's address carries a checkout_id; nothing about it goes to Google.
+  if (/\/success-url\/?$/.test(window.location.pathname)) return;
 
   const script = document.createElement("script");
   script.async = true;

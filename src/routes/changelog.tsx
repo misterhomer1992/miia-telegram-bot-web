@@ -1,55 +1,43 @@
-import { useMatches } from "react-router";
 import { setupI18n } from "~/i18n/config";
-import { localeFromRouteId } from "~/i18n/route";
 import { pageMeta } from "~/i18n/pageMeta";
+import { useRouteLocale } from "~/i18n/useRouteLocale";
 import { useT } from "~/i18n/useT";
+import { cx } from "~/lib/cx";
 import { PageLayout } from "~/sections/PageLayout/PageLayout";
+import layout from "~/sections/PageLayout/PageLayout.module.css";
+import styles from "./changelog.module.css";
 
 export const meta = pageMeta("changelog");
 
-type Entry = { date: string; title: string; body: string };
+type Entry = { date: string; dateLabel: string; title: string; body: string; items: string[] };
 
 export default function Changelog() {
-  const matches = useMatches();
-  const locale = localeFromRouteId(matches[matches.length - 1]?.id ?? "");
-  setupI18n(locale);
+  setupI18n(useRouteLocale());
 
   const { t } = useT();
   const entries = t("pages.changelog.entries", { returnObjects: true }) as Entry[];
   return (
-    <PageLayout
-      locale={locale}
-      title={t("pages.changelog.title")}
-      lede={t("pages.changelog.lede")}
-    >
-      {entries.map((entry, i) => (
-        <article key={i}>
-          <div
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontSize: 12,
-              letterSpacing: "0.06em",
-              color: "var(--text-3)",
-              marginBottom: 6,
-            }}
-          >
-            {entry.date}
-          </div>
-          <h2
-            style={{
-              fontFamily: "Space Grotesk, sans-serif",
-              fontSize: 22,
-              fontWeight: 500,
-              margin: "0 0 8px",
-            }}
-          >
-            {entry.title}
-          </h2>
-          <p style={{ fontSize: 16, color: "var(--text-2)", lineHeight: 1.6, margin: 0 }}>
-            {entry.body}
-          </p>
-        </article>
-      ))}
+    <PageLayout title={t("pages.changelog.title")} lede={t("pages.changelog.lede")} prop="parrot">
+      <ol className={cx(styles, "wrap log")}>
+        {entries.map((entry) => (
+          <li className={styles.entry} key={entry.date}>
+            <time className={styles.when} dateTime={entry.date}>
+              {entry.dateLabel}
+            </time>
+            <div className={`${layout.prose} ${styles.body}`}>
+              <h2>{entry.title}</h2>
+              <p>{entry.body}</p>
+              {entry.items.length > 0 ? (
+                <ul className="dots">
+                  {entry.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </li>
+        ))}
+      </ol>
     </PageLayout>
   );
 }

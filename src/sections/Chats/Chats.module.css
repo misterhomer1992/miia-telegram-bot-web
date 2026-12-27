@@ -1,0 +1,11 @@
+.chats-grid{display:grid;gap:44px clamp(48px,7vw,112px)}
+.chats h2+p{margin-top:20px}
+.chats p+p{margin-top:16px}
+.chats-text p{max-width:34em}
+.topics{margin-top:14px;padding:10px;border-radius:5px var(--r-l) var(--r-l) var(--r-l);background:var(--sheet);color:var(--sheet-ink)}
+.topics li{display:grid;grid-template-columns:52px 1fr;gap:0 16px;align-items:center;padding:13px 14px}
+.topics li+li{border-top:1.500px solid #17332a14}
+.topics .em{grid-row:1/span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#cfe3b4;font-size:1.5rem}
+.topics b{font:800 1.1875rem/1.25 var(--font-display)}
+.topics span:last-child{color:var(--sheet-2)}
+@media (min-width:960px){.chats-grid{grid-template-columns:1fr 1fr;align-items:center}}

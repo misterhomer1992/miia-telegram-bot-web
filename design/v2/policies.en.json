@@ -1,0 +1,352 @@
+{
+  "privacy": {
+    "title": "Privacy Policy",
+    "metaDescription": "What the Miia Telegram bot and website collect, which companies process it, how long it is kept and how to have it deleted.",
+    "lede": "What Miia stores about you, which companies see it, and how to have it deleted.",
+    "updated": "Last updated: December 27, 2026",
+    "sections": [
+      {
+        "id": "scope",
+        "heading": "What this policy covers",
+        "body": [
+          "This policy explains what Miia collects when you use the Telegram bot ([@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot)) or this website, why, and how to have it deleted.",
+          "Miia is made and run by Marius Chik, an independent developer. For anything about your data, write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) or to [@mariuschik](https://t.me/mariuschik) on Telegram."
+        ]
+      },
+      {
+        "id": "bot-data",
+        "heading": "What we collect in the bot",
+        "body": [
+          "There is no separate Miia account: Telegram tells the bot who is writing. Your photos, voice messages and files stay in your Telegram chat. The bot fetches a file from Telegram when it needs it and does not keep its own copy, except for large documents, as described below.",
+          "If you forward someone else's voice message, the bot stores its text and the sender's name as Telegram shows it. Only send material about other people that you have the right to share, and do not send passwords or card numbers.",
+          "Our technical logs record events and errors with your Telegram user ID. An error entry can contain a fragment of a message or of a reply.",
+          "To answer you and remember the conversation, we store:"
+        ],
+        "list": [
+          "your Telegram user ID, username, first and last name, language and bot settings;",
+          "the \"About me\" text, if you write one;",
+          "your conversations: what you write, the text of your voice messages, Miia's replies (including the text of PDF files it makes) and the instructions of chats you create. Older parts of a long conversation are replaced by a short summary;",
+          "references to photos and YouTube videos in a chat, and the descriptions from which Miia made pictures, stickers, clips and songs;",
+          "documents: the name and a reference to the file. A small document is read from Telegram again when it is needed. A large one is copied to Google's document search and stays there until you clear the chat;",
+          "how much you use: counts of text, pictures, clips and songs by day and by AI model, and your credit balance."
+        ]
+      },
+      {
+        "id": "use",
+        "heading": "What we use it for",
+        "body": [
+          "We use this data to answer you, to remember the conversation, to count credits and to find and fix problems. We do not sell it, we do not show ads, and we do not train AI models on your conversations.",
+          "On our side, stored conversations can be read only by the developer who runs Miia, and only to keep the service working or to help you when you ask."
+        ]
+      },
+      {
+        "id": "purchases",
+        "heading": "Purchases",
+        "body": [
+          "Payments are handled by Polar (polar.sh), the merchant of record, through Stripe. You pay on Polar's page, and Polar collects your email address, billing details and payment method there. We never see or store your card details.",
+          "To connect a payment with your bot, we send Polar your Telegram user ID and the plan or pack you chose. We keep your plan, its dates and status, and a record of each payment: the order number, date, amount and credits. As the supplier we can also see your order in Polar, with the email address and billing details you gave there. If a payment notice from Polar cannot be processed automatically, we keep a copy of it so that we can fix the problem."
+        ]
+      },
+      {
+        "id": "website",
+        "heading": "Website: cookies, analytics and your browser",
+        "body": [
+          "The website uses Google Analytics to count visits and a few actions, such as opening the bot or switching the language or theme. Google Analytics uses cookies and similar identifiers and receives technical data such as your browser, device and approximate location. We do not send it your name, email address, Telegram account or anything you write to the bot. You can block analytics cookies in your browser or use [Google's opt-out add-on](https://tools.google.com/dlpage/gaoptout); the website works without them.",
+          "The website keeps your language and theme choice in your browser. It has no sign-up. If you email us, we keep your address and your message."
+        ]
+      },
+      {
+        "id": "sharing",
+        "heading": "Who else handles your data",
+        "body": [
+          "Miia runs on the services of the companies listed below. Which AI company gets a message depends on what you ask for. It receives what the task needs: your message, the recent conversation and the summary of its older part, your \"About me\" text, and the photos, documents or links the task is about.",
+          "We do not add your name or username to requests to AI companies. They do see whatever you write or send, and the sender's name on a voice message you forward. Chat requests to OpenAI and xAI also carry a technical key that contains your Telegram user ID.",
+          "Each company handles data under its own terms and privacy policy and may keep requests for a limited time, for example to detect abuse. Their servers may be outside your country, including in the United States."
+        ],
+        "list": [
+          "Telegram delivers your messages and stores your chats and files ([privacy policy](https://telegram.org/privacy)).",
+          "Google hosts the bot, its database and this website, and provides Gemini and other models for chat, pictures, songs, speech, photos, documents, links and YouTube videos. It also provides Google Analytics on the website ([privacy policy](https://policies.google.com/privacy)).",
+          "OpenAI provides models for some chats and for small checks that work out what a message asks for ([privacy policy](https://openai.com/policies/privacy-policy/)).",
+          "xAI makes video clips: it receives the picture and the description of the motion. It may also answer in some older chats ([privacy policy](https://x.ai/legal/privacy-policy)).",
+          "TypeSafe recognises commands in short messages: it receives the message and, for context, a few recent lines of the conversation ([privacy policy](https://typesafe.ai/legal/privacy-policy)).",
+          "Polar ([privacy policy](https://polar.sh/legal/privacy-policy)) and Stripe ([privacy policy](https://stripe.com/privacy)) handle payments.",
+          "Atomic Mail hosts our support mailbox."
+        ]
+      },
+      {
+        "id": "retention",
+        "heading": "How long we keep it",
+        "body": [
+          "Conversations are kept until you clear them or ask us to delete them. Your profile, usage counts and payment records are kept until you ask us to delete them, and emails until you ask us to remove them. Technical logs are kept for a limited time and then deleted automatically.",
+          "Google keeps the requests and results for songs and voice replies for up to 55 days. This is what lets Miia change a song it has already made. Polar keeps its own records of your orders under its own policy."
+        ]
+      },
+      {
+        "id": "deletion",
+        "heading": "Deleting your data",
+        "body": [
+          "In the bot, send /clear in a chat. This deletes that chat's messages, summary and attachments from our database, and the copies of its documents in Google's document search. It works for one chat at a time. The messages you see in Telegram stay there until you delete them in Telegram.",
+          "To remove a chat you created, send /clear in it first and then ask Miia to delete the chat.",
+          "To delete everything we hold about you, write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) or to [@mariuschik](https://t.me/mariuschik) on Telegram and give your Telegram username so that we can find your data. We will delete it within 30 days. If you have a subscription, cancel it first: deleting your data does not stop payments, and unused credits are deleted too."
+        ]
+      },
+      {
+        "id": "rights",
+        "heading": "Your rights",
+        "body": [
+          "Depending on where you live, you may have the right to see the data we hold about you, to correct or delete it, to receive a copy, to object to how it is used and to complain to your data protection authority. To use any of these rights, write to us."
+        ]
+      },
+      {
+        "id": "children",
+        "heading": "Children",
+        "body": [
+          "Miia is for adults. You must be at least 18 years old to use it. We do not knowingly collect personal data from anyone under 18. If you believe a child has used Miia, write to us and we will delete the data."
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Changes to this policy",
+        "body": [
+          "When we change this policy, we publish the new version on this page and update the date at the top."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "metaDescription": "The rules for using Miia: credits, plans and packs, payments through Polar, acceptable use and the limits of AI output.",
+    "lede": "The rules for using Miia, what the plans include and how payments work.",
+    "updated": "Last updated: December 27, 2026",
+    "sections": [
+      {
+        "id": "acceptance",
+        "heading": "Acceptance of these terms",
+        "body": [
+          "By using the Miia bot or this website, you agree to these Terms of Use. If you do not agree, please do not use Miia. How we handle your data is described in the [Privacy Policy](/privacy)."
+        ]
+      },
+      {
+        "id": "service",
+        "heading": "What Miia is",
+        "body": [
+          "Miia is a general-purpose AI assistant that works inside Telegram: [@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot). It is made and run by Marius Chik, an independent developer.",
+          "Miia chats by text and voice, searches the web, and answers questions about photos, documents, links and YouTube videos you send. On request it makes and edits pictures, turns a picture into a 6-second clip with sound, and makes songs, stickers and PDF files. Miia reads YouTube videos by their link to answer questions about them; it does not download them or send you the video files.",
+          "Miia is a tool for everyday tasks. It is not a companionship or dating service and does not replace professional advice."
+        ]
+      },
+      {
+        "id": "eligibility",
+        "heading": "Who may use Miia",
+        "body": [
+          "You must be at least 18 years old, or older if the law where you live requires it. You need a Telegram account and are responsible for keeping it secure: anyone with access to it can use your credits."
+        ]
+      },
+      {
+        "id": "credits",
+        "heading": "Credits",
+        "body": [
+          "Miia counts usage in credits. A reply costs more when the conversation or the answer is longer; pictures, songs and clips cost more than text. The bot shows approximate prices under \"What can you do?\". Credits only measure usage inside Miia: they are not money and cannot be withdrawn or transferred.",
+          "If Miia refuses or fails to make a picture, song or clip, you are not charged for that picture, song or clip. Reading your request may still use a small number of credits. If a clip was charged but the video service never returns it, or Telegram refuses to deliver it, the credits are returned automatically."
+        ]
+      },
+      {
+        "id": "plans",
+        "heading": "Plans and packs",
+        "body": [
+          "Plan credits are for one monthly period and do not carry over to the next. Credits from the credit pack carry over. Video credits pay only for clips and never expire. With a subscription, a clip is paid from video credits first and from plan credits when there are none.",
+          "Prices are in US dollars. Any tax that applies is shown at checkout."
+        ],
+        "list": [
+          "Free: 250,000 credits to start, then 8,300 credits a day until the free balance is back at 250,000. One free video clip.",
+          "Basic: $5 a month, 2,000,000 credits a month.",
+          "Intelligent: $8 a month, 4,000,000 credits a month.",
+          "Pro: $14 a month, 8,400,000 credits a month.",
+          "Credit pack: $3 once, 1,500,000 credits. Only for subscribers.",
+          "Video packs: 13 clips for $5, 34 clips for $12 or 58 clips for $20, paid once. For everyone, with or without a subscription."
+        ]
+      },
+      {
+        "id": "payments",
+        "heading": "Purchases and payments",
+        "body": [
+          "You choose a plan or pack in the bot and pay on a page run by Polar (polar.sh). Polar acts as merchant of record: it is the seller, charges you, and collects and pays the applicable taxes. Payments are processed through Stripe. We do not store payment card information.",
+          "By completing a purchase you also agree to Polar's [Buyer Terms](https://polar.sh/legal/checkout-buyer-terms) and [Privacy Policy](https://polar.sh/legal/privacy-policy). Your plan or credits are added in the bot automatically once Polar confirms the payment.",
+          "Refunds are described in the [Refund Policy](/refund)."
+        ]
+      },
+      {
+        "id": "subscriptions",
+        "heading": "Renewal, cancelling and changing a plan",
+        "body": [
+          "Basic, Intelligent and Pro are subscriptions. They renew automatically every month, and Polar charges your payment method at each renewal until you cancel.",
+          "You can cancel at any time in the bot: My Settings, then Subscription, then Deactivate. You can also ask Polar at [support@polar.sh](mailto:support@polar.sh). After you cancel you are not charged again, and the plan works until the end of the period you have paid for. Then unused plan credits expire, credits from packs stay, and you move to the free plan.",
+          "An upgrade starts at once: Polar charges the difference for the rest of the current period, and the credits for that part are added. A downgrade starts with the next period.",
+          "If a renewal payment fails, Polar tries again for about three weeks. During that time you keep your plan and the credits you have left, and the new period's credits arrive when the payment goes through. If it never does, the subscription ends."
+        ]
+      },
+      {
+        "id": "acceptable-use",
+        "heading": "Acceptable use",
+        "body": [
+          "The AI companies behind Miia can block unsafe requests, and a blocked request gets a notice instead of a result. Filters are not perfect, so these rules apply to everything you send and everything you make, whether or not a filter stops it.",
+          "You must not use Miia to:"
+        ],
+        "list": [
+          "make adult or sexual content of any kind, including sexual role-play, or anything that sexualises minors;",
+          "make deepfakes, swap faces, or show real people in false, intimate or degrading situations;",
+          "clone or imitate a real person's voice, or impersonate a person, company or organisation;",
+          "infringe copyright, trademarks or other rights, for example by copying songs, lyrics, characters, logos or an artist's work without permission;",
+          "deceive people: scams, spam, fake reviews, false claims, or AI-made content passed off as real;",
+          "harass, threaten or demean anyone, or promote violence, hatred or self-harm;",
+          "break the law or help others break it;",
+          "collect or expose other people's personal data, or send material you have no right to use;",
+          "get around safety filters, usage limits or the rules of the AI companies;",
+          "run automated or mass requests, use several accounts to collect free credits, resell access, or disrupt or break into the service."
+        ]
+      },
+      {
+        "id": "ai-output",
+        "heading": "AI output",
+        "body": [
+          "Replies, pictures, clips, songs and files are made by AI. They can be wrong, incomplete, out of date or similar to something that already exists. Check anything important before you rely on it.",
+          "Nothing Miia says is medical, legal or financial advice. Do not use it to make decisions about health, legal matters or money, or in an emergency.",
+          "You are responsible for what you ask for and for how you use the result. If you publish a picture, clip or song that people could take for real, say that it was made with AI."
+        ]
+      },
+      {
+        "id": "third-parties",
+        "heading": "Third-party services",
+        "body": [
+          "Miia depends on Telegram, Google, OpenAI, xAI, TypeSafe and Polar. Your use of Telegram and Polar is also covered by their own terms. Miia is an independent product and is not affiliated with or endorsed by these companies.",
+          "We do not control these services. If one of them changes, stops or refuses a request, part of Miia may change or stop working."
+        ]
+      },
+      {
+        "id": "availability",
+        "heading": "Changes to the service and prices",
+        "body": [
+          "We may add, change or remove features, AI models and limits, change prices and what a plan includes, or discontinue the service. We aim to give reasonable notice of any significant change.",
+          "A price change does not affect a period you have already paid for. If the price of your subscription goes up, Polar tells you in advance, and you can cancel before the new price applies."
+        ]
+      },
+      {
+        "id": "suspension",
+        "heading": "Suspension",
+        "body": [
+          "We may limit, suspend or end access for anyone who breaks these terms or misuses the service. If you think this happened by mistake, write to us."
+        ]
+      },
+      {
+        "id": "disclaimer",
+        "heading": "Disclaimer",
+        "body": [
+          "The service is provided \"as is\", without warranties of any kind, whether express or implied. We do not guarantee that it will be uninterrupted, secure or error-free, or that a result will suit your purpose."
+        ]
+      },
+      {
+        "id": "liability",
+        "heading": "Limitation of liability",
+        "body": [
+          "To the maximum extent permitted by law, Miia and its developer are not liable for any indirect, incidental, special, consequential or punitive damages arising out of or relating to your use of the service."
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Changes to these terms",
+        "body": [
+          "We may update these Terms of Use from time to time. We publish the new version on this page and update the date at the top. If you keep using Miia after that, you accept the new version."
+        ]
+      },
+      {
+        "id": "contact",
+        "heading": "Contact",
+        "body": [
+          "Questions about these terms: [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) or [@mariuschik](https://t.me/mariuschik) on Telegram."
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "title": "Refund Policy",
+    "metaDescription": "How refunds work for Miia subscriptions, credit packs and video packs, how to cancel and how to ask for help with a payment.",
+    "lede": "When a payment for Miia can be refunded, how to cancel, and how to ask for help.",
+    "updated": "Last updated: December 27, 2026",
+    "sections": [
+      {
+        "id": "digital-service",
+        "heading": "What you are buying",
+        "body": [
+          "Miia sells a digital service: monthly subscriptions, a credit pack and video packs, all used inside the Telegram bot. Nothing physical is shipped. Prices and what each one includes are in the [Terms of Use](/terms). There is a free plan, so you can try Miia before you pay."
+        ]
+      },
+      {
+        "id": "purchases-final",
+        "heading": "Purchases are generally final",
+        "body": [
+          "Because the service is digital and credits are added as soon as the payment is confirmed, all purchases are generally final. However, our payment provider, Polar, may issue a refund at its own discretion within 60 days of purchase to prevent a chargeback."
+        ]
+      },
+      {
+        "id": "what-we-fix",
+        "heading": "What we put right",
+        "body": [
+          "Write to us if something went wrong with a payment. We will check the order and, depending on the case, add what is missing or refund the payment through Polar if:"
+        ],
+        "list": [
+          "you were charged twice for the same purchase;",
+          "you paid, but the plan, credits or video clips never arrived in the bot."
+        ]
+      },
+      {
+        "id": "failed-results",
+        "heading": "Results that failed",
+        "body": [
+          "If Miia refuses or fails to make a picture, song or clip, you are not charged for it. If a clip was charged but the video service never returns it, or Telegram refuses to deliver it, the credits go back to your balance automatically. These are credits in the bot, not a refund of money."
+        ]
+      },
+      {
+        "id": "cancelling",
+        "heading": "Cancelling a subscription",
+        "body": [
+          "You can cancel at any time in the bot: My Settings, then Subscription, then Deactivate. You can also ask Polar at [support@polar.sh](mailto:support@polar.sh). Cancelling stops the next renewal. It does not refund the current period: the plan works until the end of the period you have paid for."
+        ]
+      },
+      {
+        "id": "credits-after-refund",
+        "heading": "What a refund does to your credits",
+        "body": [
+          "A refund removes the credits that the payment added from your balance. After a partial refund, the matching share is removed. If you have already used some of them, your balance does not go below zero.",
+          "A refund does not always cancel the subscription. If you do not want it to renew, cancel it as well."
+        ]
+      },
+      {
+        "id": "disputes",
+        "heading": "Disputes and chargebacks",
+        "body": [
+          "If you have an issue with a purchase, contact us first. Payment disputes are handled by Polar. Chargebacks filed directly with your bank may incur additional fees."
+        ]
+      },
+      {
+        "id": "how-to-ask",
+        "heading": "How to ask",
+        "body": [
+          "Write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io). We aim to reply within two business days. Never send us your card number. Please include:"
+        ],
+        "list": [
+          "your Telegram username;",
+          "the order number from Polar's email, or the date and amount of the payment;",
+          "the email address you used at checkout;",
+          "what went wrong."
+        ]
+      },
+      {
+        "id": "merchant-of-record",
+        "heading": "Merchant of record",
+        "body": [
+          "Payments are processed by Polar (polar.sh), acting as merchant of record, through Stripe. Polar is the seller, collects and pays the applicable taxes, and makes any refund. By completing a purchase you also agree to Polar's [Buyer Terms](https://polar.sh/legal/checkout-buyer-terms) and [Privacy Policy](https://polar.sh/legal/privacy-policy)."
+        ]
+      }
+    ]
+  }
+}

@@ -1,14 +1,13 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
 
-const PAGES = ["contact", "changelog", "privacy", "terms", "data-security"] as const;
+const PAGES = ["contact", "changelog", "privacy", "terms", "refund"] as const;
 
 function pageRoutes() {
   return PAGES.flatMap((slug) => {
-    const id = slug.replace("-", "_");
     return [
-      route(slug, `routes/${slug}.tsx`, { id: `${id}-en` }),
-      route(`uk/${slug}`, `routes/${slug}.tsx`, { id: `${id}-uk` }),
-      route(`pl/${slug}`, `routes/${slug}.tsx`, { id: `${id}-pl` }),
+      route(slug, `routes/${slug}.tsx`, { id: `${slug}-en` }),
+      route(`uk/${slug}`, `routes/${slug}.tsx`, { id: `${slug}-uk` }),
+      route(`pl/${slug}`, `routes/${slug}.tsx`, { id: `${slug}-pl` }),
     ];
   });
 }

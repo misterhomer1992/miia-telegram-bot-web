@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "title": "Miia, an AI helper in Telegram",
+    "description": "Message Miia in Telegram in your own words. It answers questions, draws pictures, writes songs, makes short clips, stickers and PDF files. Free to start, plans from $5 a month."
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Miia, home page",
+    "skip": "Skip to the content",
+    "links": {
+      "what": "What it does",
+      "start": "How to start",
+      "prices": "Prices",
+      "questions": "Questions"
+    },
+    "language": "Language",
+    "toDark": "Switch to the dark theme",
+    "toLight": "Switch to the light theme",
+    "cta": "Open in Telegram",
+    "ctaShort": "Open"
+  },
+  "hero": {
+    "title": "Miia is an AI helper you message in Telegram",
+    "lede": "Write or say what you need, the way you'd ask a person. Miia answers questions, draws pictures, writes songs, makes stickers and PDF files, and reads what you send.",
+    "cta": "Open Miia in Telegram",
+    "note": "Free to start. There's no sign-up: press Start and write.",
+    "picture": "A drawing of a living room: a sideboard with a gramophone and a parrot, a dog in a blue armchair, a floor lamp, a window, a television and a fridge.",
+    "find": {
+      "intro": "Miia circles things on your photos. Try it on this picture:",
+      "legend": "Where is…",
+      "items": {
+        "collar": {
+          "ask": "the dog's collar?",
+          "answer": "On the dog, in the blue armchair. Send Miia any photo and ask where something is: the photo comes back with it circled."
+        },
+        "picture": {
+          "ask": "the lighthouse?",
+          "answer": "In the frame above the fridge. Miia draws a picture like this from one sentence, and edits the photos you send."
+        },
+        "clip": {
+          "ask": "the video clip?",
+          "answer": "On the television. It's the lighthouse picture again, moving: Miia turns one picture into a 6-second clip with sound."
+        },
+        "song": {
+          "ask": "the song?",
+          "answer": "On the gramophone. Say what the song is about or send your own lyrics, and it's ready in under a minute."
+        },
+        "sticker": {
+          "ask": "the sticker?",
+          "answer": "On the fridge door, the sleepy avocado. The stickers you ask for go into your own Telegram sticker pack."
+        },
+        "chart": {
+          "ask": "the chart?",
+          "answer": "On the fridge, under the magnet. Give Miia the numbers and it sends a PDF file with the chart inside."
+        },
+        "voice": {
+          "ask": "the parrot?",
+          "answer": "On the books. It repeats what it hears. Miia does something like it with voice messages: forward one and you get its text and the gist."
+        },
+        "book": {
+          "ask": "the thick book?",
+          "answer": "On the sideboard, on the left. You don't have to read all of it: send Miia a document, a link or a YouTube video and ask about it."
+        }
+      }
+    }
+  },
+  "makes": {
+    "title": "Ask for a picture, then keep going",
+    "lede": "You write a message, Miia sends the result back as a message. The next one can change it, move it or turn it into something else.",
+    "you": "You",
+    "picture": {
+      "ask": "draw a cosy lighthouse at sunset",
+      "alt": "A picture of a striped lighthouse on a rock at sunset, with a small house next to it.",
+      "buttons": [
+        { "icon": "🎬", "label": "Animate" },
+        { "icon": "🗑️", "label": "Delete result" }
+      ],
+      "title": "A picture",
+      "body": "From a description, or from a photo you send with a word on what to change. Miia can also combine up to 5 photos into one picture.",
+      "cost": "About 56,000 credits"
+    },
+    "clip": {
+      "ask": "let the light turn and the waves roll",
+      "alt": "The same lighthouse as a video clip: its light turns and the waves move.",
+      "duration": "0:06",
+      "title": "A video clip",
+      "body": "6 seconds, with sound. A clip always starts from one picture, yours or one Miia drew, and takes a few minutes.",
+      "cost": "About 190,000 credits. On the free plan your first clip is free."
+    },
+    "sticker": {
+      "ask": "make a sticker from this picture",
+      "alt": "The lighthouse as a sticker with a thick white outline.",
+      "button": { "icon": "🗑️", "label": "Remove" },
+      "title": "A sticker",
+      "body": "Cut out and added to your own sticker pack, ready to send to anyone in Telegram.",
+      "cost": "About 40,000 to 45,000 credits"
+    }
+  },
+  "song": {
+    "title": "A song about anything",
+    "body": "Say what it's about and how it should sound, or send your own lyrics. It can be sung or instrumental, and it's ready in under a minute.",
+    "ask": "write a jazz song about a cat who hates Mondays",
+    "track": "Not Before Noon",
+    "performer": "Miia",
+    "lyricsHeader": "Lyrics for \"Not Before Noon\"",
+    "lyrics": [
+      "The alarm went off at seven,",
+      "I pretended not to hear.",
+      "There's an inch of missing breakfast",
+      "and the weekend's nowhere near."
+    ],
+    "change": "make the chorus slower",
+    "changeNote": "The same song comes back with only that changed.",
+    "cost": "About 100,000 credits, and the same for each change"
+  },
+  "pdf": {
+    "title": "A PDF with your numbers in it",
+    "body": "Give Miia the figures, or ask it to save what you've just talked through. You get an A4 file with text, tables and charts.",
+    "ask": "pie chart: rent 500, food 300, fun 120",
+    "alt": "A page of a PDF file: a pie chart and a table of a monthly budget.",
+    "file": "Monthly budget.pdf",
+    "sheetTitle": "Monthly budget",
+    "columns": ["Item", "Amount", "Share"],
+    "rows": [
+      ["Rent", "500", "54%"],
+      ["Food", "300", "33%"],
+      ["Fun", "120", "13%"]
+    ],
+    "total": ["Total", "920", "100%"],
+    "cost": "Costs about as much as a long answer"
+  },
+  "reads": {
+    "title": "Send it what you've got",
+    "lede": "Miia looks, reads and listens, then answers your question about it.",
+    "ask": "where are my keys?",
+    "photoAlt": "A photo of a coat rack with a coat, a yellow scarf and a bag. The keys on the second hook are circled in red.",
+    "reply": "Your keys are on the second hook, next to the yellow scarf.",
+    "items": [
+      {
+        "title": "A photo",
+        "body": "Ask what's on it, what the small print says, or where something is. Miia circles it in red."
+      },
+      {
+        "title": "A document",
+        "body": "PDF, DOCX and similar files. Ask in plain words and get the answer from the text."
+      },
+      {
+        "title": "A link",
+        "body": "Miia opens the page and tells you what it says."
+      },
+      {
+        "title": "A YouTube link",
+        "body": "Get a summary, or ask about one part of the video."
+      },
+      {
+        "title": "A voice message",
+        "body": "Talk instead of typing. You can switch on spoken replies too."
+      },
+      {
+        "title": "Someone else's voice message",
+        "body": "Forward it and read it: you get the text and a short gist."
+      }
+    ]
+  },
+  "chats": {
+    "title": "Ask anything, and keep your topics apart",
+    "body": "Miia answers questions and searches the web. It picks the AI model for each conversation by itself, from OpenAI and Google. On a paid plan you can ask it to think harder, and it switches to a stronger one.",
+    "body2": "You can also have up to 10 chats of your own. Each is a separate topic in Telegram with its own instructions.",
+    "ask": "create a chat: English tutor",
+    "listLabel": "An example of topics in Telegram",
+    "topics": [
+      { "icon": "💬", "name": "Main", "note": "Anything at all" },
+      { "icon": "📚", "name": "English tutor", "note": "Correct my mistakes and explain them briefly" },
+      { "icon": "🍲", "name": "Dinners", "note": "Simple recipes for two, no mushrooms" },
+      { "icon": "🚆", "name": "Trip to Gdańsk", "note": "By train, small budget, one rainy-day plan" }
+    ]
+  },
+  "start": {
+    "title": "How to start",
+    "steps": [
+      {
+        "title": "Open the bot",
+        "body": "Telegram opens a chat with this picture and the name Miia AI."
+      },
+      {
+        "title": "Press Start",
+        "body": "Pick a language. There's no form, no email and no password."
+      },
+      {
+        "title": "Write your first message",
+        "body": "Nothing comes to mind? Tap \"💡 What can you do?\" and try an example."
+      }
+    ],
+    "avatarAlt": "Miia's profile picture in Telegram: a letter M made of yellow and white strips of paper on a dark teal circle",
+    "botName": "Miia AI",
+    "botHandle": "@miia_ai_assistant_bot"
+  },
+  "pricing": {
+    "title": "What it costs",
+    "lede": "Everything Miia does is paid for in credits. You get some for free, and you can stay on the free plan for as long as you like. Plans and packs are bought inside the bot, under 💳 Subscription.",
+    "jarsNote": "The jars are drawn to scale.",
+    "perMonth": "a month",
+    "plans": [
+      {
+        "id": "free",
+        "name": "Free",
+        "price": "$0",
+        "credits": "250,000 credits to start",
+        "more": "Then 8,300 more every day. Unused ones add up to 250,000 at most. One free video clip, once.",
+        "buys": "Enough for about 4 pictures or 2 songs"
+      },
+      {
+        "id": "basic",
+        "name": "Basic",
+        "price": "$5",
+        "credits": "2,000,000 credits a month",
+        "buys": "Enough for about 35 pictures, or 20 songs, or 10 clips"
+      },
+      {
+        "id": "intelligent",
+        "name": "Intelligent",
+        "price": "$8",
+        "credits": "4,000,000 credits a month",
+        "buys": "Enough for about 70 pictures, or 40 songs, or 21 clips"
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "price": "$14",
+        "credits": "8,400,000 credits a month",
+        "buys": "Enough for about 150 pictures, or 84 songs, or 44 clips"
+      }
+    ],
+    "terms": "Plans renew every month until you cancel. You can cancel at any time in the bot and keep the plan until the period you paid for ends. Unused plan credits don't carry over to the next period.",
+    "extrasTitle": "Extra packs, paid once",
+    "pack": {
+      "name": "Credit pack",
+      "price": "$3",
+      "amount": "1,500,000 credits",
+      "body": "For subscribers, when a plan runs out early. These credits do carry over."
+    },
+    "video": {
+      "name": "Video packs",
+      "body": "For everyone, the free plan included. Video credits never expire and pay only for clips.",
+      "packs": [
+        { "price": "$5", "clips": "13 clips" },
+        { "price": "$12", "clips": "34 clips" },
+        { "price": "$20", "clips": "58 clips" }
+      ]
+    },
+    "costsTitle": "What one thing takes",
+    "costsColumns": ["What you ask for", "Credits, about"],
+    "costs": [
+      ["A text reply", "a few hundred on the free plan, up to a few thousand on paid ones; more for long documents and videos, or when you ask it to think harder"],
+      ["A sticker", "40,000 to 45,000"],
+      ["A picture", "56,000"],
+      ["A song", "100,000"],
+      ["A 6-second clip", "190,000"]
+    ],
+    "payment": "Payments are handled by Polar (polar.sh), the merchant of record, so Polar is the seller on your receipt. Prices are in US dollars. Tax is added at checkout where it applies.",
+    "links": {
+      "terms": "Terms",
+      "refunds": "Refunds"
+    }
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "What can't Miia do?",
+        "a": "It doesn't make GIFs or animated stickers, edit your video or audio files, set reminders, make Word, Excel or PowerPoint files, or download YouTube videos. And like any AI it gets things wrong sometimes, so check what matters."
+      },
+      {
+        "q": "Is the free plan enough?",
+        "a": "For everyday questions, usually yes. The daily 8,300 credits cover several ordinary replies. If you save them all, they add up to a picture about once a week."
+      },
+      {
+        "q": "How do I cancel a plan?",
+        "a": "In the bot, open 👤 My Settings, then 💳 Subscription, and press 🛑 Deactivate. The plan works until the end of the period you've paid for, then you're back on the free one. Nothing more is charged."
+      },
+      {
+        "q": "Can I get a refund?",
+        "a": "Usually not: the credits are added as soon as you pay, so purchases are generally final. If you were charged twice, or what you paid for never arrived, write to miia.bot@atomicmail.io and it will be put right.",
+        "link": { "label": "Read about refunds", "to": "/refund" }
+      },
+      {
+        "q": "What happens to my data?",
+        "a": "Miia keeps your conversation so it can remember what you talked about. To answer, it sends your messages and files to the AI services that do the work, such as OpenAI, Google and xAI. You can clear a chat's history in the bot whenever you want.",
+        "link": { "label": "Read the privacy policy", "to": "/privacy" }
+      },
+      {
+        "q": "Who makes Miia?",
+        "a": "Marius Chik, an independent developer. You can write to him at miia.bot@atomicmail.io. Miia isn't affiliated with Telegram, OpenAI, Google or xAI."
+      }
+    ]
+  },
+  "closing": {
+    "question": "Where do I start?",
+    "cta": "Open Miia in Telegram",
+    "note": "You get 250,000 credits to try it with. No card needed."
+  },
+  "footer": {
+    "about": "Miia is an AI helper in Telegram, made and run by Marius Chik, an independent developer.",
+    "navLabel": "Pages",
+    "links": {
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "refunds": "Refunds",
+      "contact": "Contact",
+      "changelog": "Changelog"
+    },
+    "supportLabel": "Support",
+    "languageLabel": "Language",
+    "adults": "Miia is for adults, 18 and over. AI answers can be wrong and are not medical, legal or financial advice.",
+    "notAffiliated": "Miia is not affiliated with Telegram, OpenAI, Google or xAI.",
+    "copyright": "© 2026 Marius Chik"
+  },
+  "pages": {
+    "contents": "On this page",
+    "contact": {
+      "meta": {
+        "title": "Contact | Miia",
+        "description": "Write to the person who makes Miia: miia.bot@atomicmail.io or @mariuschik in Telegram."
+      },
+      "title": "Contact",
+      "lede": "A question, a problem, a refund, or a request to delete your data: write, and you'll reach Marius, who makes Miia. The aim is to answer within two business days.",
+      "emailLabel": "Email",
+      "telegramLabel": "Telegram",
+      "tipsTitle": "It helps to mention",
+      "tips": [
+        "your Telegram username, so your account can be found",
+        "for a payment, the order number and email address on your Polar receipt",
+        "what you asked Miia for, and what came back instead"
+      ],
+      "cta": "Write an email"
+    },
+    "changelog": {
+      "meta": {
+        "title": "Changelog | Miia",
+        "description": "What's new in Miia, month by month."
+      },
+      "title": "Changelog",
+      "lede": "What's new in Miia, month by month.",
+      "entries": [
+        {
+          "date": "2026-12",
+          "dateLabel": "December 2026",
+          "title": "Files, songs, stickers and a circle in the right place",
+          "body": "A big month. Everything below works in any chat with Miia.",
+          "items": [
+            "PDF files with tables and charts, made from your conversation or your numbers.",
+            "Stickers from a description or a photo, added to your own sticker pack.",
+            "Songs and instrumental tracks, from an idea or from your own lyrics. A finished song can be changed.",
+            "Video clips in any chat: 6 seconds with sound, made from one picture.",
+            "Ask where something is on a photo, and it comes back circled.",
+            "Pictures can be made and edited in every chat, not in a separate one.",
+            "Forward a voice message and get its text and a short gist.",
+            "On the free plan, 8,300 credits now arrive every day, up to 250,000."
+          ]
+        },
+        {
+          "date": "2026-05",
+          "dateLabel": "May 2026",
+          "title": "A new website",
+          "body": "The site was redesigned and now comes in three languages: English, Ukrainian and Polish.",
+          "items": []
+        }
+      ]
+    }
+  },
+  "success": {
+    "meta": {
+      "title": "Payment received | Miia",
+      "description": "Your payment went through. Go back to Miia in Telegram."
+    },
+    "title": "Thank you, the payment went through",
+    "body": "What you bought is on its way to the bot. Miia will write to you in Telegram as soon as your credits are added.",
+    "question": "Where are my credits?",
+    "answer": "In the bot, under 💳 Subscription.",
+    "cta": "Open Miia in Telegram",
+    "help": "Nothing after a few minutes? Write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) with the email address from your receipt.",
+    "close": "You can close this tab.",
+    "pictureAlt": "A full jar of credits on a shelf, circled in red."
+  },
+  "lang": {
+    "en": "English",
+    "uk": "Українська",
+    "pl": "Polski"
+  }
+}

@@ -1,0 +1,9 @@
+.reach{display:grid;gap:56px}
+.reach dt{color:var(--ink-2);font-weight:600}
+.reach dd{margin:2px 0 28px}
+.reach dd a{display:inline-block;padding:4px 0;font:800 clamp(1.5rem,.9rem + 2.6vw,2.75rem)/1.15 var(--font-display);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:var(--line);overflow-wrap:anywhere}
+.reach dd a:hover{text-decoration-color:currentColor}
+.reach :global(.btn){margin-top:4px}
+.tips{align-self:start;padding:26px 28px 30px;border-radius:var(--r-l);background:var(--paper-2)}
+.tips h2{font-size:1.5rem;margin-bottom:16px}
+@media (min-width:1000px){.reach{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px}}

@@ -1,74 +1,32 @@
-.page {
-  padding: 80px 0 96px;
+/* Top of every text page: the same wall, one thing from the room standing on the floor */
+.top{overflow:hidden}
+.top::after{content:"";display:block;height:62px;background:linear-gradient(var(--skirt) 0 16px,var(--floor) 16px 42px,var(--floor-lo) 42px 45px,var(--floor) 45px)}
+.top-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;padding-top:clamp(116px,12vw,176px)}
+.top-text{grid-column:1/-1}
+.top :global(.lede){margin-top:16px;color:var(--ink);max-width:36em}
+.updated{align-self:end;padding-block:28px 22px;font-size:var(--t-small);font-weight:600}
+.prop{position:relative;z-index:1;grid-column:2;align-self:end;margin:18px 0 -30px;width:auto;height:var(--ph);--ph:104px}
+.prop-book{--ph:56px;margin-bottom:-42px}
+.prop-jar{height:auto;--k:.62}
+.prop-keys{align-self:start;margin:26px 0 24px;--ph:84px}
+@media (min-width:800px){
+  .top-text{grid-column:1;padding-bottom:0}
+  .top-in>.updated{grid-column:1}
+  .prop{grid-row:1/3;--ph:200px;margin:0 clamp(0px,4vw,72px) -30px 0}
+  .prop-book{--ph:104px;margin-bottom:-54px}
+  .prop-jar{--k:1.1}
+  .prop-keys{--ph:172px;align-self:center;margin-bottom:40px}
 }
+.top-in.bare .top-text{padding-bottom:clamp(18px,4vw,52px)}
+@media (min-width:800px){.top-in.bare .prop{grid-row:1}}
 
-.head {
-  max-width: 720px;
-  margin-bottom: 40px;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: var(--text-3);
-  text-decoration: none;
-  margin-bottom: 28px;
-  transition: color 0.15s ease;
-}
-
-.back:hover {
-  color: var(--text);
-}
-
-.title {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(36px, 5vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  font-weight: 500;
-  margin: 0 0 18px;
-}
-
-.lede {
-  font-size: 18px;
-  color: var(--text-2);
-  line-height: 1.55;
-  margin: 0;
-}
-
-.body {
-  max-width: 720px;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.section h2 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 22px;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  font-weight: 500;
-  margin: 0 0 8px;
-  color: var(--text);
-}
-
-.section p {
-  font-size: 16px;
-  color: var(--text-2);
-  line-height: 1.6;
-  margin: 0;
-}
-
-@media (max-width: 760px) {
-  .page {
-    padding: 48px 0 64px;
-  }
-  .head {
-    margin-bottom: 32px;
-  }
-}
+/* Long text */
+.doc{padding-block:clamp(40px,6vw,88px) var(--section)}
+.prose{max-width:43rem;font-size:1.125rem;line-height:1.62}
+.prose section+section{margin-top:clamp(44px,4.4vw,60px)}
+.prose section{scroll-margin-top:32px}
+.prose h2{font-size:clamp(1.5rem,1.36rem + .6vw,1.875rem);line-height:1.14}
+.prose h2+*{margin-top:14px}
+.prose p+p,.prose p+ul{margin-top:16px}
+.prose a{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--line);overflow-wrap:anywhere}
+.prose a:hover{text-decoration-color:currentColor}

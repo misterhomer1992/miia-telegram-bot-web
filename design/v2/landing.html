@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="meta.title">Miia, an AI helper in Telegram</title>
+<meta name="description" content="Message Miia in Telegram in your own words. It answers questions, draws pictures, writes songs, makes short clips, stickers and PDF files. Free to start, plans from $5 a month.">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/commissioner-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('theme');var s=q||localStorage.getItem('miia.theme');document.documentElement.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>
+<style>
+/* Fonts: one family, Commissioner (SIL OFL 1.1), cut into a flared display weight and a plain text range. */
+@font-face{font-family:"Commissioner Display";src:url("fonts/commissioner-display-800-latin.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0100-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2248,U+2264,U+2265}
+@font-face{font-family:"Commissioner Display";src:url("fonts/commissioner-display-800-cyrillic.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+0400-045F,U+0490,U+0491,U+04B0,U+04B1,U+02BC,U+2116,U+20B4}
+@font-face{font-family:"Commissioner Text";src:url("fonts/commissioner-text-400-700-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0100-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2248,U+2264,U+2265}
+@font-face{font-family:"Commissioner Text";src:url("fonts/commissioner-text-400-700-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0400-045F,U+0490,U+0491,U+04B0,U+04B1,U+02BC,U+2116,U+20B4}
+
+:root{
+  --font-display:"Commissioner Display","Trebuchet MS",system-ui,sans-serif;
+  --font-text:"Commissioner Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --t-h1:clamp(2.375rem,1.45rem + 3.5vw,4.25rem);
+  --t-h2:clamp(2rem,1.4rem + 2.5vw,3.5rem);
+  --t-h3:clamp(1.5rem,1.3rem + .8vw,2rem);
+  --t-lede:clamp(1.125rem,1.06rem + .3vw,1.3125rem);
+  --t-body:1.125rem;
+  --t-small:1rem;
+
+  --gutter:clamp(20px,4.4vw,72px);
+  --wrap:1280px;
+  --section:clamp(72px,9vw,136px);
+  --r-s:10px; --r-m:18px; --r-l:28px;
+  --ease:cubic-bezier(.3,.7,.2,1);
+}
+/* Day */
+:root,[data-theme="light"]{
+  color-scheme:light;
+  --wall:#cfe3b4; --wall-lo:#c5dba7; --skirt:#f2f6ea;
+  --floor:#f6cf6d; --floor-lo:#e9bb4e;
+  --paper:#fcfdf9; --paper-2:#eef4e4;
+  --sky-ground:#cce8fc; --sun-ground:#f9dc8d;
+  --ink:#17332a; --ink-2:#435a50; --line:#17332a2b;
+  --on-ink:#f4f9ea;
+  --bubble:#17332a; --on-bubble:#f4f9ea;
+  --btn:#17332a; --on-btn:#ffffff; --btn-hover:#25503f;
+  --under:#17332a; --on-under:#dbe8cd; --on-under-2:#a9c0a4;
+  --ring:#e61e1e; --ring-case:#ffffff;
+  --sheet:#ffffff; --sheet-ink:#1f2a26; --sheet-2:#5b6a63;
+
+  --mark-2:#2f7f86; --mark-3:#22636a;
+  --num:#4b7dcb;
+  --a-sky:#9fdaff; --a-cloud:#ffffff; --a-hill:#7fb56f; --a-hill-2:#5f9b5b;
+  --a-curtain:#f3b9b4; --a-curtain-lo:#e79f9c;
+  --a-chair:#4b7dcb; --a-chair-lo:#3966ae; --a-chair-hi:#6b98de;
+  --a-wood:#c08347; --a-wood-lo:#9a6231; --a-wood-hi:#d79f62;
+  --a-white:#fbfdf6; --a-white-lo:#dfe8d8; --a-line:#17332a;
+  --a-dog:#e9b06a; --a-dog-lo:#a8692f; --a-dog-hi:#fbe6c4;
+  --a-brass:#f2bd3f; --a-brass-lo:#cf9423;
+  --a-leaf:#3f8c5a; --a-leaf-lo:#2b6b44; --a-teal:#2f7f86; --a-teal-lo:#22636a;
+  --a-dark:#23423a; --a-dark-hi:#3a5e53; --a-rug:#e98f6f; --a-rug-2:#fbe3b0;
+  --a-shade:#f9dc8d; --a-shade-lo:#e9bb4e;
+  --jar-glass:#ffffffb8; --jar-line:#17332a5c;
+  --lamp-glow:0;
+}
+/* Night: the same room with the lamp on */
+[data-theme="dark"]{
+  color-scheme:dark;
+  --wall:#20433d; --wall-lo:#1d3d38; --skirt:#35594f;
+  --floor:#8a5f2e; --floor-lo:#734c22;
+  --paper:#132a28; --paper-2:#1a3532;
+  --sky-ground:#1b3a56; --sun-ground:#5a441d;
+  --ink:#eef5df; --ink-2:#b4c8b4; --line:#eef5df2e;
+  --on-ink:#17332a;
+  --bubble:#eef5df; --on-bubble:#17332a;
+  --btn:#ffdc85; --on-btn:#17332a; --btn-hover:#ffe8ad;
+  --under:#0b1c1b; --on-under:#d5e3cb; --on-under-2:#92aa98;
+  --ring:#f5362f; --ring-case:#ffffff;
+  --sheet:#f1efe2; --sheet-ink:#1f2a26; --sheet-2:#5b6a63;
+
+  --mark-2:#ffdc85; --mark-3:#e3ab48;
+  --num:#7ba3de;
+  --a-sky:#16244d; --a-cloud:#2b3c6e; --a-hill:#1f4447; --a-hill-2:#17363a;
+  --a-curtain:#a8686f; --a-curtain-lo:#8c525c;
+  --a-chair:#3d68ad; --a-chair-lo:#2c4f8b; --a-chair-hi:#6f97d2;
+  --a-wood:#94602f; --a-wood-lo:#6f441e; --a-wood-hi:#b98146;
+  --a-white:#d9e2cc; --a-white-lo:#a7b9a6; --a-line:#0d211d;
+  --a-dog:#dba05a; --a-dog-lo:#8d5525; --a-dog-hi:#f3d6a8;
+  --a-brass:#e9b13a; --a-brass-lo:#b57f1c;
+  --a-leaf:#2f7550; --a-leaf-lo:#1f563a; --a-teal:#2a6d75; --a-teal-lo:#1d5158;
+  --a-dark:#0f2522; --a-dark-hi:#2d4d45; --a-rug:#b0644c; --a-rug-2:#d9b678;
+  --a-shade:#ffe9a6; --a-shade-lo:#ffd566;
+  --jar-glass:#ffffff24; --jar-line:#eef5df66;
+  --lamp-glow:1;
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.55 var(--font-text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:var(--t-h1);line-height:1}
+h2{font-size:var(--t-h2);line-height:1.04}
+h3{font-size:var(--t-h3);line-height:1.12}
+p{text-wrap:pretty}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--section)}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink-2);max-width:38em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--gutter);top:-80px;z-index:9;background:var(--btn);color:var(--on-btn);padding:12px 18px;border-radius:var(--r-s)}
+.skip:focus{top:12px}
+/* The focus ring is the page's red ring: red with a white line around it, so it shows on every ground. */
+:focus-visible{outline:3px solid var(--ring-case);outline-offset:3px;box-shadow:0 0 0 3px var(--ring);border-radius:var(--r-s)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:14px 28px;border-radius:var(--r-m);background:var(--btn);color:var(--on-btn);font:800 1.25rem/1.15 var(--font-display);text-decoration:none;text-align:center;transition:background-color .15s,transform .15s var(--ease)}
+.btn:hover{background:var(--btn-hover)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible{border-radius:var(--r-m)}
+.btn-small{min-height:46px;padding:10px 18px;border-radius:14px;font-size:1.0625rem}
+.link{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--line)}
+.link:hover{text-decoration-color:currentColor}
+
+/* Nav */
+.nav{position:absolute;inset:0 0 auto;z-index:3}
+.nav-in{display:flex;align-items:center;gap:clamp(8px,2vw,28px);padding-block:18px}
+/* The mark is the name: a drawing of the whole word, coloured by currentColor, --mark-2 and --mark-3. */
+.mark{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.mark svg{flex:none;width:auto;height:36px}
+.mark:hover svg{transform:rotate(-3deg)}
+.mark svg{transition:transform .2s var(--ease)}
+.nav-links{display:none;gap:clamp(16px,2vw,28px);margin-left:clamp(8px,1.6vw,24px);font-weight:600;font-size:1.0625rem}
+.nav-links a{text-decoration:none;padding:10px 0}
+.nav-links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+.icon-btn{display:grid;place-items:center;width:46px;height:46px;border:0;background:none;border-radius:14px;cursor:pointer}
+.icon-btn:hover,.lang summary:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.icon-btn .rays{opacity:0}
+[data-theme="dark"] .icon-btn .rays{opacity:1}
+.lang{position:relative}
+.lang summary{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;border-radius:14px;font-weight:600;cursor:pointer;list-style:none}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary svg{flex:none;transition:transform .15s}
+.lang[open] summary svg{transform:rotate(180deg)}
+.lang ul{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;padding:8px;border-radius:var(--r-m);background:var(--sheet);color:var(--sheet-ink);box-shadow:0 10px 0 -2px #0000001f}
+.lang li a{display:block;padding:10px 14px;border-radius:var(--r-s);text-decoration:none;font-weight:600}
+.lang li a:hover{background:#17332a14}
+.lang li a[aria-current]{background:#cfe3b4}
+.nav .cta-long{display:none}
+@media (max-width:379px){
+  .nav .mark svg{height:28px}
+  .nav-right{gap:0}
+  .lang summary{gap:4px;padding:0 6px}
+  .nav .btn-small{padding-inline:12px;font-size:1rem}
+}
+@media (min-width:560px){.nav .cta-long{display:inline}.nav .cta-short{display:none}}
+@media (min-width:960px){.nav-links{display:flex}}
+
+/* Footer */
+.foot{--mark-2:#ffdc85;--mark-3:#e3ab48;background:var(--under);color:var(--on-under);padding-block:clamp(48px,6vw,80px) 36px}
+.foot a{text-decoration:none}
+.foot a:not(.mark):hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.foot-top{display:grid;gap:36px 48px}
+.foot .mark svg{height:48px}
+.foot-about{max-width:24em;margin-top:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 28px;font:800 1.375rem/1.2 var(--font-display)}
+.foot-links a,.foot-small a{display:inline-block;padding:8px 0}
+.foot-small{display:grid;gap:4px 28px}
+.foot-small dt{color:var(--on-under-2)}
+.foot-small dd{margin:0}
+.foot-small dd a+a{margin-left:18px}
+.foot-end{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;margin-top:44px;padding-top:22px;border-top:2px solid #ffffff1f;color:var(--on-under-2);font-size:var(--t-small)}
+@media (min-width:900px){.foot-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.foot-links{align-self:start}.foot-small{grid-column:2;grid-template-columns:auto 1fr;align-items:baseline}}
+
+/* Ring: drawn like a felt pen, white line under the red one, as the bot draws it */
+.ring path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ring .case{stroke:var(--ring-case)}
+.ring .red{stroke:var(--ring)}
+
+/* The wallpaper: things Miia helps with */
+:root{--doodles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='%23000' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='28' cy='34' r='9'/%3E%3Cpath d='M37 34h24M52 34v8M60 34v6'/%3E%3Cpath d='M112 20v28M112 20l16-5v27'/%3E%3Cellipse cx='106' cy='49' rx='6' ry='5'/%3E%3Cellipse cx='122' cy='43' rx='6' ry='5'/%3E%3Cpath d='M170 28h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10ZM196 32h4a5 5 0 0 1 0 11h-4'/%3E%3Cpath d='M58 92c18-14 36-6 36 8-14 8-30 6-36-8ZM58 92c-8 4-14 10-16 18'/%3E%3Cpath d='M140 86l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z'/%3E%3Cpath d='M188 100h18l8 8v24h-26ZM194 116h12M194 124h8'/%3E%3Cpath d='M20 150c0-8 12-10 15-3 4-7 18-5 18 4 8 0 8 10 0 10H22c-8 0-9-11-2-11Z'/%3E%3Cpath d='M92 150l22 22M88 158a7 7 0 1 1 8-12M118 164a7 7 0 1 1-8 14'/%3E%3Cpath d='M160 164a15 15 0 1 1 8 26l-11 3 3-9a15 15 0 0 1 0-20Z'/%3E%3Cpath d='M44 192c8-8 20-8 28 0-8 8-20 8-28 0ZM44 192l-9-7v14Z'/%3E%3C/svg%3E")}
+.wallpaper{position:relative;isolation:isolate;background:var(--wall)}
+.wallpaper::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wall-lo);-webkit-mask:var(--doodles) 0 0/196px 196px;mask:var(--doodles) 0 0/196px 196px}
+
+/* A jar of credits, drawn to scale; --k is the zoom */
+.jar{width:auto;height:calc(var(--h)*var(--k)*1px);max-width:none}
+
+/* The pen ring around a button */
+.ringed{position:relative;display:inline-block;margin:54px 0 50px}
+.ringed>.ring-svg{position:absolute;left:-19%;top:-62%;width:138%;max-width:none;height:224%;overflow:visible;pointer-events:none}
+
+/* What a person writes */
+.you{width:fit-content;max-width:min(100%,24em);margin-left:auto;padding:12px 20px 13px;border-radius:22px 22px 6px 22px;background:var(--bubble);color:var(--on-bubble);font-size:1.25rem;line-height:1.35;font-weight:500}
+/* ---------- The room ---------- */
+.room{overflow:hidden}
+/* Wallpaper: the small doodles of a chat background, one tone darker than the wall */
+
+.room-text{position:relative;z-index:2;padding-top:108px}
+.room-text .in{max-width:40rem}
+.room-text .lede{margin-top:20px;color:var(--ink)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}
+.go .note{flex:1 1 15em;max-width:19em;line-height:1.4}
+
+.scene{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.scene::-webkit-scrollbar{display:none}
+.scene-in{position:relative;width:880px;margin-top:-34px}
+.scene-art{width:100%;height:auto;overflow:visible}
+.spot{position:absolute;cursor:pointer;border-radius:50%}
+.night,[data-theme="dark"] .day{display:none}
+[data-theme="dark"] .night{display:block}
+
+.ask{position:relative;border:0;margin:0;min-width:0;padding:0;background:var(--floor)}
+.ask-in{padding-block:0 clamp(28px,4vw,44px)}
+.ask-intro{font-weight:600;margin-bottom:12px}
+.ask-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ask-legend{flex:none;font:800 1.5rem/1.1 var(--font-display);margin-right:8px;flex-basis:100%}
+.ask input{position:absolute;opacity:0;width:1px;height:1px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:16px 16px 5px 16px;background:color-mix(in srgb,var(--sheet) 62%,transparent);color:var(--ink);font-weight:600;font-size:1.0625rem;line-height:1.2;cursor:pointer;transition:background-color .15s}
+[data-theme="dark"] .chip{background:#0000003d}
+.chip:hover{background:var(--sheet);color:var(--sheet-ink)}
+.ask input:checked+.chip{background:var(--bubble);color:var(--on-bubble)}
+.ask input:focus-visible+.chip{outline:3px solid var(--ring-case);outline-offset:3px;box-shadow:0 0 0 3px var(--ring)}
+.answers{display:grid;margin-top:14px}
+.answer{grid-area:1/1;visibility:hidden;justify-self:start;align-self:start;max-width:46em;padding:13px 20px 14px;border-radius:5px 20px 20px 20px;background:var(--sheet);color:var(--sheet-ink)}
+
+.scene-art .ring{visibility:hidden}
+.scene-art .ring path{stroke-dasharray:1;stroke-dashoffset:1}
+.find:has(#find-collar:checked) .ring-collar{visibility:visible}
+.find:has(#find-picture:checked) .ring-picture{visibility:visible}
+.find:has(#find-clip:checked) .ring-clip{visibility:visible}
+.find:has(#find-song:checked) .ring-song{visibility:visible}
+.find:has(#find-sticker:checked) .ring-sticker{visibility:visible}
+.find:has(#find-chart:checked) .ring-chart{visibility:visible}
+.find:has(#find-voice:checked) .ring-voice{visibility:visible}
+.find:has(#find-book:checked) .ring-book{visibility:visible}
+.find:has(#find-collar:checked) .ring-collar path,
+.find:has(#find-picture:checked) .ring-picture path,
+.find:has(#find-clip:checked) .ring-clip path,
+.find:has(#find-song:checked) .ring-song path,
+.find:has(#find-sticker:checked) .ring-sticker path,
+.find:has(#find-chart:checked) .ring-chart path,
+.find:has(#find-voice:checked) .ring-voice path,
+.find:has(#find-book:checked) .ring-book path{animation:draw .7s var(--ease) .1s forwards}
+.find:has(#find-collar:checked) .answer-collar,
+.find:has(#find-picture:checked) .answer-picture,
+.find:has(#find-clip:checked) .answer-clip,
+.find:has(#find-song:checked) .answer-song,
+.find:has(#find-sticker:checked) .answer-sticker,
+.find:has(#find-chart:checked) .answer-chart,
+.find:has(#find-voice:checked) .answer-voice,
+.find:has(#find-book:checked) .answer-book{visibility:visible}
+.find:has(#find-clip:checked) .obj-clip,.find:has(#find-song:checked) .obj-song{--play:running}
+
+.beam{opacity:.5;transform-origin:201px 63px;animation:beam 3s ease-in-out;animation-iteration-count:var(--loops,infinite);animation-play-state:var(--play,paused)}
+.beam-r{animation-delay:-1.500s}
+.waves path{animation:wave 1.500s ease-in-out alternate;animation-iteration-count:calc(var(--loops,500)*2);animation-play-state:var(--play,paused)}
+.waves path:nth-child(even){animation-delay:-1.200s}
+.notes path{animation:note 1.600s ease-in-out infinite alternate;animation-play-state:var(--play,paused)}
+@keyframes beam{0%,100%{transform:rotate(-9deg);opacity:.35}50%{transform:rotate(9deg);opacity:.85}}
+@keyframes wave{from{transform:translateX(-7px)}to{transform:translateX(9px)}}
+@keyframes note{from{transform:translateY(0) rotate(0)}to{transform:translateY(-12px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* The lamplight must not start with a straight edge where the picture is cut off. */
+@media (max-width:699px){[data-theme="dark"] .scene{-webkit-mask:linear-gradient(transparent,#000 56px);mask:linear-gradient(transparent,#000 56px)}}
+@media (min-width:700px){
+  .scene{overflow:visible}
+  .scene-in{width:100%;margin-top:-5vw}
+  .ask-legend{flex-basis:auto}
+}
+@media (min-width:1200px){
+  .room-grid{display:grid}
+  .room-text,.scene{grid-area:1/1}
+  .room-text{padding-top:clamp(98px,8.6vw,150px);align-self:start}
+  .room-text .in{max-width:min(50vw,46rem)}
+  .room-text h1{font-size:min(4.6vw,4.25rem)}
+  .room-text .lede{margin-top:16px;max-width:min(46vw,40rem);font-size:clamp(1.0625rem,1.42vw,1.3125rem);line-height:1.45}
+  .go{flex-wrap:nowrap;margin-top:24px}
+  .scene{align-self:end}
+  .scene-in{max-width:1680px;margin:0 auto}
+  .narrow-only{display:none}
+}
+
+/* ---------- Things people write and things that come back ---------- */
+.keys{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:4px;font-weight:600;font-size:1rem;text-align:center}
+.keys>span{display:flex;justify-content:center;gap:.45em;padding:11px 10px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.cost{display:flex;gap:10px;margin-top:12px;font-weight:600}
+.cost::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 13%,transparent 15%),var(--a-brass)}
+
+/* ---------- Makes ---------- */
+.makes .lede{margin-top:18px}
+.makes-grid{display:grid;gap:72px;margin-top:clamp(40px,5vw,72px)}
+.make h3{margin-top:26px}
+.make h3+p{margin-top:8px;color:var(--ink-2);max-width:32em}
+.shot{margin-top:14px}
+.shot svg{width:100%;height:auto;border-radius:var(--r-s)}
+.clip-shot{position:relative}
+.clip-shot::before{content:attr(data-time);position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:9px;background:#0f2522c7;color:#fff;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.clip-shot svg{--loops:2}
+.clip-shot.seen svg{--play:running}
+.sticker-shot{width:min(280px,72%);margin:22px 0 0}
+.sticker-shot svg{width:100%;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 7px 0 #17332a24)}
+.sticker-shot .keys{margin-top:18px}
+@media (min-width:900px){
+  .makes-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px clamp(48px,6vw,96px)}
+  .make-clip{margin-top:clamp(120px,15vw,220px)}
+  .sticker-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+  .sticker-row .you{grid-column:1}
+  .sticker-shot{grid-column:1;width:min(56%,380px);margin:-20px auto 0 6%}
+  .sticker-words{grid-column:2;grid-row:1/span 2}
+}
+
+/* ---------- Song and PDF, an open book ---------- */
+.spread{display:grid}
+.leaf{padding:var(--section) var(--gutter)}
+.leaf-song{background:var(--sun-ground);display:flex;flex-direction:column}
+.leaf-song .leaf-in{width:100%}
+.stand-art{width:min(300px,56%);height:auto;margin:48px auto calc(-1*var(--section));flex:none}
+@media (min-width:980px){.stand-art{margin-top:auto}}
+.leaf-pdf{background:var(--sky-ground);overflow:hidden}
+.leaf-in{max-width:40rem}
+.leaf h2+p{margin-top:16px;max-width:32em}
+.leaf .you{margin-top:36px}
+.track{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 20px 14px 14px;border-radius:5px 22px 0 0;background:var(--sheet);color:var(--sheet-ink)}
+.play{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--a-chair)}
+.track b{display:block;font:800 1.25rem/1.2 var(--font-display)}
+.track span{color:var(--sheet-2)}
+.lyrics{margin-top:-1px;padding:4px 20px 18px 14px;border-radius:0 0 22px 22px;background:var(--sheet);color:var(--sheet-ink)}
+.lyrics p{font-weight:600}
+.lyrics blockquote{margin:8px 0 0;padding:10px 16px 12px;border-left:4px solid var(--a-chair);border-radius:6px;background:#4b7dcb1c}
+.lyrics blockquote span{display:block}
+.leaf .you.second{margin-top:14px}
+.after{margin-top:12px}
+.sheet{position:relative;width:min(100%,430px);margin:22px 0 0;padding:44px 40px 30px;background:var(--sheet);color:var(--sheet-ink);transform:rotate(-2deg);box-shadow:10px 12px 0 #17332a1f;font-size:1rem}
+.sheet h3{font:700 1.75rem/1.15 var(--font-text);letter-spacing:-.01em}
+.sheet svg{width:62%;margin:22px auto}
+.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:7px 4px;text-align:right;border-bottom:1.500px solid #dfe5df;font-weight:400}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet thead th,.sheet tfoot td{font-weight:700}
+.sheet tfoot td{border-bottom:0}
+.sheet i{display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:3px}
+.sheet .page{margin-top:26px;text-align:center;color:var(--sheet-2);font-size:.875rem}
+.filename{display:flex;gap:.45em;margin-top:30px;font-weight:600}
+@media (min-width:980px){.spread{grid-template-columns:1fr 1fr}
+  .leaf-song{padding-left:max(var(--gutter),100% - var(--wrap)/2)}
+  .leaf-pdf{padding-right:max(var(--gutter),100% - var(--wrap)/2);padding-left:clamp(48px,6vw,96px)}
+  .leaf-in{max-width:38rem}
+}
+
+/* ---------- Reads ---------- */
+.reads-grid{display:grid;gap:48px clamp(48px,7vw,112px);margin-top:clamp(36px,5vw,64px)}
+.reads .lede{margin-top:16px}
+.photo{margin-top:14px;border-radius:5px var(--r-l) var(--r-l) var(--r-l);overflow:hidden;background:var(--paper-2)}
+.photo svg{width:100%;height:auto}
+.photo figcaption{padding:14px 20px 18px}
+.reads-list{display:grid;gap:26px 40px}
+.reads-list p{margin-top:5px;color:var(--ink-2);max-width:30em}
+.reads-list h3{font-size:1.5rem}
+@media (min-width:640px){.reads-list{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.reads-grid{grid-template-columns:minmax(0,6fr) minmax(0,7fr)}.reads-list{align-content:space-between}}
+
+/* ---------- Chats ---------- */
+
+.chats-grid{display:grid;gap:44px clamp(48px,7vw,112px)}
+.chats h2+p{margin-top:20px}
+.chats p+p{margin-top:16px}
+.chats-text p{max-width:34em}
+.topics{margin-top:14px;padding:10px;border-radius:5px var(--r-l) var(--r-l) var(--r-l);background:var(--sheet);color:var(--sheet-ink)}
+.topics li{display:grid;grid-template-columns:52px 1fr;gap:0 16px;align-items:center;padding:13px 14px}
+.topics li+li{border-top:1.500px solid #17332a14}
+.topics .em{grid-row:1/span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#cfe3b4;font-size:1.5rem}
+.topics b{font:800 1.1875rem/1.25 var(--font-display)}
+.topics span:last-child{color:var(--sheet-2)}
+@media (min-width:960px){.chats-grid{grid-template-columns:1fr 1fr;align-items:center}}
+
+/* ---------- Start ---------- */
+.steps{display:grid;gap:40px;margin-top:clamp(36px,5vw,64px);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;gap:0 20px}
+.steps li::before{content:counter(s);grid-row:1/span 3;font:800 clamp(5rem,8vw,8.5rem)/.76 var(--font-display);color:var(--num)}
+.steps p{margin-top:8px;color:var(--ink-2);max-width:24em}
+.botcard{display:flex;align-items:center;gap:14px;margin-top:18px}
+.botcard img{width:80px;height:80px;border-radius:50%}
+.botcard b{display:block;line-height:1.3}
+.botcard span{color:var(--ink-2);overflow-wrap:anywhere}
+.start .btn{margin-top:44px}
+@media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:48px}}
+
+/* ---------- Prices: a pantry shelf ---------- */
+.prices{background:var(--paper-2);--film:#23423a;--film-0:#f2bd3f;--film-1:#9fdaff;--film-2:#f3b9b4}
+[data-theme="dark"] .prices{--film:#0b1c1b}
+.prices .lede{margin-top:18px}
+.shelf{margin-top:clamp(28px,4vw,48px);display:grid}
+.plan{--k:.46;position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 22px;align-items:end;padding-top:32px}
+.plan .stand{display:flex;justify-content:center;align-items:flex-end;align-self:end}
+.plan-text{padding-bottom:20px}
+.plan::after{content:"";grid-column:1/-1;height:14px;border-radius:4px;background:var(--a-wood);box-shadow:inset 0 -5px 0 var(--a-wood-lo)}
+.tag{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-family:var(--font-display);font-weight:800}
+.tag b{font-size:3rem;line-height:1;letter-spacing:-.02em}
+.tag span{font-size:1.125rem}
+.plan h3{font-size:1.5rem}
+.plan .credits{margin-top:8px;font-weight:700}
+.plan p{line-height:1.45}
+.plan p+p{margin-top:6px}
+.plan .more,.plan .buys{color:var(--ink-2)}
+.jarsnote{margin-top:14px;color:var(--ink-2);font-size:var(--t-small)}
+.terms{margin-top:26px;max-width:46em}
+@media (min-width:960px){
+  .shelf{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;position:relative}
+  .shelf::before{content:"";position:absolute;left:0;right:0;top:320px;height:26px;border-radius:5px;background:var(--a-wood);box-shadow:inset 0 -9px 0 var(--a-wood-lo)}
+  .plan{--k:1;display:block;padding:0 20px 0 0}
+  .plan::after{display:none}
+  .plan .stand{height:320px;justify-content:flex-start;padding-left:18px}
+  .tag{position:relative;z-index:1;margin:6px 0 22px 18px;padding:10px 18px 12px;border-radius:4px 4px 12px 12px;background:var(--sheet);color:var(--sheet-ink);box-shadow:0 5px 0 #17332a1f}
+  .plan-text{padding:0 12px 0 18px;display:flex;flex-direction:column}
+  .plan .tag{order:-1;align-self:flex-start;margin-left:0}
+}
+.extras{margin-top:clamp(56px,7vw,96px);display:grid;gap:40px clamp(48px,7vw,112px)}
+.extras h3{font-size:var(--t-h3)}
+.extra-cols{display:grid;gap:36px}
+.pack{--k:.62;display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:end}
+.pack p{max-width:26em}
+.big{font:800 2.5rem/1 var(--font-display);letter-spacing:-.02em}
+.pack h4,.videos h4{font:800 1.375rem/1.2 var(--font-display)}
+.muted{color:var(--ink-2)}
+.video-list{display:grid;gap:18px;margin-top:16px}
+.video-list li{display:grid;grid-template-columns:5.500rem minmax(0,1fr);gap:4px 16px;align-items:start}
+.video-list b{display:block;font-weight:700}
+.film{width:calc(var(--w)*1px);height:auto;margin-top:6px}
+.costs table{width:100%;border-collapse:collapse}
+.costs caption{text-align:left;font:800 var(--t-h3)/1.12 var(--font-display);letter-spacing:-.012em}
+.costs th,.costs td{padding:14px 0;text-align:left;vertical-align:top;border-top:2px solid var(--line);font-weight:400}
+.costs thead th{border:0;padding-bottom:8px;color:var(--ink-2)}
+.costs th:first-child{width:38%;padding-right:20px}
+@media (min-width:560px){.costs th:first-child{width:auto;padding-right:36px;white-space:nowrap}}
+.costs tbody th{font-weight:700}
+.pay{margin-top:44px;display:grid;gap:26px;justify-items:start}
+.pay-links{display:flex;gap:26px;margin-top:12px}
+@media (min-width:960px){.extras{grid-template-columns:1fr 1fr}.pack{--k:1}}
+
+/* ---------- Questions ---------- */
+.faq-grid{display:grid;gap:28px clamp(48px,7vw,112px)}
+.faq details{border-top:2px solid var(--line)}
+.faq details:last-child{border-bottom:2px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:20px 0;font:800 1.375rem/1.2 var(--font-display);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;transition:transform .2s var(--ease)}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq summary:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.faq .a{padding:0 48px 26px 0;max-width:42em}
+.faq .a .link{display:inline-block;margin-top:10px;padding:4px 0}
+@media (min-width:960px){.faq-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+
+/* ---------- Closing ---------- */
+.closing{background:var(--floor);position:relative;overflow:hidden}
+.closing-in{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(72px,8vw,120px) 0}
+.closing .dog{width:180px;margin-top:30px}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .ringed .ring path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw linear both;animation-timeline:view();animation-range:entry 90% cover 42%}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .scene-art .ring path,.ringed .ring path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+<defs>
+<!-- Lighthouse picture, 320x240. --beam (0..1) and --play switch the moving parts on in the clip. -->
+<symbol id="art-lighthouse" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#f9d9a4"/>
+  <path d="M0 0H320V62C262 78 214 54 150 70 96 83 46 64 0 78Z" fill="#c9a7c9"/>
+  <path d="M0 58C58 44 104 72 160 60 220 47 268 70 320 52V96C262 112 210 90 150 104 92 117 44 98 0 110Z" fill="#f2ae9e" opacity=".9"/>
+  <path d="M0 98C70 86 130 112 190 100 240 90 284 104 320 94V160H0Z" fill="#fbc98d" opacity=".85"/>
+  <circle cx="74" cy="140" r="30" fill="#ffe9a8"/><circle cx="74" cy="140" r="42" fill="#ffe9a8" opacity=".35"/>
+  <path class="beam" d="M196 63-40 14V112Z" fill="#fff3bf" opacity=".55"/>
+  <path class="beam beam-r" d="M206 63 360 30V100Z" fill="#fff3bf" opacity=".5"/>
+  <path d="M0 142C60 136 120 146 180 141 230 137 280 145 320 140V240H0Z" fill="#6e9cc4"/>
+  <path d="M42 152H108M52 162H98M60 172H90" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <g class="waves" fill="none" stroke="#a9c9e2" stroke-width="4" stroke-linecap="round">
+    <path d="M8 186q10-7 20 0t20 0 20 0"/><path d="M86 200q10-7 20 0t20 0"/><path d="M18 216q10-7 20 0t20 0 20 0"/><path d="M284 176q9-6 18 0t18 0"/>
+  </g>
+  <path d="M238 196V156L254 142 270 156V196Z" fill="#fdf3e0"/><path d="M233 158 254 138 275 158Z" fill="#3c4860"/><rect x="248" y="163" width="11" height="12" fill="#f8c553"/>
+  <path d="M116 240C122 206 146 188 172 180 196 170 236 170 256 182 286 196 300 214 304 240Z" fill="#4d5a73"/>
+  <path d="M116 240C122 206 146 188 172 180 160 200 158 218 166 240Z" fill="#3c4860"/>
+  <path d="M182 178 188 82H214L220 178Z" fill="#fffaf0"/>
+  <path d="M187 98H215L216 116H186ZM184.800 134H217.200L218.400 152H183.600Z" fill="#34507f"/>
+  <rect x="183" y="74" width="36" height="9" rx="2" fill="#34507f"/><rect x="190" y="52" width="22" height="23" fill="#ffd968"/><path d="M196 52V75M206 52V75" stroke="#34507f" stroke-width="2.500"/>
+  <path d="M186 53C190 40 212 40 216 53Z" fill="#34507f"/><circle cx="201" cy="40" r="3.500" fill="#34507f"/>
+  <path d="M195 178V164a6 6 0 0 1 12 0v14Z" fill="#34507f"/>
+  <path d="M40 60q8-8 14 0 6-8 14 0M92 38q6-6 11 0 5-6 11 0" fill="none" stroke="#5c5570" stroke-width="3" stroke-linecap="round"/>
+</symbol>
+
+<!-- Sleepy avocado sticker, 200x230, die-cut white edge -->
+<symbol id="art-avocado" viewBox="0 0 200 230">
+  <path d="M100 6C128 6 140 34 150 66 162 98 192 116 192 158 192 200 152 226 100 226 48 226 8 200 8 158 8 116 38 98 50 66 60 34 72 6 100 6Z" fill="#fff" stroke="#17332a26" stroke-width="2"/>
+  <path d="M100 22C118 22 126 44 135 72 146 104 176 122 176 158 176 190 144 210 100 210 56 210 24 190 24 158 24 122 54 104 65 72 74 44 82 22 100 22Z" fill="#3f7d3f"/>
+  <path d="M100 36C112 36 118 54 126 80 136 110 162 126 162 158 162 182 136 197 100 197 64 197 38 182 38 158 38 126 64 110 74 80 82 54 88 36 100 36Z" fill="#dbe88c"/>
+  <circle cx="100" cy="158" r="29" fill="#a4642f"/><circle cx="91" cy="149" r="8" fill="#c68550"/>
+  <path d="M72 100q8 8 16 0M112 100q8 8 16 0" fill="none" stroke="#23382b" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="100" cy="115" rx="6" ry="8" fill="#23382b"/>
+  <circle cx="70" cy="112" r="6" fill="#f0a98f" opacity=".8"/><circle cx="130" cy="112" r="6" fill="#f0a98f" opacity=".8"/>
+  <path d="M140 44h15l-15 17h15M160 22h11l-11 13h11" fill="none" stroke="#34507f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+
+<!-- Lighthouse sticker, 200x250 -->
+<symbol id="art-lighthouse-sticker" viewBox="0 0 200 250">
+  <path d="M100 6C126 6 140 24 140 46 152 50 154 72 144 80L150 146C184 158 196 192 194 224 193 238 184 244 170 244H30C16 244 7 238 6 224 4 192 16 158 50 146L56 80C46 72 48 50 60 46 60 24 74 6 100 6Z" fill="#fff" stroke="#17332a26" stroke-width="2"/>
+  <path d="M22 228C24 190 50 168 100 166 150 168 176 190 178 228Z" fill="#6e9cc4"/>
+  <path d="M34 214q11-8 22 0t22 0M112 218q11-8 22 0t22 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M56 206C62 180 78 170 100 169 122 170 138 180 144 206 130 196 70 196 56 206Z" fill="#4d5a73"/>
+  <path d="M70 176 78 80H122L130 176C112 184 88 184 70 176Z" fill="#fffaf0"/>
+  <path d="M76.700 96H123.300L125 116H75ZM73.300 136H126.700L128.400 156H71.600Z" fill="#34507f"/>
+  <rect x="68" y="68" width="64" height="13" rx="4" fill="#34507f"/><rect x="81" y="42" width="38" height="27" fill="#ffd968"/><path d="M93 42V68M107 42V68" stroke="#34507f" stroke-width="3.500"/>
+  <path d="M74 44C80 20 120 20 126 44Z" fill="#34507f"/><circle cx="100" cy="21" r="5" fill="#34507f"/>
+  <path d="M83 124q5 6 10 0M107 124q5 6 10 0" fill="none" stroke="#17332a" stroke-width="4" stroke-linecap="round"/><path d="M95 131q5 5 10 0" fill="none" stroke="#17332a" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+<!-- Mark -->
+<symbol id="miia-mark" viewBox="0 0 300 114"><g stroke-width="8" stroke-linejoin="round" transform="translate(-19.93 -25.10) scale(0.2657)"><path fill="var(--mark-2)" stroke="var(--mark-2)" d="M79 504Q138 323 141 138L247 138Q196 323 201 512ZM286 340Q360 250 410 124L480 126L432 296L368 464L320 464Z"/><path fill="var(--mark-3)" d="M137 160Q182 234 216 311L217 280 170 170 137 138ZM404 135Q399 254 408 371L436 298V122H406Z"/><path fill="currentColor" stroke="currentColor" d="M290 475Q245 300 144 139L268 121Q291 300 370 465ZM419 126L543 106Q527 266 537 390Q541 420 567 412L583 402L596 474Q571 512 523 512Q439 506 427 404Q413 266 419 126Z"/></g><path fill="currentColor" d="M147.8 110Q148.3 102.6 148.8 95.6Q149.3 88.7 149.9 79.9V72.9Q149.4 65.5 148.9 59.9Q148.5 54.3 148.2 49.5Q147.9 44.7 147.5 39.8L178.5 39.1Q178.1 44.1 177.8 49Q177.4 53.9 177 59.6Q176.6 65.4 176.1 72.9V79.9Q176.7 88.7 177.2 95.6Q177.7 102.6 178.2 110ZM162.8 31.9Q154.9 31.9 151.3 28.9Q147.7 25.9 147.7 17.4Q147.7 11.5 151.3 8.3Q154.9 5.1 163 5.1Q171 5.1 174.5 8.5Q178.1 12 178.1 18.3Q178.1 26.2 174.5 29.1Q170.9 31.9 162.8 31.9ZM188.7 110Q189.3 102.6 189.8 95.6Q190.2 88.7 190.9 79.9V72.9Q190.3 65.5 189.9 59.9Q189.5 54.3 189.2 49.5Q188.8 44.7 188.5 39.8L219.4 39.1Q219.1 44.1 218.7 49Q218.4 53.9 217.9 59.6Q217.5 65.4 217 72.9V79.9Q217.7 88.7 218.2 95.6Q218.7 102.6 219.1 110ZM203.8 31.9Q195.9 31.9 192.2 28.9Q188.6 25.9 188.6 17.4Q188.6 11.5 192.2 8.3Q195.9 5.1 203.9 5.1Q211.9 5.1 215.5 8.5Q219.1 12 219.1 18.3Q219.1 26.2 215.5 29.1Q211.8 31.9 203.8 31.9ZM247.1 111.8Q241 111.8 236.7 109.2Q232.4 106.6 230.2 102Q227.9 97.4 227.9 91.8Q227.9 85.7 230.1 81.6Q232.3 77.6 235.7 75.1Q239.1 72.6 242.9 71.3Q246.7 70 249.9 69.5L268.7 66.3Q268.7 63.8 267.3 62.2Q265.8 60.6 263.1 59.8Q260.4 58.9 256.9 58.9Q256.2 58.9 253.5 59.6Q250.8 60.3 247 61.3Q243.2 62.4 239.2 63.5Q235.3 64.7 232.1 65.7L231.1 42.5Q233.7 42 238.4 41.2Q243.1 40.4 248.2 39.6Q253.4 38.8 257.6 38.2Q261.8 37.7 263.4 37.7Q272.2 37.7 278.8 40.3Q285.4 43 289.1 48.6Q292.7 54.2 292.7 63.2Q292.7 66.8 292.5 71.7Q292.2 76.7 292.2 80.3V85.1Q293.2 90.8 294.4 97Q295.5 103.1 296.7 110H272.2L269.8 101.1H268.1Q264.4 104 260.5 106.4Q256.6 108.8 253.1 110.3Q249.6 111.8 247.1 111.8ZM258.6 91.9Q259.3 91.9 260.9 91.1Q262.5 90.3 264.4 89Q266.3 87.7 267.9 86.2V75.1Q267.2 75.7 266.3 76.2Q265.4 76.8 263.6 77.3Q261.8 77.9 258.9 78.7Q257.1 79.1 255.7 80Q254.3 81 253.5 82.4Q252.7 83.8 252.7 85.9Q252.7 89.1 254.5 90.5Q256.4 91.9 258.6 91.9Z"/></symbol>
+<!-- Keys on a peg rail -->
+<symbol id="art-keys" viewBox="0 0 150 172"><rect x="6" y="14" width="138" height="28" rx="6" fill="var(--a-wood)"/><rect x="6" y="35" width="138" height="7" rx="3" fill="var(--a-wood-lo)"/><g fill="var(--a-dark)"><circle cx="34" cy="27" r="7"/><circle cx="76" cy="27" r="7"/><circle cx="118" cy="27" r="7"/></g><g transform="translate(-148 -60)"><path d="M224 88V106" stroke="var(--a-dark-hi)" stroke-width="4"/><circle cx="224" cy="120" r="14" fill="none" stroke="var(--a-dark-hi)" stroke-width="5"/><g transform="rotate(14 224 132)"><circle cx="224" cy="146" r="13" fill="none" stroke="var(--a-brass-lo)" stroke-width="7"/><path d="M224 158V200M224 184h11M224 196h13" stroke="var(--a-brass-lo)" stroke-width="7" stroke-linecap="round"/></g><g transform="rotate(-16 224 132)"><circle cx="224" cy="146" r="11" fill="none" stroke="#7d8f97" stroke-width="7"/><path d="M224 156V190M224 178h10M224 188h10" stroke="#7d8f97" stroke-width="6" stroke-linecap="round"/></g></g></symbol>
+<!-- Thick book -->
+<symbol id="art-book" viewBox="87 630 175 72"><path d="M112 634H250a8 8 0 0 1 8 8V676a8 8 0 0 1-8 8H112a25 25 0 0 1 0-50Z" fill="var(--a-teal-lo)"/><path d="M116 643H258V675H116a16 16 0 0 1 0-32Z" fill="var(--a-white)"/><path d="M124 651H258M122 659H258M124 667H258" stroke="var(--a-white-lo)" stroke-width="3"/><path d="M216 634H236V700L226 691 216 700Z" fill="var(--a-brass)"/></symbol>
+<!-- Parrot on two books -->
+<symbol id="art-parrot" viewBox="378 508 112 178"><rect x="382" y="664" width="100" height="20" rx="3" fill="var(--a-chair)"/><rect x="390" y="646" width="84" height="18" rx="3" fill="var(--a-curtain)"/><path d="M396 655H462M392 674H470" stroke="var(--a-white)" stroke-width="3" opacity=".6"/>
+
+  <path d="M446 616 486 680 464 684 432 636Z" fill="var(--a-teal-lo)"/>
+  <path d="M400 640C386 606 392 554 430 550 466 548 474 590 462 626 456 642 446 648 430 648 416 648 406 648 400 640Z" fill="var(--a-teal)"/>
+  <path d="M400 640C392 618 392 596 398 582 414 590 424 612 420 646 412 648 404 646 400 640Z" fill="var(--a-brass)"/>
+  <path d="M430 590C456 588 470 604 462 632 448 636 432 620 430 590Z" fill="var(--a-teal-lo)"/>
+  <circle cx="424" cy="562" r="27" fill="var(--a-teal)"/><circle cx="414" cy="560" r="13" fill="var(--a-white)"/><circle cx="412" cy="559" r="5" fill="var(--a-line)"/>
+  <path d="M404 562C390 558 380 566 384 582 392 580 402 580 406 574Z" fill="var(--a-dark)"/>
+  <path d="M432 537C436 522 448 520 454 524 448 528 444 536 444 542ZM424 535C424 520 434 512 442 512 438 520 436 528 436 538Z" fill="var(--a-brass)"/>
+  <path d="M418 648v6M430 648v6" stroke="var(--a-dark)" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<!-- Gramophone -->
+<symbol id="art-gramophone" viewBox="488 478 172 208">
+  <path d="M606 634C634 620 640 590 616 570 600 558 584 562 572 556" fill="none" stroke="var(--a-brass-lo)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M590 566C570 566 548 588 520 600 506 566 508 526 528 492 552 510 572 538 592 548Z" fill="var(--a-brass)"/>
+  <ellipse cx="522" cy="546" rx="23" ry="56" transform="rotate(-6 522 546)" fill="var(--a-brass-lo)"/><ellipse cx="524" cy="546" rx="14" ry="42" transform="rotate(-6 524 546)" fill="var(--a-dark)"/>
+  <rect x="508" y="636" width="132" height="48" rx="6" fill="var(--a-dark)"/><rect x="520" y="648" width="108" height="24" rx="4" fill="none" stroke="var(--a-brass)" stroke-width="3"/>
+  <ellipse cx="566" cy="634" rx="56" ry="9" fill="var(--a-line)"/><ellipse cx="566" cy="632" rx="56" ry="9" fill="var(--a-dark-hi)"/><ellipse class="disc" cx="566" cy="632" rx="18" ry="3.500" fill="var(--a-curtain)"/>
+  <path d="M640 660h12v-12" fill="none" stroke="var(--a-brass)" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<!-- Dog, sitting -->
+<symbol id="art-dog" viewBox="727 506 186 230">
+  <path d="M868 690C900 690 902 660 890 648" fill="none" stroke="var(--a-dog)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M764 708C754 660 776 606 817 606 858 606 880 660 870 708 850 720 784 720 764 708Z" fill="var(--a-dog)"/>
+  <path d="M794 628C800 616 834 616 840 628 846 660 836 690 817 692 798 690 788 660 794 628Z" fill="var(--a-dog-hi)"/>
+  <path d="M790 668V712M844 668V712" stroke="var(--a-dog)" stroke-width="25" stroke-linecap="round"/><path d="M804 676V706M830 676V706" stroke="var(--a-dog-lo)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="788" cy="718" rx="18" ry="10" fill="var(--a-dog-hi)"/><ellipse cx="846" cy="718" rx="18" ry="10" fill="var(--a-dog-hi)"/>
+  <path d="M768 562C768 528 788 516 817 516 846 516 866 528 866 562 866 596 846 614 817 614 788 614 768 596 768 562Z" fill="var(--a-dog)"/>
+  <path d="M817 516C826 516 834 520 834 534 834 550 826 556 826 570H808C808 556 800 550 800 534 800 520 808 516 817 516Z" fill="var(--a-dog-hi)"/>
+  <path d="M778 526C754 516 738 540 742 578 744 598 760 602 766 588 772 574 772 556 786 542ZM856 526C880 516 896 540 892 578 890 598 874 602 868 588 862 574 862 556 848 542Z" fill="var(--a-dog-lo)"/>
+  <ellipse cx="817" cy="586" rx="28" ry="21" fill="var(--a-dog-hi)"/><path d="M804 575C804 568 830 568 830 575 830 583 822 588 817 588 812 588 804 583 804 575Z" fill="var(--a-line)"/><path d="M817 588v7M806 594c4 7 9 5 11 1 2 4 7 6 11-1" fill="none" stroke="var(--a-line)" stroke-width="3.500" stroke-linecap="round"/>
+  <circle cx="793" cy="556" r="5.500" fill="var(--a-line)"/><circle cx="841" cy="556" r="5.500" fill="var(--a-line)"/><circle cx="795" cy="554" r="1.800" fill="#fff"/><circle cx="843" cy="554" r="1.800" fill="#fff"/>
+  <path d="M780 610C796 626 838 626 854 610L858 622C838 642 796 642 776 622Z" fill="var(--a-teal)"/><circle cx="817" cy="642" r="10" fill="var(--a-brass)"/><circle cx="817" cy="642" r="4" fill="var(--a-brass-lo)"/>
+</symbol>
+<pattern id="sweets" patternUnits="userSpaceOnUse" width="42" height="36">
+  <rect width="42" height="36" fill="var(--a-brass-lo)"/>
+  <circle cx="10.500" cy="9" r="10" fill="var(--a-brass)"/><circle cx="31.500" cy="9" r="10" fill="var(--a-shade)"/><circle cx="0" cy="27" r="10" fill="var(--a-shade)"/><circle cx="42" cy="27" r="10" fill="var(--a-shade)"/><circle cx="21" cy="27" r="10" fill="var(--a-brass)"/>
+  <path d="M7 6.500l5-2.500M28 6.500l5-2.500M17.500 24.500l5-2.500M38.500 24.500l3-1.500M0 23.500l1-.5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+</pattern>
+</defs></svg>
+<a class="skip" href="#content" data-i18n="nav.skip">Skip to the content</a>
+<header class="nav">
+  <nav class="wrap nav-in" aria-label="Main">
+    <a class="mark" href="landing.html" aria-label="Miia, home page"><svg viewBox="0 0 300 114" aria-hidden="true"><use href="#miia-mark"/></svg></a>
+    <div class="nav-links">
+      <a href="landing.html#what" data-i18n="nav.links.what">What it does</a>
+      <a href="landing.html#start" data-i18n="nav.links.start">How to start</a>
+      <a href="landing.html#prices" data-i18n="nav.links.prices">Prices</a>
+      <a href="landing.html#questions" data-i18n="nav.links.questions">Questions</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" type="button" id="theme" aria-label="Switch to the dark theme" data-dark="Switch to the dark theme" data-light="Switch to the light theme">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 5h9l3.500 10H6ZM14 15v9M9 24.500h10"/><path class="rays" d="M3.500 6 5 7M2.500 11.500h2M24.500 6 23 7M25.500 11.500h-2"/></svg>
+      </button>
+      <details class="lang">
+        <summary><span class="vh">Language: </span><span>EN</span><svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 1.500 6 6l4.500-4.500"/></svg></summary>
+        <ul>
+          <li><a href="#" lang="en" hreflang="en" aria-current="true" data-i18n="lang.en">English</a></li>
+          <li><a href="#" lang="uk" hreflang="uk" data-i18n="lang.uk">Українська</a></li>
+          <li><a href="#" lang="pl" hreflang="pl" data-i18n="lang.pl">Polski</a></li>
+        </ul>
+      </details>
+      <a class="btn btn-small" href="https://t.me/miia_ai_assistant_bot" target="_blank" rel="noopener"><span class="cta-long" data-i18n="nav.cta">Open in Telegram</span><span class="cta-short" data-i18n="nav.ctaShort">Open</span></a>
+    </div>
+  </nav>
+</header>
+<main id="content">
+
+<!-- 1. The room (hero) -->
+<section class="room wallpaper find" aria-labelledby="hero-title">
+  <div class="room-grid">
+    <div class="wrap room-text"><div class="in">
+      <h1 id="hero-title" data-i18n="hero.title">Miia is an AI helper you message in Telegram</h1>
+      <p class="lede" data-i18n="hero.lede">Write or say what you need, the way you'd ask a person. Miia answers questions, draws pictures, writes songs, makes stickers and PDF files, and reads what you send.</p>
+      <div class="go"><a class="btn" href="https://t.me/miia_ai_assistant_bot" target="_blank" rel="noopener" data-i18n="hero.cta">Open Miia in Telegram</a>
+      <p class="note" data-i18n="hero.note">Free to start. There's no sign-up: press Start and write.</p></div>
+    </div></div>
+    <div class="scene" id="scene"><div class="scene-in">
+<svg class="scene-art" viewBox="0 0 1600 872" role="img" aria-label="A drawing of a living room: a sideboard with a gramophone and a parrot, a dog in a blue armchair, a floor lamp, a window, a television and a fridge.">
+<defs>
+  <radialGradient id="glow" cx="985" cy="410" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe08a" stop-opacity=".62"/><stop offset=".35" stop-color="#ffd56b" stop-opacity=".26"/><stop offset="1" stop-color="#ffd56b" stop-opacity="0"/></radialGradient>
+  <clipPath id="glass"><rect x="1080" y="150" width="212" height="312" rx="4"/></clipPath>
+  <clipPath id="tvglass"><rect x="1100" y="574" width="140" height="105" rx="10"/></clipPath>
+</defs>
+<rect x="-2000" y="800" width="5600" height="2000" fill="var(--floor)"/>
+<path d="M-2000 836H380M520 836H1180M1320 836H3600M-2000 872H120M260 872H900M1060 872H3600" stroke="var(--floor-lo)" stroke-width="4" stroke-linecap="round"/>
+<rect x="-2000" y="782" width="5600" height="18" fill="var(--skirt)"/>
+<rect x="-2000" y="-400" width="5600" height="1200" fill="url(#glow)" style="opacity:var(--lamp-glow)"/>
+
+<!-- Left wall: only shown when the text sits above the picture -->
+<g class="narrow-only">
+  <rect x="96" y="470" width="350" height="16" rx="4" fill="var(--a-wood)"/><path d="M136 486v26M406 486v26" stroke="var(--a-wood-lo)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M130 470 138 420H190L198 470Z" fill="var(--a-teal)"/><path d="M164 420C150 380 126 376 112 356M164 420C160 372 168 350 160 318M164 420C180 384 200 378 214 352" stroke="var(--a-leaf-lo)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M112 356c-14-14-10-34 4-40 14 12 12 30-4 40ZM160 318c-16-16-10-38 2-44 14 12 14 32-2 44ZM214 352c-4-18 8-34 24-34 4 18-6 32-24 34ZM138 384c-18 0-28-12-26-26 16 0 26 10 26 26ZM186 382c14 2 28-6 30-20-16-4-28 4-30 20Z" fill="var(--a-leaf)"/>
+  <rect x="240" y="392" width="26" height="78" rx="3" fill="var(--a-chair)"/><rect x="268" y="380" width="20" height="90" rx="3" fill="var(--a-brass)"/><rect x="290" y="398" width="30" height="72" rx="3" fill="var(--a-curtain)"/><path d="M326 470 340 396 366 401 354 470Z" fill="var(--a-leaf)"/>
+  <circle cx="556" cy="330" r="62" fill="var(--a-wood)"/><circle cx="556" cy="330" r="50" fill="var(--a-white)"/><path d="M556 330V294M556 330 580 344" stroke="var(--a-line)" stroke-width="7" stroke-linecap="round"/><circle cx="556" cy="330" r="6" fill="var(--a-line)"/><path d="M556 286v5M556 369v5M512 330h5M595 330h5" stroke="var(--a-line)" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<!-- Window -->
+<rect x="1064" y="134" width="244" height="344" rx="8" fill="var(--a-white)"/>
+<g clip-path="url(#glass)">
+  <rect x="1080" y="150" width="212" height="312" fill="var(--a-sky)"/>
+  <g class="day"><circle cx="1236" cy="212" r="27" fill="var(--a-brass)"/><path d="M1096 250c0-16 24-20 30-8 6-14 34-10 34 6 14 0 14 16 0 16h-58c-14 0-16-14-6-14Z" fill="var(--a-cloud)"/><path d="M1208 318c0-12 18-15 23-6 5-10 26-8 26 5 10 0 10 12 0 12h-44c-11 0-12-11-5-11Z" fill="var(--a-cloud)"/></g>
+  <g class="night"><path d="M1246 186a30 30 0 1 0 14 46 26 26 0 0 1-14-46Z" fill="#fff0b8"/><g fill="#fff0b8"><circle cx="1110" cy="190" r="3"/><circle cx="1150" cy="230" r="2.500"/><circle cx="1126" cy="280" r="3"/><circle cx="1200" cy="290" r="2.500"/><circle cx="1262" cy="276" r="3"/><circle cx="1166" cy="176" r="2"/></g></g>
+  <path d="M1080 392C1120 360 1160 366 1196 384 1232 366 1262 362 1292 376V462H1080Z" fill="var(--a-hill)"/>
+  <path d="M1080 430C1130 404 1190 420 1230 414 1256 410 1276 416 1292 420V462H1080Z" fill="var(--a-hill-2)"/>
+  <path d="M1212 412V384L1230 368 1248 384V412Z" fill="var(--a-white)"/><path d="M1206 387 1230 364 1254 387Z" fill="var(--a-chair-lo)"/><rect x="1224" y="392" width="12" height="12" fill="var(--a-brass)"/>
+</g>
+<path d="M1186 150V462M1080 306H1292" stroke="var(--a-white)" stroke-width="11"/>
+<rect x="1042" y="476" width="288" height="18" rx="5" fill="var(--a-white-lo)"/>
+<path d="M1044 118H1112C1118 230 1104 360 1070 506 1058 512 1046 510 1036 504Z" fill="var(--a-curtain)"/><path d="M1064 118C1070 250 1064 380 1050 508M1090 118C1094 230 1088 330 1072 430" stroke="var(--a-curtain-lo)" stroke-width="6" fill="none"/>
+<path d="M1328 118H1260C1254 230 1268 360 1302 506 1314 512 1326 510 1336 504Z" fill="var(--a-curtain)"/><path d="M1308 118C1302 250 1308 380 1322 508M1282 118C1278 230 1284 330 1300 430" stroke="var(--a-curtain-lo)" stroke-width="6" fill="none"/>
+<rect x="1022" y="108" width="328" height="12" rx="6" fill="var(--a-wood)"/><circle cx="1020" cy="114" r="11" fill="var(--a-wood-lo)"/><circle cx="1352" cy="114" r="11" fill="var(--a-wood-lo)"/>
+
+<!-- Lighthouse in a frame -->
+<g class="obj-picture"><rect x="1374" y="164" width="196" height="156" rx="5" fill="var(--a-wood)"/><rect x="1384" y="174" width="176" height="136" fill="var(--a-white)"/><use href="#art-lighthouse" x="1396" y="185" width="152" height="114"/></g>
+
+<!-- Sideboard -->
+<path d="M110 786V802M600 786V802" stroke="var(--a-wood-lo)" stroke-width="16" stroke-linecap="round"/>
+<rect x="76" y="732" width="560" height="58" rx="8" fill="var(--a-wood)"/>
+<rect x="94" y="744" width="166" height="36" rx="5" fill="var(--a-wood-hi)"/><rect x="273" y="744" width="166" height="36" rx="5" fill="var(--a-wood-hi)"/><rect x="452" y="744" width="166" height="36" rx="5" fill="var(--a-wood-hi)"/>
+<circle cx="177" cy="762" r="6" fill="var(--a-wood-lo)"/><circle cx="356" cy="762" r="6" fill="var(--a-wood-lo)"/><circle cx="535" cy="762" r="6" fill="var(--a-wood-lo)"/>
+<rect x="62" y="720" width="588" height="16" rx="6" fill="var(--a-wood-lo)"/>
+
+<g transform="translate(0 36)">
+<!-- Thick book -->
+<g class="obj-book"><use href="#art-book" x="87" y="630" width="175" height="72"/></g>
+<!-- Cup -->
+<path d="M296 640H340V664a20 20 0 0 1-20 20h-4a20 20 0 0 1-20-20Z" fill="var(--a-curtain)"/><path d="M340 648h6a9 9 0 0 1 0 18h-7" fill="none" stroke="var(--a-curtain)" stroke-width="6"/><path d="M308 630c-6-8 6-12 0-20M326 630c-6-8 6-12 0-20" stroke="var(--a-white)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+
+<!-- Parrot on two books -->
+<g class="obj-voice"><use href="#art-parrot" x="378" y="508" width="112" height="178"/></g>
+
+</g>
+
+<!-- Gramophone -->
+<g class="obj-song"><g transform="translate(1148 36) scale(-1 1)"><use href="#art-gramophone" x="488" y="478" width="172" height="208"/></g>
+  <g class="notes" fill="var(--ink)"><path d="M678 560a9 7 0 1 1-5-8V522l22-6v30a9 7 0 1 1-5-8V528l-12 3Z"/></g></g>
+
+<!-- Rug -->
+<ellipse cx="822" cy="826" rx="250" ry="30" fill="var(--a-rug)"/><ellipse cx="822" cy="824" rx="206" ry="21" fill="var(--a-rug-2)"/><ellipse cx="822" cy="823" rx="160" ry="13" fill="var(--a-rug)"/>
+
+<!-- Lamp -->
+<ellipse cx="985" cy="800" rx="40" ry="9" fill="var(--a-dark)"/><rect x="980" y="420" width="10" height="380" fill="var(--a-dark)"/>
+<path d="M938 430 962 322H1008L1032 430Z" fill="var(--a-shade)"/><path d="M938 430 962 322H978L968 430ZM1002 430 992 322H1008L1032 430Z" fill="var(--a-shade-lo)" opacity=".55"/><path d="M1006 430v32" stroke="var(--a-dark)" stroke-width="3"/><circle cx="1006" cy="466" r="6" fill="var(--a-brass)"/>
+
+<!-- Armchair -->
+<path d="M716 780v22M918 780v22" stroke="var(--a-wood-lo)" stroke-width="15" stroke-linecap="round"/>
+<path d="M712 700V588C712 530 750 514 817 514 884 514 922 530 922 588V700Z" fill="var(--a-chair)"/>
+<path d="M744 690V600C744 562 772 548 817 548 862 548 890 562 890 600V690Z" fill="var(--a-chair-lo)" opacity=".55"/>
+<rect x="736" y="694" width="162" height="58" rx="18" fill="var(--a-chair-hi)"/>
+<path d="M676 664a34 34 0 0 1 68 0V788H696a20 20 0 0 1-20-20ZM958 664a34 34 0 0 0-68 0V788H938a20 20 0 0 0 20-20Z" fill="var(--a-chair)"/>
+<rect x="736" y="744" width="162" height="44" fill="var(--a-chair-lo)"/>
+<path d="M690 664a20 20 0 0 1 40 0M944 664a20 20 0 0 0-40 0" fill="none" stroke="var(--a-chair-lo)" stroke-width="5" stroke-linecap="round"/>
+
+<!-- Dog -->
+<g class="obj-collar"><use href="#art-dog" x="727" y="506" width="186" height="230"/></g>
+
+<!-- Television -->
+<path d="M1080 786v14M1300 786v14" stroke="var(--a-wood-lo)" stroke-width="14" stroke-linecap="round"/><rect x="1062" y="712" width="256" height="76" rx="8" fill="var(--a-wood)"/><rect x="1078" y="728" width="106" height="44" rx="5" fill="var(--a-wood-lo)"/><rect x="1196" y="728" width="106" height="44" rx="5" fill="var(--a-wood-lo)"/><path d="M1090 772V742M1100 772V738M1112 772V744M1122 772V740" stroke="var(--a-brass)" stroke-width="7"/>
+<path d="M1170 556 1136 506M1196 556 1238 500" stroke="var(--a-dark)" stroke-width="5" stroke-linecap="round"/><circle cx="1135" cy="505" r="6" fill="var(--a-brass)"/><circle cx="1239" cy="499" r="6" fill="var(--a-brass)"/>
+<g class="obj-clip"><rect x="1082" y="554" width="216" height="150" rx="22" fill="var(--a-dark)"/><path d="M1112 704v10M1268 704v10" stroke="var(--a-dark)" stroke-width="12"/><rect x="1094" y="568" width="152" height="117" rx="14" fill="var(--a-line)"/><g clip-path="url(#tvglass)"><use href="#art-lighthouse" x="1100" y="574" width="140" height="105"/></g><circle cx="1272" cy="590" r="11" fill="var(--a-brass)"/><circle cx="1272" cy="622" r="11" fill="var(--a-white-lo)"/><path d="M1262 652h20M1262 662h20M1262 672h20" stroke="var(--a-dark-hi)" stroke-width="4" stroke-linecap="round"/></g>
+
+<!-- Fridge -->
+<path d="M1402 792v10M1540 792v10" stroke="var(--a-line)" stroke-width="16"/><rect x="1376" y="412" width="190" height="382" rx="22" fill="var(--a-white)"/><path d="M1536 412h8a22 22 0 0 1 22 22V772a22 22 0 0 1-22 22h-8Z" fill="var(--a-white-lo)"/><path d="M1376 560H1566" stroke="var(--a-white-lo)" stroke-width="7"/><path d="M1394 490V536M1394 586V650" stroke="var(--a-dark-hi)" stroke-width="9" stroke-linecap="round"/>
+<path d="M1420 412C1420 380 1448 378 1472 380 1500 378 1526 382 1526 412Z" fill="var(--a-teal)"/><circle cx="1448" cy="378" r="18" fill="var(--a-brass)"/><circle cx="1482" cy="372" r="19" fill="var(--a-leaf)"/><circle cx="1510" cy="382" r="15" fill="var(--a-curtain)"/><path d="M1418 384H1528C1528 404 1512 412 1500 412H1446C1432 412 1418 404 1418 384Z" fill="var(--a-teal)"/>
+<g class="obj-chart"><g transform="rotate(-4 1468 486)"><rect x="1428" y="432" width="82" height="110" fill="#fff"/><path d="M1438 446h40" stroke="#1f2a26" stroke-width="5"/><circle cx="1469" cy="484" r="24" fill="#4e79a7"/><path d="M1469 484V460A24 24 0 0 0 1448 496Z" fill="#edc948"/><path d="M1469 484 1448 496A24 24 0 0 0 1462 507Z" fill="#59a14f"/><path d="M1438 520h62M1438 530h46" stroke="#b9c2bb" stroke-width="4"/></g><circle cx="1469" cy="434" r="9" fill="var(--a-chair)"/></g>
+<g class="obj-sticker"><use href="#art-avocado" x="1422" y="592" width="106" height="122" transform="rotate(9 1475 653)"/></g>
+
+<g class="ring ring-collar"><path class="case" pathLength="1" stroke-width="14" d="M779.1 601.5C787.6 600.6 797.0 597.8 806.2 597.5C815.4 597.2 825.5 598.1 834.3 599.8C843.0 601.5 851.6 604.3 858.5 607.5C865.4 610.8 871.5 615.0 875.5 619.3C879.5 623.6 882.2 628.7 882.5 633.4C882.9 638.1 881.2 643.2 877.7 647.4C874.2 651.6 868.1 655.8 861.3 658.6C854.5 661.5 845.5 663.6 836.8 664.6C828.2 665.6 818.3 665.4 809.6 664.4C800.8 663.4 791.9 661.3 784.5 658.6C777.2 656.0 770.3 652.3 765.4 648.5C760.5 644.6 756.7 640.0 755.1 635.5C753.4 631.0 753.5 626.0 755.6 621.7C757.8 617.4 762.2 612.9 767.8 609.6C773.4 606.4 781.3 603.6 789.2 602.0C797.0 600.4 806.4 600.7 815.1 600.1"/><path class="red" pathLength="1" stroke-width="8" d="M779.1 601.5C787.6 600.6 797.0 597.8 806.2 597.5C815.4 597.2 825.5 598.1 834.3 599.8C843.0 601.5 851.6 604.3 858.5 607.5C865.4 610.8 871.5 615.0 875.5 619.3C879.5 623.6 882.2 628.7 882.5 633.4C882.9 638.1 881.2 643.2 877.7 647.4C874.2 651.6 868.1 655.8 861.3 658.6C854.5 661.5 845.5 663.6 836.8 664.6C828.2 665.6 818.3 665.4 809.6 664.4C800.8 663.4 791.9 661.3 784.5 658.6C777.2 656.0 770.3 652.3 765.4 648.5C760.5 644.6 756.7 640.0 755.1 635.5C753.4 631.0 753.5 626.0 755.6 621.7C757.8 617.4 762.2 612.9 767.8 609.6C773.4 606.4 781.3 603.6 789.2 602.0C797.0 600.4 806.4 600.7 815.1 600.1"/></g>
+<g class="ring ring-picture"><path class="case" pathLength="1" stroke-width="14" d="M1374.3 171.2C1388.5 163.2 1403.2 150.8 1419.5 144.9C1435.9 139.0 1454.9 135.8 1472.5 135.7C1490.1 135.6 1509.1 138.7 1525.2 144.5C1541.3 150.3 1557.5 159.7 1569.2 170.6C1581.0 181.6 1590.9 196.1 1595.8 210.4C1600.8 224.6 1601.8 241.4 1598.8 256.0C1595.9 270.7 1588.0 286.0 1578.0 298.0C1568.0 310.1 1553.6 320.9 1538.9 328.5C1524.1 336.0 1506.4 341.1 1489.5 343.1C1472.7 345.2 1454.2 344.3 1437.9 340.7C1421.6 337.0 1404.7 330.1 1391.7 321.1C1378.6 312.1 1366.6 299.7 1359.3 286.8C1352.1 273.9 1348.0 258.1 1348.2 243.8C1348.4 229.5 1353.2 213.9 1360.7 201.2C1368.2 188.4 1380.3 176.3 1393.2 167.5C1406.1 158.6 1423.1 154.4 1438.1 147.9"/><path class="red" pathLength="1" stroke-width="8" d="M1374.3 171.2C1388.5 163.2 1403.2 150.8 1419.5 144.9C1435.9 139.0 1454.9 135.8 1472.5 135.7C1490.1 135.6 1509.1 138.7 1525.2 144.5C1541.3 150.3 1557.5 159.7 1569.2 170.6C1581.0 181.6 1590.9 196.1 1595.8 210.4C1600.8 224.6 1601.8 241.4 1598.8 256.0C1595.9 270.7 1588.0 286.0 1578.0 298.0C1568.0 310.1 1553.6 320.9 1538.9 328.5C1524.1 336.0 1506.4 341.1 1489.5 343.1C1472.7 345.2 1454.2 344.3 1437.9 340.7C1421.6 337.0 1404.7 330.1 1391.7 321.1C1378.6 312.1 1366.6 299.7 1359.3 286.8C1352.1 273.9 1348.0 258.1 1348.2 243.8C1348.4 229.5 1353.2 213.9 1360.7 201.2C1368.2 188.4 1380.3 176.3 1393.2 167.5C1406.1 158.6 1423.1 154.4 1438.1 147.9"/></g>
+<g class="ring ring-clip"><path class="case" pathLength="1" stroke-width="14" d="M1113.5 538.3C1131.9 533.8 1152.0 524.1 1172.2 521.7C1192.4 519.4 1214.9 520.0 1234.4 524.1C1254.0 528.1 1274.2 536.0 1289.5 546.0C1304.9 556.1 1318.4 570.2 1326.2 584.4C1334.1 598.6 1337.7 615.9 1336.6 631.2C1335.5 646.6 1329.0 663.1 1319.8 676.7C1310.5 690.3 1296.2 703.2 1280.9 712.8C1265.5 722.4 1246.4 730.2 1227.6 734.5C1208.7 738.8 1187.2 740.5 1167.8 738.8C1148.4 737.1 1127.7 731.9 1111.1 724.1C1094.5 716.4 1078.8 704.6 1068.5 692.0C1058.2 679.5 1051.2 663.5 1049.3 648.7C1047.3 633.9 1050.4 617.4 1056.9 603.5C1063.3 589.5 1074.7 575.8 1087.7 565.0C1100.8 554.3 1117.8 545.0 1135.0 539.0C1152.3 533.0 1172.5 532.2 1191.2 528.8"/><path class="red" pathLength="1" stroke-width="8" d="M1113.5 538.3C1131.9 533.8 1152.0 524.1 1172.2 521.7C1192.4 519.4 1214.9 520.0 1234.4 524.1C1254.0 528.1 1274.2 536.0 1289.5 546.0C1304.9 556.1 1318.4 570.2 1326.2 584.4C1334.1 598.6 1337.7 615.9 1336.6 631.2C1335.5 646.6 1329.0 663.1 1319.8 676.7C1310.5 690.3 1296.2 703.2 1280.9 712.8C1265.5 722.4 1246.4 730.2 1227.6 734.5C1208.7 738.8 1187.2 740.5 1167.8 738.8C1148.4 737.1 1127.7 731.9 1111.1 724.1C1094.5 716.4 1078.8 704.6 1068.5 692.0C1058.2 679.5 1051.2 663.5 1049.3 648.7C1047.3 633.9 1050.4 617.4 1056.9 603.5C1063.3 589.5 1074.7 575.8 1087.7 565.0C1100.8 554.3 1117.8 545.0 1135.0 539.0C1152.3 533.0 1172.5 532.2 1191.2 528.8"/></g>
+<g class="ring ring-song"><path class="case" pathLength="1" stroke-width="14" d="M508.1 535.0C519.3 524.6 530.5 509.1 543.8 502.0C557.1 494.8 573.3 491.4 587.7 492.1C602.2 492.8 617.8 498.3 630.6 506.3C643.5 514.3 655.8 526.7 665.0 540.1C674.2 553.6 681.8 570.4 686.1 587.1C690.3 603.7 692.2 622.8 690.8 640.0C689.4 657.3 684.7 675.8 677.6 690.6C670.4 705.4 659.5 719.6 647.8 728.9C636.0 738.2 621.1 744.6 607.2 746.5C593.3 748.4 577.8 746.0 564.6 740.5C551.4 735.0 538.3 725.1 528.1 713.8C517.8 702.4 508.9 687.5 503.0 672.2C497.2 657.0 493.4 639.2 492.8 622.5C492.2 605.8 494.4 587.5 499.4 572.1C504.4 556.6 513.0 541.1 523.0 530.0C532.9 519.0 547.2 513.7 559.3 505.6"/><path class="red" pathLength="1" stroke-width="8" d="M508.1 535.0C519.3 524.6 530.5 509.1 543.8 502.0C557.1 494.8 573.3 491.4 587.7 492.1C602.2 492.8 617.8 498.3 630.6 506.3C643.5 514.3 655.8 526.7 665.0 540.1C674.2 553.6 681.8 570.4 686.1 587.1C690.3 603.7 692.2 622.8 690.8 640.0C689.4 657.3 684.7 675.8 677.6 690.6C670.4 705.4 659.5 719.6 647.8 728.9C636.0 738.2 621.1 744.6 607.2 746.5C593.3 748.4 577.8 746.0 564.6 740.5C551.4 735.0 538.3 725.1 528.1 713.8C517.8 702.4 508.9 687.5 503.0 672.2C497.2 657.0 493.4 639.2 492.8 622.5C492.2 605.8 494.4 587.5 499.4 572.1C504.4 556.6 513.0 541.1 523.0 530.0C532.9 519.0 547.2 513.7 559.3 505.6"/></g>
+<g class="ring ring-sticker"><path class="case" pathLength="1" stroke-width="14" d="M1413.0 594.5C1422.0 587.5 1431.1 577.1 1441.7 572.2C1452.4 567.3 1465.4 564.7 1477.0 565.2C1488.6 565.7 1501.3 569.5 1511.4 575.1C1521.6 580.8 1531.2 589.8 1538.1 599.2C1545.0 608.7 1550.1 620.6 1552.8 632.1C1555.4 643.5 1555.9 656.3 1554.1 667.8C1552.2 679.4 1548.0 691.4 1541.9 701.3C1535.8 711.1 1527.1 720.5 1517.7 726.8C1508.2 733.1 1496.3 737.7 1485.1 739.0C1474.0 740.4 1461.4 738.8 1450.9 735.0C1440.3 731.2 1429.9 724.0 1422.0 716.0C1414.2 707.9 1407.7 697.2 1403.7 686.6C1399.7 676.1 1397.7 663.9 1398.0 652.6C1398.2 641.4 1400.8 629.3 1405.2 619.1C1409.7 608.9 1416.6 598.7 1424.7 591.3C1432.8 583.9 1444.1 580.2 1453.8 574.6"/><path class="red" pathLength="1" stroke-width="8" d="M1413.0 594.5C1422.0 587.5 1431.1 577.1 1441.7 572.2C1452.4 567.3 1465.4 564.7 1477.0 565.2C1488.6 565.7 1501.3 569.5 1511.4 575.1C1521.6 580.8 1531.2 589.8 1538.1 599.2C1545.0 608.7 1550.1 620.6 1552.8 632.1C1555.4 643.5 1555.9 656.3 1554.1 667.8C1552.2 679.4 1548.0 691.4 1541.9 701.3C1535.8 711.1 1527.1 720.5 1517.7 726.8C1508.2 733.1 1496.3 737.7 1485.1 739.0C1474.0 740.4 1461.4 738.8 1450.9 735.0C1440.3 731.2 1429.9 724.0 1422.0 716.0C1414.2 707.9 1407.7 697.2 1403.7 686.6C1399.7 676.1 1397.7 663.9 1398.0 652.6C1398.2 641.4 1400.8 629.3 1405.2 619.1C1409.7 608.9 1416.6 598.7 1424.7 591.3C1432.8 583.9 1444.1 580.2 1453.8 574.6"/></g>
+<g class="ring ring-chart"><path class="case" pathLength="1" stroke-width="14" d="M1419.5 420.8C1428.5 415.7 1437.9 407.0 1448.1 404.0C1458.2 401.0 1470.1 400.7 1480.4 402.9C1490.6 405.1 1501.3 410.5 1509.7 417.3C1518.1 424.0 1525.6 433.5 1530.7 443.3C1535.9 453.1 1539.4 464.8 1540.7 475.9C1542.1 487.0 1541.4 499.2 1538.6 510.0C1535.8 520.7 1530.8 531.7 1524.2 540.2C1517.7 548.7 1508.7 556.4 1499.4 561.0C1490.2 565.5 1478.9 567.9 1468.8 567.5C1458.8 567.0 1447.8 563.6 1438.9 558.5C1430.1 553.3 1421.7 545.3 1415.5 536.7C1409.4 528.1 1404.7 517.4 1402.1 507.0C1399.5 496.6 1398.7 484.8 1400.0 474.2C1401.3 463.6 1404.7 452.3 1409.8 443.2C1414.9 434.1 1422.4 425.3 1430.5 419.4C1438.7 413.6 1449.3 411.9 1458.7 408.1"/><path class="red" pathLength="1" stroke-width="8" d="M1419.5 420.8C1428.5 415.7 1437.9 407.0 1448.1 404.0C1458.2 401.0 1470.1 400.7 1480.4 402.9C1490.6 405.1 1501.3 410.5 1509.7 417.3C1518.1 424.0 1525.6 433.5 1530.7 443.3C1535.9 453.1 1539.4 464.8 1540.7 475.9C1542.1 487.0 1541.4 499.2 1538.6 510.0C1535.8 520.7 1530.8 531.7 1524.2 540.2C1517.7 548.7 1508.7 556.4 1499.4 561.0C1490.2 565.5 1478.9 567.9 1468.8 567.5C1458.8 567.0 1447.8 563.6 1438.9 558.5C1430.1 553.3 1421.7 545.3 1415.5 536.7C1409.4 528.1 1404.7 517.4 1402.1 507.0C1399.5 496.6 1398.7 484.8 1400.0 474.2C1401.3 463.6 1404.7 452.3 1409.8 443.2C1414.9 434.1 1422.4 425.3 1430.5 419.4C1438.7 413.6 1449.3 411.9 1458.7 408.1"/></g>
+<g class="ring ring-voice"><path class="case" pathLength="1" stroke-width="14" d="M373.8 551.8C383.7 544.6 394.0 533.0 405.4 528.5C416.8 524.1 430.3 522.8 442.1 525.1C453.9 527.4 466.4 533.9 476.2 542.3C486.0 550.7 494.9 563.0 501.1 575.6C507.3 588.2 511.6 603.4 513.3 617.8C515.1 632.2 514.5 648.1 511.6 662.0C508.8 676.0 503.4 690.4 496.3 701.7C489.2 713.0 479.4 723.4 469.1 729.8C458.8 736.2 446.1 740.0 434.7 740.1C423.2 740.1 410.5 736.3 400.1 730.1C389.8 723.8 379.8 713.6 372.5 702.6C365.3 691.7 359.6 677.7 356.4 664.2C353.2 650.7 352.2 635.5 353.4 621.6C354.6 607.8 358.2 593.2 363.7 581.2C369.1 569.2 377.2 557.6 386.2 549.6C395.2 541.6 407.1 538.7 417.6 533.2"/><path class="red" pathLength="1" stroke-width="8" d="M373.8 551.8C383.7 544.6 394.0 533.0 405.4 528.5C416.8 524.1 430.3 522.8 442.1 525.1C453.9 527.4 466.4 533.9 476.2 542.3C486.0 550.7 494.9 563.0 501.1 575.6C507.3 588.2 511.6 603.4 513.3 617.8C515.1 632.2 514.5 648.1 511.6 662.0C508.8 676.0 503.4 690.4 496.3 701.7C489.2 713.0 479.4 723.4 469.1 729.8C458.8 736.2 446.1 740.0 434.7 740.1C423.2 740.1 410.5 736.3 400.1 730.1C389.8 723.8 379.8 713.6 372.5 702.6C365.3 691.7 359.6 677.7 356.4 664.2C353.2 650.7 352.2 635.5 353.4 621.6C354.6 607.8 358.2 593.2 363.7 581.2C369.1 569.2 377.2 557.6 386.2 549.6C395.2 541.6 407.1 538.7 417.6 533.2"/></g>
+<g class="ring ring-book"><path class="case" pathLength="1" stroke-width="14" d="M122.8 642.8C137.6 642.1 154.1 638.1 170.0 638.2C186.0 638.3 203.4 640.1 218.5 643.4C233.6 646.7 248.9 651.9 260.5 658.0C272.0 664.1 282.1 672.1 287.6 679.9C293.2 687.6 295.5 696.8 293.9 704.7C292.3 712.6 286.4 720.9 278.3 727.3C270.2 733.8 258.1 739.5 245.3 743.5C232.6 747.5 217.0 750.1 201.9 751.1C186.8 752.1 170.0 751.5 154.9 749.4C139.8 747.3 124.0 743.4 111.4 738.4C98.9 733.4 87.0 726.5 79.5 719.4C71.9 712.3 67.0 703.7 66.1 695.9C65.2 688.2 68.3 679.7 74.1 672.9C79.9 666.0 89.8 659.6 100.8 654.9C111.7 650.1 125.9 646.5 139.8 644.6C153.8 642.6 169.6 643.6 184.5 643.1"/><path class="red" pathLength="1" stroke-width="8" d="M122.8 642.8C137.6 642.1 154.1 638.1 170.0 638.2C186.0 638.3 203.4 640.1 218.5 643.4C233.6 646.7 248.9 651.9 260.5 658.0C272.0 664.1 282.1 672.1 287.6 679.9C293.2 687.6 295.5 696.8 293.9 704.7C292.3 712.6 286.4 720.9 278.3 727.3C270.2 733.8 258.1 739.5 245.3 743.5C232.6 747.5 217.0 750.1 201.9 751.1C186.8 752.1 170.0 751.5 154.9 749.4C139.8 747.3 124.0 743.4 111.4 738.4C98.9 733.4 87.0 726.5 79.5 719.4C71.9 712.3 67.0 703.7 66.1 695.9C65.2 688.2 68.3 679.7 74.1 672.9C79.9 666.0 89.8 659.6 100.8 654.9C111.7 650.1 125.9 646.5 139.8 644.6C153.8 642.6 169.6 643.6 184.5 643.1"/></g>
+</svg>
+        <label class="spot" for="find-collar" aria-hidden="true" data-x="51.1" style="left:45.12%;top:56.19%;width:11.88%;height:27.52%"></label>
+        <label class="spot" for="find-picture" aria-hidden="true" data-x="92.0" style="left:85.75%;top:18.58%;width:12.50%;height:18.35%"></label>
+        <label class="spot" for="find-clip" aria-hidden="true" data-x="74.4" style="left:67.50%;top:63.30%;width:13.75%;height:18.35%"></label>
+        <label class="spot" for="find-song" aria-hidden="true" data-x="36.9" style="left:31.56%;top:59.86%;width:10.62%;height:22.94%"></label>
+        <label class="spot" for="find-sticker" aria-hidden="true" data-x="92.2" style="left:88.75%;top:67.55%;width:6.88%;height:14.91%"></label>
+        <label class="spot" for="find-chart" aria-hidden="true" data-x="91.8" style="left:89.00%;top:48.85%;width:5.62%;height:13.76%"></label>
+        <label class="spot" for="find-voice" aria-hidden="true" data-x="27.0" style="left:23.56%;top:66.40%;width:6.88%;height:17.20%"></label>
+        <label class="spot" for="find-book" aria-hidden="true" data-x="11.5" style="left:6.50%;top:76.38%;width:10.00%;height:6.88%"></label>
+    </div></div>
+  </div>
+  <div class="ask" role="radiogroup" aria-labelledby="ask-legend" aria-describedby="ask-intro">
+    <div class="wrap ask-in">
+      <p class="ask-intro" id="ask-intro" data-i18n="hero.find.intro">Miia circles things on your photos. Try it on this picture:</p>
+      <div class="ask-row">
+        <p class="ask-legend" id="ask-legend" data-i18n="hero.find.legend">Where is…</p>
+            <input type="radio" name="find" id="find-collar" value="collar" aria-labelledby="ask-collar" aria-describedby="answer-collar" checked>
+            <label class="chip" for="find-collar" id="ask-collar" data-i18n="hero.find.items.collar.ask">the dog's collar?</label>
+            <input type="radio" name="find" id="find-picture" value="picture" aria-labelledby="ask-picture" aria-describedby="answer-picture">
+            <label class="chip" for="find-picture" id="ask-picture" data-i18n="hero.find.items.picture.ask">the lighthouse?</label>
+            <input type="radio" name="find" id="find-clip" value="clip" aria-labelledby="ask-clip" aria-describedby="answer-clip">
+            <label class="chip" for="find-clip" id="ask-clip" data-i18n="hero.find.items.clip.ask">the video clip?</label>
+            <input type="radio" name="find" id="find-song" value="song" aria-labelledby="ask-song" aria-describedby="answer-song">
+            <label class="chip" for="find-song" id="ask-song" data-i18n="hero.find.items.song.ask">the song?</label>
+            <input type="radio" name="find" id="find-sticker" value="sticker" aria-labelledby="ask-sticker" aria-describedby="answer-sticker">
+            <label class="chip" for="find-sticker" id="ask-sticker" data-i18n="hero.find.items.sticker.ask">the sticker?</label>
+            <input type="radio" name="find" id="find-chart" value="chart" aria-labelledby="ask-chart" aria-describedby="answer-chart">
+            <label class="chip" for="find-chart" id="ask-chart" data-i18n="hero.find.items.chart.ask">the chart?</label>
+            <input type="radio" name="find" id="find-voice" value="voice" aria-labelledby="ask-voice" aria-describedby="answer-voice">
+            <label class="chip" for="find-voice" id="ask-voice" data-i18n="hero.find.items.voice.ask">the parrot?</label>
+            <input type="radio" name="find" id="find-book" value="book" aria-labelledby="ask-book" aria-describedby="answer-book">
+            <label class="chip" for="find-book" id="ask-book" data-i18n="hero.find.items.book.ask">the thick book?</label>
+      </div>
+      <div class="answers">
+            <p class="answer answer-collar" id="answer-collar" data-i18n="hero.find.items.collar.answer">On the dog, in the blue armchair. Send Miia any photo and ask where something is: the photo comes back with it circled.</p>
+            <p class="answer answer-picture" id="answer-picture" data-i18n="hero.find.items.picture.answer">In the frame above the fridge. Miia draws a picture like this from one sentence, and edits the photos you send.</p>
+            <p class="answer answer-clip" id="answer-clip" data-i18n="hero.find.items.clip.answer">On the television. It's the lighthouse picture again, moving: Miia turns one picture into a 6-second clip with sound.</p>
+            <p class="answer answer-song" id="answer-song" data-i18n="hero.find.items.song.answer">On the gramophone. Say what the song is about or send your own lyrics, and it's ready in under a minute.</p>
+            <p class="answer answer-sticker" id="answer-sticker" data-i18n="hero.find.items.sticker.answer">On the fridge door, the sleepy avocado. The stickers you ask for go into your own Telegram sticker pack.</p>
+            <p class="answer answer-chart" id="answer-chart" data-i18n="hero.find.items.chart.answer">On the fridge, under the magnet. Give Miia the numbers and it sends a PDF file with the chart inside.</p>
+            <p class="answer answer-voice" id="answer-voice" data-i18n="hero.find.items.voice.answer">On the books. It repeats what it hears. Miia does something like it with voice messages: forward one and you get its text and the gist.</p>
+            <p class="answer answer-book" id="answer-book" data-i18n="hero.find.items.book.answer">On the sideboard, on the left. You don't have to read all of it: send Miia a document, a link or a YouTube video and ask about it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. One picture, three things -->
+<section class="section makes" id="what" aria-labelledby="makes-title">
+  <div class="wrap">
+    <h2 id="makes-title" data-i18n="makes.title">Ask for a picture, then keep going</h2>
+    <p class="lede" data-i18n="makes.lede">You write a message, Miia sends the result back as a message. The next one can change it, move it or turn it into something else.</p>
+    <div class="makes-grid">
+      <article class="make make-picture">
+        <p class="you"><span class="vh">You: </span><span data-i18n="makes.picture.ask">draw a cosy lighthouse at sunset</span></p>
+        <div class="shot"><svg viewBox="0 0 320 240" role="img" aria-label="A picture of a striped lighthouse on a rock at sunset, with a small house next to it."><use href="#art-lighthouse"/></svg>
+          <p class="keys"><span><span aria-hidden="true" data-i18n="makes.picture.buttons.0.icon">🎬</span><span data-i18n="makes.picture.buttons.0.label">Animate</span></span><span><span aria-hidden="true" data-i18n="makes.picture.buttons.1.icon">🗑️</span><span data-i18n="makes.picture.buttons.1.label">Delete result</span></span></p></div>
+        <h3 data-i18n="makes.picture.title">A picture</h3>
+        <p data-i18n="makes.picture.body">From a description, or from a photo you send with a word on what to change. Miia can also combine up to 5 photos into one picture.</p>
+        <p class="cost" data-i18n="makes.picture.cost">About 56,000 credits</p>
+      </article>
+      <article class="make make-clip">
+        <p class="you"><span class="vh">You: </span><span data-i18n="makes.clip.ask">let the light turn and the waves roll</span></p>
+        <div class="shot clip-shot" data-time="0:06"><svg viewBox="0 0 320 240" role="img" aria-label="The same lighthouse as a video clip: its light turns and the waves move."><use href="#art-lighthouse"/></svg></div>
+        <h3 data-i18n="makes.clip.title">A video clip</h3>
+        <p data-i18n="makes.clip.body">6 seconds, with sound. A clip always starts from one picture, yours or one Miia drew, and takes a few minutes.</p>
+        <p class="cost" data-i18n="makes.clip.cost">About 190,000 credits. On the free plan your first clip is free.</p>
+      </article>
+      <article class="make sticker-row">
+        <p class="you"><span class="vh">You: </span><span data-i18n="makes.sticker.ask">make a sticker from this picture</span></p>
+        <div class="sticker-shot"><svg viewBox="0 0 200 250" role="img" aria-label="The lighthouse as a sticker with a thick white outline."><use href="#art-lighthouse-sticker"/></svg><p class="keys"><span><span aria-hidden="true" data-i18n="makes.sticker.button.icon">🗑️</span><span data-i18n="makes.sticker.button.label">Remove</span></span></p></div>
+        <div class="sticker-words"><h3 data-i18n="makes.sticker.title">A sticker</h3>
+        <p data-i18n="makes.sticker.body">Cut out and added to your own sticker pack, ready to send to anyone in Telegram.</p>
+        <p class="cost" data-i18n="makes.sticker.cost">About 40,000 to 45,000 credits</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Song and PDF -->
+<div class="spread">
+  <section class="leaf leaf-song" aria-labelledby="song-title"><div class="leaf-in">
+    <h2 id="song-title" data-i18n="song.title">A song about anything</h2>
+    <p data-i18n="song.body">Say what it's about and how it should sound, or send your own lyrics. It can be sung or instrumental, and it's ready in under a minute.</p>
+    <p class="you"><span class="vh">You: </span><span data-i18n="song.ask">write a jazz song about a cat who hates Mondays</span></p>
+    <div class="track"><span class="play" aria-hidden="true"><svg width="24" height="26" viewBox="0 0 24 26" fill="#fff"><path d="M4 2.600a2 2 0 0 1 3-1.700l15 10.400a2 2 0 0 1 0 3.400L7 25.100a2 2 0 0 1-3-1.700Z"/></svg></span><p><b data-i18n="song.track">Not Before Noon</b><span data-i18n="song.performer">Miia</span></p></div>
+    <div class="lyrics"><p data-i18n="song.lyricsHeader">Lyrics for &quot;Not Before Noon&quot;</p><blockquote><span data-i18n="song.lyrics.0">The alarm went off at seven,</span><span data-i18n="song.lyrics.1">I pretended not to hear.</span><span data-i18n="song.lyrics.2">There's an inch of missing breakfast</span><span data-i18n="song.lyrics.3">and the weekend's nowhere near.</span></blockquote></div>
+    <p class="you second"><span class="vh">You: </span><span data-i18n="song.change">make the chorus slower</span></p>
+    <p class="after" data-i18n="song.changeNote">The same song comes back with only that changed.</p>
+    <p class="cost" data-i18n="song.cost">About 100,000 credits, and the same for each change</p>
+  </div><svg class="stand-art" viewBox="488 478 172 206" aria-hidden="true"><use href="#art-gramophone" x="488" y="478" width="172" height="208"/></svg></section>
+  <section class="leaf leaf-pdf" aria-labelledby="pdf-title"><div class="leaf-in">
+    <h2 id="pdf-title" data-i18n="pdf.title">A PDF with your numbers in it</h2>
+    <p data-i18n="pdf.body">Give Miia the figures, or ask it to save what you've just talked through. You get an A4 file with text, tables and charts.</p>
+    <p class="you"><span class="vh">You: </span><span data-i18n="pdf.ask">pie chart: rent 500, food 300, fun 120</span></p>
+    <figure class="sheet" aria-label="A page of a PDF file: a pie chart and a table of a monthly budget.">
+      <h3 data-i18n="pdf.sheetTitle">Monthly budget</h3>
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path fill="#4e79a7" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" d="M100 100L100.00 4.00A96 96 0 1 1 74.10 192.44Z"/><path fill="#59a14f" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" d="M100 100L74.10 192.44A96 96 0 0 1 29.84 34.47Z"/><path fill="#edc948" stroke="#fff" stroke-width="2.500" stroke-linejoin="round" d="M100 100L29.84 34.47A96 96 0 0 1 100.00 4.00Z"/></svg>
+      <table><thead><tr><th scope="col" data-i18n="pdf.columns.0">Item</th><th scope="col" data-i18n="pdf.columns.1">Amount</th><th scope="col" data-i18n="pdf.columns.2">Share</th></tr></thead>
+      <tbody><tr><th scope="row"><i style="background:#4e79a7"></i><span data-i18n="pdf.rows.0.0">Rent</span></th><td data-i18n="pdf.rows.0.1">500</td><td data-i18n="pdf.rows.0.2">54%</td></tr><tr><th scope="row"><i style="background:#59a14f"></i><span data-i18n="pdf.rows.1.0">Food</span></th><td data-i18n="pdf.rows.1.1">300</td><td data-i18n="pdf.rows.1.2">33%</td></tr><tr><th scope="row"><i style="background:#edc948"></i><span data-i18n="pdf.rows.2.0">Fun</span></th><td data-i18n="pdf.rows.2.1">120</td><td data-i18n="pdf.rows.2.2">13%</td></tr></tbody>
+      <tfoot><tr><td data-i18n="pdf.total.0">Total</td><td data-i18n="pdf.total.1">920</td><td data-i18n="pdf.total.2">100%</td></tr></tfoot></table>
+      <p class="page" aria-hidden="true">1 / 1</p>
+    </figure>
+    <p class="filename"><span aria-hidden="true">📄</span><span data-i18n="pdf.file">Monthly budget.pdf</span></p>
+    <p class="cost" data-i18n="pdf.cost">Costs about as much as a long answer</p>
+  </div></section>
+</div>
+
+<!-- 4. What you can send -->
+<section class="section reads" aria-labelledby="reads-title">
+  <div class="wrap">
+    <h2 id="reads-title" data-i18n="reads.title">Send it what you've got</h2>
+    <p class="lede" data-i18n="reads.lede">Miia looks, reads and listens, then answers your question about it.</p>
+    <div class="reads-grid">
+      <div>
+        <p class="you"><span class="vh">You: </span><span data-i18n="reads.ask">where are my keys?</span></p>
+        <figure class="photo">
+<svg viewBox="0 0 560 420" role="img" aria-label="A photo of a coat rack with a coat, a yellow scarf and a bag. The keys on the second hook are circled in red.">
+  <rect width="560" height="420" fill="#d5e2ea"/><rect y="286" width="560" height="134" fill="#f1ede2"/><path d="M70 296V420M160 296V420M250 296V420M340 296V420M430 296V420M520 296V420" stroke="#ddd6c6" stroke-width="4"/><rect y="280" width="560" height="14" fill="#fff"/>
+  <rect x="34" y="66" width="492" height="30" rx="6" fill="#b9773e"/><rect x="34" y="88" width="492" height="8" rx="3" fill="#965c2c"/>
+  <g fill="#23423a"><circle cx="112" cy="84" r="9"/><circle cx="224" cy="84" r="9"/><circle cx="334" cy="84" r="9"/><circle cx="452" cy="84" r="9"/></g>
+  <path d="M112 86C88 92 56 108 50 140L36 306C52 316 66 314 76 308L82 214V352H146V214L150 308C162 314 176 314 190 306L176 140C170 108 138 92 112 86Z" fill="#3f8c5a"/><path d="M112 100V352" stroke="#2b6b44" stroke-width="5"/><path d="M94 96 112 132 130 96C124 90 100 90 94 96Z" fill="#2b6b44"/><circle cx="122" cy="176" r="5" fill="#f2bd3f"/><circle cx="122" cy="216" r="5" fill="#f2bd3f"/><circle cx="122" cy="256" r="5" fill="#f2bd3f"/><path d="M78 250h24M126 292h22" stroke="#2b6b44" stroke-width="5" stroke-linecap="round"/>
+  <path d="M322 84C318 100 316 120 316 140L306 300H342L344 150 350 330H386L366 130C362 108 350 92 346 84Z" fill="#f2bd3f"/><path d="M313 180h31M310 214h33M308 248h34M346 190h26M348 224h28M349 258h31M350 292h34" stroke="#cf9423" stroke-width="7"/><path d="M308 300v14M318 300v14M328 300v14M338 300v14M352 330v14M362 330v14M372 330v14M382 330v14" stroke="#f2bd3f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M430 190C428 110 440 86 452 86 464 86 478 110 476 190" fill="none" stroke="#c98d8c" stroke-width="9"/><path d="M396 186H510L520 336H386Z" fill="#f3b9b4"/><path d="M430 250c10-16 26-10 24 4 0 14-14 20-24 28-10-8-24-14-24-28-2-14 14-20 24-4Z" transform="translate(23 6)" fill="#fbfdf6"/>
+  <path d="M224 88V106" stroke="#5b6a63" stroke-width="4"/><circle cx="224" cy="120" r="14" fill="none" stroke="#5b6a63" stroke-width="5"/>
+  <g transform="rotate(14 224 132)"><circle cx="224" cy="146" r="13" fill="none" stroke="#cf9423" stroke-width="7"/><path d="M224 158V200M224 184h11M224 196h13" stroke="#cf9423" stroke-width="7" stroke-linecap="round"/></g>
+  <g transform="rotate(-16 224 132)"><circle cx="224" cy="146" r="11" fill="none" stroke="#7d8f97" stroke-width="7"/><path d="M224 156V190M224 178h10M224 188h10" stroke="#7d8f97" stroke-width="6" stroke-linecap="round"/></g>
+  <path d="M44 420V396C44 384 60 378 82 384L132 398C148 402 150 420 150 420ZM176 420V396C176 384 192 378 214 384L264 398C280 402 282 420 282 420Z" fill="#4b7dcb"/><path d="M84 392l10 10M98 396l9 9M216 392l10 10M230 396l9 9" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <g class="ring ring-keys"><path class="case" pathLength="1" stroke-width="15.75" d="M201.0 86.8C208.1 84.4 216.1 78.9 223.6 78.3C231.2 77.7 239.6 79.5 246.5 83.3C253.4 87.0 260.1 93.5 264.9 100.8C269.7 108.1 273.3 117.7 275.2 126.9C277.0 136.1 277.3 146.7 276.1 156.1C274.9 165.6 272.1 175.4 268.2 183.6C264.3 191.8 258.8 199.7 252.8 205.3C246.8 211.0 239.4 215.6 232.2 217.6C225.0 219.6 216.7 219.6 209.7 217.4C202.7 215.2 195.4 210.4 190.0 204.4C184.6 198.5 180.0 190.0 177.2 181.6C174.4 173.1 173.1 163.1 173.2 153.9C173.4 144.7 175.1 134.9 178.0 126.4C180.9 118.0 185.3 109.6 190.5 103.2C195.6 96.8 202.2 91.1 208.9 87.9C215.5 84.6 223.2 85.1 230.3 83.7"/><path class="red" pathLength="1" stroke-width="9" d="M201.0 86.8C208.1 84.4 216.1 78.9 223.6 78.3C231.2 77.7 239.6 79.5 246.5 83.3C253.4 87.0 260.1 93.5 264.9 100.8C269.7 108.1 273.3 117.7 275.2 126.9C277.0 136.1 277.3 146.7 276.1 156.1C274.9 165.6 272.1 175.4 268.2 183.6C264.3 191.8 258.8 199.7 252.8 205.3C246.8 211.0 239.4 215.6 232.2 217.6C225.0 219.6 216.7 219.6 209.7 217.4C202.7 215.2 195.4 210.4 190.0 204.4C184.6 198.5 180.0 190.0 177.2 181.6C174.4 173.1 173.1 163.1 173.2 153.9C173.4 144.7 175.1 134.9 178.0 126.4C180.9 118.0 185.3 109.6 190.5 103.2C195.6 96.8 202.2 91.1 208.9 87.9C215.5 84.6 223.2 85.1 230.3 83.7"/></g>
+</svg>
+          <figcaption data-i18n="reads.reply">Your keys are on the second hook, next to the yellow scarf.</figcaption>
+        </figure>
+      </div>
+      <ul class="reads-list">
+        <li><h3 data-i18n="reads.items.0.title">A photo</h3><p data-i18n="reads.items.0.body">Ask what's on it, what the small print says, or where something is. Miia circles it in red.</p></li>
+        <li><h3 data-i18n="reads.items.1.title">A document</h3><p data-i18n="reads.items.1.body">PDF, DOCX and similar files. Ask in plain words and get the answer from the text.</p></li>
+        <li><h3 data-i18n="reads.items.2.title">A link</h3><p data-i18n="reads.items.2.body">Miia opens the page and tells you what it says.</p></li>
+        <li><h3 data-i18n="reads.items.3.title">A YouTube link</h3><p data-i18n="reads.items.3.body">Get a summary, or ask about one part of the video.</p></li>
+        <li><h3 data-i18n="reads.items.4.title">A voice message</h3><p data-i18n="reads.items.4.body">Talk instead of typing. You can switch on spoken replies too.</p></li>
+        <li><h3 data-i18n="reads.items.5.title">Someone else's voice message</h3><p data-i18n="reads.items.5.body">Forward it and read it: you get the text and a short gist.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Answers and separate chats -->
+<section class="section chats wallpaper" aria-labelledby="chats-title">
+  <div class="wrap chats-grid">
+    <div class="chats-text">
+      <h2 id="chats-title" data-i18n="chats.title">Ask anything, and keep your topics apart</h2>
+      <p data-i18n="chats.body">Miia answers questions and searches the web. It picks the AI model for each conversation by itself, from OpenAI and Google. On a paid plan you can ask it to think harder, and it switches to a stronger one.</p>
+      <p data-i18n="chats.body2">You can also have up to 10 chats of your own. Each is a separate topic in Telegram with its own instructions.</p>
+    </div>
+    <div>
+      <p class="you"><span class="vh">You: </span><span data-i18n="chats.ask">create a chat: English tutor</span></p>
+      <ul class="topics" aria-label="An example of topics in Telegram">
+        <li><span class="em" aria-hidden="true" data-i18n="chats.topics.0.icon">💬</span><b data-i18n="chats.topics.0.name">Main</b><span data-i18n="chats.topics.0.note">Anything at all</span></li>
+        <li><span class="em" aria-hidden="true" data-i18n="chats.topics.1.icon">📚</span><b data-i18n="chats.topics.1.name">English tutor</b><span data-i18n="chats.topics.1.note">Correct my mistakes and explain them briefly</span></li>
+        <li><span class="em" aria-hidden="true" data-i18n="chats.topics.2.icon">🍲</span><b data-i18n="chats.topics.2.name">Dinners</b><span data-i18n="chats.topics.2.note">Simple recipes for two, no mushrooms</span></li>
+        <li><span class="em" aria-hidden="true" data-i18n="chats.topics.3.icon">🚆</span><b data-i18n="chats.topics.3.name">Trip to Gdańsk</b><span data-i18n="chats.topics.3.note">By train, small budget, one rainy-day plan</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. How to start -->
+<section class="section start" id="start" aria-labelledby="start-title">
+  <div class="wrap">
+    <h2 id="start-title" data-i18n="start.title">How to start</h2>
+    <ol class="steps">
+      <li><h3 data-i18n="start.steps.0.title">Open the bot</h3><p data-i18n="start.steps.0.body">Telegram opens a chat with this picture and the name Miia AI.</p>
+        <div class="botcard"><img src="brand/logo-avatar.svg" width="80" height="80" loading="lazy" alt="Miia's profile picture in Telegram: a letter M made of yellow and white strips of paper on a dark teal circle"><p><b data-i18n="start.botName">Miia AI</b><span data-i18n="start.botHandle">@miia_ai_assistant_bot</span></p></div></li>
+      <li><h3 data-i18n="start.steps.1.title">Press Start</h3><p data-i18n="start.steps.1.body">Pick a language. There's no form, no email and no password.</p></li>
+      <li><h3 data-i18n="start.steps.2.title">Write your first message</h3><p data-i18n="start.steps.2.body">Nothing comes to mind? Tap &quot;💡 What can you do?&quot; and try an example.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. Prices -->
+<section class="section prices" id="prices" aria-labelledby="prices-title">
+  <div class="wrap">
+    <h2 id="prices-title" data-i18n="pricing.title">What it costs</h2>
+    <p class="lede" data-i18n="pricing.lede">Everything Miia does is paid for in credits. You get some for free, and you can stay on the free plan for as long as you like. Plans and packs are bought inside the bot, under 💳 Subscription.</p>
+    <ul class="shelf">
+        <li class="plan">
+          <div class="stand"><svg class="jar" viewBox="0 0 68.8 93.0" style="--h:93.0" aria-hidden="true"><path d="M14.6 12.5H54.2Q66.3 12.5 66.3 22.1V80.9Q66.3 90.5 56.7 90.5H12.1Q2.5 90.5 2.5 80.9V22.1Q2.5 12.5 14.6 12.5Z" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><path d="M18.6 20.2H50.2Q62.3 20.2 62.3 25.8V80.9Q62.3 86.5 56.7 86.5H12.1Q6.5 86.5 6.5 80.9V25.8Q6.5 20.2 18.6 20.2Z" fill="url(#sweets)"/><rect x="8.3" y="7.8" width="52.3" height="8.6" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><rect x="4.8" y="1" width="59.2" height="8.8" rx="1.9" fill="var(--a-chair)"/><path d="M8.9 4.9H59.9" stroke="var(--a-chair-hi)" stroke-width="2.0"/><path d="M9.6 27.9V61.4" stroke="#fff" stroke-width="3.3" stroke-linecap="round" opacity=".7"/></svg></div>
+          <div class="plan-text">
+            <h3 data-i18n="pricing.plans.0.name">Free</h3>
+            <p class="tag"><b data-i18n="pricing.plans.0.price">$0</b></p>
+            <p class="credits" data-i18n="pricing.plans.0.credits">250,000 credits to start</p>
+            <p class="more" data-i18n="pricing.plans.0.more">Then 8,300 more every day. Unused ones add up to 250,000 at most. One free video clip, once.</p>
+            <p class="buys" data-i18n="pricing.plans.0.buys">Enough for about 4 pictures or 2 songs</p>
+          </div>
+        </li>
+        <li class="plan">
+          <div class="stand"><svg class="jar" viewBox="0 0 137.6 185.9" style="--h:185.9" aria-hidden="true"><path d="M26.7 26.0H110.9Q135.1 26.0 135.1 47.6V161.8Q135.1 183.4 113.4 183.4H24.2Q2.5 183.4 2.5 161.8V47.6Q2.5 26.0 26.7 26.0Z" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><path d="M32.3 40.5H105.3Q129.5 40.5 129.5 56.6V161.8Q129.5 177.9 113.4 177.9H24.2Q8.1 177.9 8.1 161.8V56.6Q8.1 40.5 32.3 40.5Z" fill="url(#sweets)"/><rect x="16.5" y="16.7" width="104.6" height="13.3" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><rect x="9.6" y="1" width="118.3" height="17.7" rx="3.7" fill="var(--a-chair)"/><path d="M17.9 9.7H119.7" stroke="var(--a-chair-hi)" stroke-width="2.2"/><path d="M19.3 55.8V122.7" stroke="#fff" stroke-width="6.5" stroke-linecap="round" opacity=".7"/></svg></div>
+          <div class="plan-text">
+            <h3 data-i18n="pricing.plans.1.name">Basic</h3>
+            <p class="tag"><b data-i18n="pricing.plans.1.price">$5</b><span data-i18n="pricing.perMonth">a month</span></p>
+            <p class="credits" data-i18n="pricing.plans.1.credits">2,000,000 credits a month</p>
+            
+            <p class="buys" data-i18n="pricing.plans.1.buys">Enough for about 35 pictures, or 20 songs, or 10 clips</p>
+          </div>
+        </li>
+        <li class="plan">
+          <div class="stand"><svg class="jar" viewBox="0 0 173.4 234.3" style="--h:234.3" aria-hidden="true"><path d="M33.0 33.0H140.4Q170.9 33.0 170.9 60.9V203.8Q170.9 231.8 142.9 231.8H30.5Q2.5 231.8 2.5 203.8V60.9Q2.5 33.0 33.0 33.0Z" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><path d="M40.0 51.0H133.4Q163.8 51.0 163.8 71.9V203.8Q163.8 224.7 142.9 224.7H30.5Q9.5 224.7 9.5 203.8V71.9Q9.5 51.0 40.0 51.0Z" fill="url(#sweets)"/><rect x="20.8" y="21.3" width="131.8" height="15.7" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><rect x="12.1" y="1" width="149.1" height="22.3" rx="4.7" fill="var(--a-chair)"/><path d="M22.5 12.2H150.8" stroke="var(--a-chair-hi)" stroke-width="2.8"/><path d="M24.3 70.3V154.6" stroke="#fff" stroke-width="8.2" stroke-linecap="round" opacity=".7"/></svg></div>
+          <div class="plan-text">
+            <h3 data-i18n="pricing.plans.2.name">Intelligent</h3>
+            <p class="tag"><b data-i18n="pricing.plans.2.price">$8</b><span data-i18n="pricing.perMonth">a month</span></p>
+            <p class="credits" data-i18n="pricing.plans.2.credits">4,000,000 credits a month</p>
+            
+            <p class="buys" data-i18n="pricing.plans.2.buys">Enough for about 70 pictures, or 40 songs, or 21 clips</p>
+          </div>
+        </li>
+        <li class="plan">
+          <div class="stand"><svg class="jar" viewBox="0 0 222.0 300.0" style="--h:300.0" aria-hidden="true"><path d="M41.5 42.5H180.5Q219.5 42.5 219.5 79.0V261.0Q219.5 297.5 183.0 297.5H39.0Q2.5 297.5 2.5 261.0V79.0Q2.5 42.5 41.5 42.5Z" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><path d="M50.5 65.3H171.5Q210.5 65.3 210.5 92.8V261.0Q210.5 288.5 183.0 288.5H39.0Q11.5 288.5 11.5 261.0V92.8Q11.5 65.3 50.5 65.3Z" fill="url(#sweets)"/><rect x="26.6" y="27.5" width="168.7" height="19.0" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><rect x="15.5" y="1" width="190.9" height="28.5" rx="6.0" fill="var(--a-chair)"/><path d="M28.9 15.7H193.1" stroke="var(--a-chair-hi)" stroke-width="3.6"/><path d="M31.1 90.0V198.0" stroke="#fff" stroke-width="10.5" stroke-linecap="round" opacity=".7"/></svg></div>
+          <div class="plan-text">
+            <h3 data-i18n="pricing.plans.3.name">Pro</h3>
+            <p class="tag"><b data-i18n="pricing.plans.3.price">$14</b><span data-i18n="pricing.perMonth">a month</span></p>
+            <p class="credits" data-i18n="pricing.plans.3.credits">8,400,000 credits a month</p>
+            
+            <p class="buys" data-i18n="pricing.plans.3.buys">Enough for about 150 pictures, or 84 songs, or 44 clips</p>
+          </div>
+        </li>
+    </ul>
+    <p class="jarsnote" data-i18n="pricing.jarsNote">The jars are drawn to scale.</p>
+    <p class="terms" data-i18n="pricing.terms">Plans renew every month until you cancel. You can cancel at any time in the bot and keep the plan until the period you paid for ends. Unused plan credits don't carry over to the next period.</p>
+
+    <div class="extras">
+      <div class="extra-cols">
+        <h3 data-i18n="pricing.extrasTitle">Extra packs, paid once</h3>
+        <div class="pack"><svg class="jar" viewBox="0 0 125.0 168.9" style="--h:168.9" aria-hidden="true"><path d="M24.5 23.5H100.6Q122.5 23.5 122.5 43.0V147.0Q122.5 166.4 103.1 166.4H22.0Q2.5 166.4 2.5 147.0V43.0Q2.5 23.5 24.5 23.5Z" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><path d="M29.5 36.8H95.5Q117.4 36.8 117.4 51.2V147.0Q117.4 161.4 103.1 161.4H22.0Q7.6 161.4 7.6 147.0V51.2Q7.6 36.8 29.5 36.8Z" fill="url(#sweets)"/><rect x="15.0" y="15.0" width="95.0" height="12.4" fill="var(--jar-glass)" stroke="var(--jar-line)" stroke-width="4"/><rect x="8.8" y="1" width="107.5" height="16.0" rx="3.4" fill="var(--a-chair)"/><path d="M16.3 8.8H108.8" stroke="var(--a-chair-hi)" stroke-width="2.0"/><path d="M17.5 50.7V111.5" stroke="#fff" stroke-width="5.9" stroke-linecap="round" opacity=".7"/></svg>
+          <div><h4 data-i18n="pricing.pack.name">Credit pack</h4><p class="big" data-i18n="pricing.pack.price">$3</p><p><b data-i18n="pricing.pack.amount">1,500,000 credits</b></p><p class="muted" data-i18n="pricing.pack.body">For subscribers, when a plan runs out early. These credits do carry over.</p></div>
+        </div>
+        <div class="videos"><h4 data-i18n="pricing.video.name">Video packs</h4><p class="muted" data-i18n="pricing.video.body">For everyone, the free plan included. Video credits never expire and pay only for clips.</p>
+          <ul class="video-list">
+            <li><span class="big" data-i18n="pricing.video.packs.0.price">$5</span><div><b data-i18n="pricing.video.packs.0.clips">13 clips</b><svg class="film" viewBox="0 0 226 56" style="--w:226;--hh:56" aria-hidden="true"><rect x="0" y="0" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="28" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="50" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="72" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="94" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="116" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="138" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="160" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="182" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="204" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="0" y="30" width="72" height="26" rx="4" fill="var(--film)"/><rect x="6" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="28" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="50" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/></svg></div></li>
+            <li><span class="big" data-i18n="pricing.video.packs.1.price">$12</span><div><b data-i18n="pricing.video.packs.1.clips">34 clips</b><svg class="film" viewBox="0 0 226 116" style="--w:226;--hh:116" aria-hidden="true"><rect x="0" y="0" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="28" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="50" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="72" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="94" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="116" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="138" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="160" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="182" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="204" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="0" y="30" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="28" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="50" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="72" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="94" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="116" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="138" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="160" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="182" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="204" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="0" y="60" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="28" y="66" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="50" y="66" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="72" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="94" y="66" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="116" y="66" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="138" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="160" y="66" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="182" y="66" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="204" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="0" y="90" width="94" height="26" rx="4" fill="var(--film)"/><rect x="6" y="96" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="28" y="96" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="50" y="96" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="72" y="96" width="16" height="14" rx="2" fill="var(--film-0)"/></svg></div></li>
+            <li><span class="big" data-i18n="pricing.video.packs.2.price">$20</span><div><b data-i18n="pricing.video.packs.2.clips">58 clips</b><svg class="film" viewBox="0 0 226 176" style="--w:226;--hh:176" aria-hidden="true"><rect x="0" y="0" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="28" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="50" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="72" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="94" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="116" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="138" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="160" y="6" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="182" y="6" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="204" y="6" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="0" y="30" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="28" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="50" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="72" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="94" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="116" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="138" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="160" y="36" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="182" y="36" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="204" y="36" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="0" y="60" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="28" y="66" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="50" y="66" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="72" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="94" y="66" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="116" y="66" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="138" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="160" y="66" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="182" y="66" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="204" y="66" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="0" y="90" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="96" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="28" y="96" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="50" y="96" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="72" y="96" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="94" y="96" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="116" y="96" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="138" y="96" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="160" y="96" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="182" y="96" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="204" y="96" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="0" y="120" width="226" height="26" rx="4" fill="var(--film)"/><rect x="6" y="126" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="28" y="126" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="50" y="126" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="72" y="126" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="94" y="126" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="116" y="126" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="138" y="126" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="160" y="126" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="182" y="126" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="204" y="126" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="0" y="150" width="182" height="26" rx="4" fill="var(--film)"/><rect x="6" y="156" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="28" y="156" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="50" y="156" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="72" y="156" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="94" y="156" width="16" height="14" rx="2" fill="var(--film-0)"/><rect x="116" y="156" width="16" height="14" rx="2" fill="var(--film-1)"/><rect x="138" y="156" width="16" height="14" rx="2" fill="var(--film-2)"/><rect x="160" y="156" width="16" height="14" rx="2" fill="var(--film-0)"/></svg></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="costs">
+        <table><caption data-i18n="pricing.costsTitle">What one thing takes</caption>
+          <thead><tr><th scope="col" data-i18n="pricing.costsColumns.0">What you ask for</th><th scope="col" data-i18n="pricing.costsColumns.1">Credits, about</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="pricing.costs.0.0">A text reply</th><td data-i18n="pricing.costs.0.1">a few hundred on the free plan, up to a few thousand on paid ones; more for long documents and videos, or when you ask it to think harder</td></tr>
+            <tr><th scope="row" data-i18n="pricing.costs.1.0">A sticker</th><td data-i18n="pricing.costs.1.1">40,000 to 45,000</td></tr>
+            <tr><th scope="row" data-i18n="pricing.costs.2.0">A picture</th><td data-i18n="pricing.costs.2.1">56,000</td></tr>
+            <tr><th scope="row" data-i18n="pricing.costs.3.0">A song</th><td data-i18n="pricing.costs.3.1">100,000</td></tr>
+            <tr><th scope="row" data-i18n="pricing.costs.4.0">A 6-second clip</th><td data-i18n="pricing.costs.4.1">190,000</td></tr>
+          </tbody>
+        </table>
+        <div class="pay">
+      <div><p data-i18n="pricing.payment">Payments are handled by Polar (polar.sh), the merchant of record, so Polar is the seller on your receipt. Prices are in US dollars. Tax is added at checkout where it applies.</p><p class="pay-links"><a class="link" href="page.html#terms" data-i18n="pricing.links.terms">Terms</a><a class="link" href="page.html#refund" data-i18n="pricing.links.refunds">Refunds</a></p></div>
+      <a class="btn" href="https://t.me/miia_ai_assistant_bot" target="_blank" rel="noopener" data-i18n="hero.cta">Open Miia in Telegram</a>
+    </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 8. Questions -->
+<section class="section faq" id="questions" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title" data-i18n="faq.title">Questions</h2>
+    <div>
+          <details open><summary data-i18n="faq.items.0.q">What can't Miia do?<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></summary><div class="a"><p data-i18n="faq.items.0.a">It doesn't make GIFs or animated stickers, edit your video or audio files, set reminders, make Word, Excel or PowerPoint files, or download YouTube videos. And like any AI it gets things wrong sometimes, so check what matters.</p></div></details>
+          <details><summary data-i18n="faq.items.1.q">Is the free plan enough?<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></summary><div class="a"><p data-i18n="faq.items.1.a">For everyday questions, usually yes. The daily 8,300 credits cover several ordinary replies. If you save them all, they add up to a picture about once a week.</p></div></details>
+          <details><summary data-i18n="faq.items.2.q">How do I cancel a plan?<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></summary><div class="a"><p data-i18n="faq.items.2.a">In the bot, open 👤 My Settings, then 💳 Subscription, and press 🛑 Deactivate. The plan works until the end of the period you've paid for, then you're back on the free one. Nothing more is charged.</p></div></details>
+          <details><summary data-i18n="faq.items.3.q">Can I get a refund?<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></summary><div class="a"><p data-i18n="faq.items.3.a">Usually not: the credits are added as soon as you pay, so purchases are generally final. If you were charged twice, or what you paid for never arrived, write to miia.bot@atomicmail.io and it will be put right.</p><a class="link" href="page.html#refund" data-i18n="faq.items.3.link.label">Read about refunds</a></div></details>
+          <details><summary data-i18n="faq.items.4.q">What happens to my data?<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></summary><div class="a"><p data-i18n="faq.items.4.a">Miia keeps your conversation so it can remember what you talked about. To answer, it sends your messages and files to the AI services that do the work, such as OpenAI, Google and xAI. You can clear a chat's history in the bot whenever you want.</p><a class="link" href="page.html#privacy" data-i18n="faq.items.4.link.label">Read the privacy policy</a></div></details>
+          <details><summary data-i18n="faq.items.5.q">Who makes Miia?<svg width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 8 8 8-8"/></svg></summary><div class="a"><p data-i18n="faq.items.5.a">Marius Chik, an independent developer. You can write to him at miia.bot@atomicmail.io. Miia isn't affiliated with Telegram, OpenAI, Google or xAI.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Closing -->
+<section class="closing" aria-labelledby="closing-title">
+  <div class="wrap closing-in">
+    <h2 id="closing-title" data-i18n="closing.question">Where do I start?</h2>
+    <div class="ringed"><a class="btn" href="https://t.me/miia_ai_assistant_bot" target="_blank" rel="noopener" data-i18n="closing.cta">Open Miia in Telegram</a>
+      <svg class="ring-svg" viewBox="0 0 400 170" preserveAspectRatio="none" aria-hidden="true"><g class="ring ring-button"><path class="case" pathLength="1" stroke-width="12.25" d="M79.2 19.4C103.3 16.6 129.2 8.7 156.0 7.2C182.9 5.6 213.9 6.7 240.3 9.9C266.8 13.1 293.7 19.2 314.6 26.3C335.6 33.5 353.9 43.0 366.2 52.5C378.5 62.1 386.4 73.2 388.5 83.6C390.6 94.0 387.3 105.2 378.8 114.8C370.3 124.4 355.5 134.1 337.3 141.2C319.1 148.3 294.4 154.4 269.7 157.5C245.0 160.6 215.2 161.4 189.0 159.9C162.8 158.4 134.9 153.9 112.5 148.2C90.0 142.5 69.3 134.3 54.4 125.7C39.5 117.2 28.4 106.8 22.9 97.0C17.3 87.1 16.7 76.2 21.3 66.5C26.0 56.8 36.3 46.8 50.8 38.9C65.3 31.1 86.1 23.8 108.2 19.3C130.3 14.9 158.2 14.6 183.2 12.2"/><path class="red" pathLength="1" stroke-width="7" d="M79.2 19.4C103.3 16.6 129.2 8.7 156.0 7.2C182.9 5.6 213.9 6.7 240.3 9.9C266.8 13.1 293.7 19.2 314.6 26.3C335.6 33.5 353.9 43.0 366.2 52.5C378.5 62.1 386.4 73.2 388.5 83.6C390.6 94.0 387.3 105.2 378.8 114.8C370.3 124.4 355.5 134.1 337.3 141.2C319.1 148.3 294.4 154.4 269.7 157.5C245.0 160.6 215.2 161.4 189.0 159.9C162.8 158.4 134.9 153.9 112.5 148.2C90.0 142.5 69.3 134.3 54.4 125.7C39.5 117.2 28.4 106.8 22.9 97.0C17.3 87.1 16.7 76.2 21.3 66.5C26.0 56.8 36.3 46.8 50.8 38.9C65.3 31.1 86.1 23.8 108.2 19.3C130.3 14.9 158.2 14.6 183.2 12.2"/></g></svg></div>
+    <p data-i18n="closing.note">You get 250,000 credits to try it with. No card needed.</p>
+    <svg class="dog" viewBox="727 506 186 223" aria-hidden="true"><use href="#art-dog" x="727" y="506" width="186" height="230"/></svg>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="mark" href="landing.html" aria-label="Miia, home page"><svg viewBox="0 0 300 114" aria-hidden="true"><use href="#miia-mark"/></svg></a>
+        <p class="foot-about" data-i18n="footer.about">Miia is an AI helper in Telegram, made and run by Marius Chik, an independent developer.</p>
+      </div>
+      <nav class="foot-links" aria-label="Pages">
+        <a href="page.html#privacy" data-i18n="footer.links.privacy">Privacy</a>
+        <a href="page.html#terms" data-i18n="footer.links.terms">Terms</a>
+        <a href="page.html#refund" data-i18n="footer.links.refunds">Refunds</a>
+        <a href="page.html#contact" data-i18n="footer.links.contact">Contact</a>
+        <a href="page.html#changelog" data-i18n="footer.links.changelog">Changelog</a>
+      </nav>
+      <dl class="foot-small">
+        <dt data-i18n="footer.supportLabel">Support</dt>
+        <dd><a href="mailto:miia.bot@atomicmail.io">miia.bot@atomicmail.io</a> <a href="https://t.me/mariuschik" target="_blank" rel="noopener">@mariuschik</a></dd>
+        <dt data-i18n="footer.languageLabel">Language</dt>
+        <dd><a href="#" lang="en" hreflang="en" data-i18n="lang.en">English</a> <a href="#" lang="uk" hreflang="uk" data-i18n="lang.uk">Українська</a> <a href="#" lang="pl" hreflang="pl" data-i18n="lang.pl">Polski</a></dd>
+      </dl>
+    </div>
+    <div class="foot-end"><p data-i18n="footer.notAffiliated">Miia is not affiliated with Telegram, OpenAI, Google or xAI.</p><p data-i18n="footer.copyright">© 2026 Marius Chik</p></div>
+  </div>
+</footer>
+<script>
+(function(){
+  // Prototype only: in the site this is useTheme(), LangSwitcher and one effect in the Room section.
+  var root=document.documentElement,b=document.getElementById('theme');
+  function label(){b.setAttribute('aria-label',root.dataset.theme==='dark'?b.dataset.light:b.dataset.dark)}
+  label();
+  b.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('miia.theme',root.dataset.theme)}catch(e){}label()});
+  // Small screens: the picture is wider than the screen, so slide it to the thing that was asked for.
+  var scene=document.getElementById('scene');
+  function slide(smooth){
+    if(scene.scrollWidth<=scene.clientWidth)return;
+    var c=document.querySelector('input[name=find]:checked'),s=scene.querySelector('.spot[for="'+c.id+'"]');
+    scene.scrollTo({left:s.offsetLeft+s.offsetWidth/2-scene.clientWidth/2,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'});
+  }
+  slide(false);
+  document.querySelectorAll('input[name=find]').forEach(function(i){i.addEventListener('change',function(){slide(true)})});
+  // The clip plays once, for its 6 seconds, when it comes into view.
+  var clip=document.querySelector('.clip-shot');
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){clip.classList.add('seen');o.disconnect()}},{threshold:.6}).observe(clip);
+  var lang=document.querySelector('.lang');
+  document.addEventListener('click',function(e){if(!lang.contains(e.target))lang.open=false});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lang.open){lang.open=false;lang.querySelector('summary').focus()}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.55 var(--font-text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.012em;text-wrap:balance;overflow-wrap:break-word}
+h1{font-size:var(--t-h1);line-height:1}
+h2{font-size:var(--t-h2);line-height:1.04}
+h3{font-size:var(--t-h3);line-height:1.12}
+p{text-wrap:pretty}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:var(--section)}
+.lede{font-size:var(--t-lede);line-height:1.5;color:var(--ink-2);max-width:38em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--gutter);top:-80px;z-index:9;background:var(--btn);color:var(--on-btn);padding:12px 18px;border-radius:var(--r-s)}
+.skip:focus{top:12px}
+/* The focus ring is the page's red ring: red with a white line around it, so it shows on every ground. */
+:focus-visible{outline:3px solid var(--ring-case);outline-offset:3px;box-shadow:0 0 0 3px var(--ring);border-radius:var(--r-s)}
+
+.btn{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:14px 28px;border-radius:var(--r-m);background:var(--btn);color:var(--on-btn);font:800 1.25rem/1.15 var(--font-display);text-decoration:none;text-align:center;transition:background-color .15s,transform .15s var(--ease)}
+.btn:hover{background:var(--btn-hover)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible{border-radius:var(--r-m)}
+.btn-small{min-height:46px;padding:10px 18px;border-radius:14px;font-size:1.0625rem}
+.link{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--line)}
+.link:hover{text-decoration-color:currentColor}
+
+/* The mark is the name: a drawing of the whole word, coloured by currentColor, --mark-2 and --mark-3. */
+.mark{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.mark svg{flex:none;width:auto;height:36px}
+.mark:hover svg{transform:rotate(-3deg)}
+.mark svg{transition:transform .2s var(--ease)}
+
+/* The pen ring around a button */
+.ringed{position:relative;display:inline-block;margin:54px 0 50px}
+.ringed .ring-svg{position:absolute;left:-19%;top:-62%;width:138%;max-width:none;height:224%;overflow:visible;pointer-events:none}
+
+/* What a person writes */
+.you{width:fit-content;max-width:min(100%,24em);margin-left:auto;padding:12px 20px 13px;border-radius:22px 22px 6px 22px;background:var(--bubble);color:var(--on-bubble);font-size:1.25rem;line-height:1.35;font-weight:500}
+
+/* What a thing costs and the bot's buttons under it */
+.keys{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:4px;font-weight:600;font-size:1rem;text-align:center}
+.keys>span{display:flex;justify-content:center;gap:.45em;padding:11px 10px;border-radius:var(--r-s);background:color-mix(in srgb,var(--ink) 11%,transparent)}
+.cost{display:flex;gap:10px;margin-top:12px;font-weight:600}
+.cost::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 13%,transparent 15%),var(--a-brass)}
+
+/* List with blue dots (text pages) */
+.dots li{position:relative;padding-left:26px}
+.dots li+li{margin-top:10px}
+.dots li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--num)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

@@ -1,7 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap");
-
-:root {
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-}
+/* Fonts: one family, Commissioner (SIL OFL 1.1), cut into a flared display weight and a plain text range. */
+@font-face{font-family:"Commissioner Display";src:url("/fonts/commissioner-display-800-latin.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0100-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2248,U+2264,U+2265}
+@font-face{font-family:"Commissioner Display";src:url("/fonts/commissioner-display-800-cyrillic.woff2") format("woff2");font-weight:800;font-display:swap;unicode-range:U+0400-045F,U+0490,U+0491,U+04B0,U+04B1,U+02BC,U+2116,U+20B4}
+@font-face{font-family:"Commissioner Text";src:url("/fonts/commissioner-text-400-700-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0020-007E,U+00A0-00FF,U+0100-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2248,U+2264,U+2265}
+@font-face{font-family:"Commissioner Text";src:url("/fonts/commissioner-text-400-700-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0400-045F,U+0490,U+0491,U+04B0,U+04B1,U+02BC,U+2116,U+20B4}

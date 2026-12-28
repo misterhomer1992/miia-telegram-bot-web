@@ -1,80 +1,74 @@
-import { Link, useMatches } from "react-router";
-import logoUrl from "~/assets/miia-logo.jpg?w=72&format=webp&imagetools";
-import logoFallback from "~/assets/miia-logo.jpg?w=72&format=jpg&imagetools";
-import { localeFromRouteId } from "~/i18n/route";
+import { Link, useLocation } from "react-router";
+import { rememberLocale } from "~/components/LangSwitcher/rememberLocale";
+import { supportedLanguages } from "~/i18n/config";
+import { localizedPath } from "~/i18n/route";
+import { useRouteLocale } from "~/i18n/useRouteLocale";
 import { useT } from "~/i18n/useT";
+import { cx } from "~/lib/cx";
 import styles from "./Footer.module.css";
 
-type FooterLink = { label: string; href: string; external?: boolean };
-type FooterCol = { title: string; links: FooterLink[] };
+const PAGES = [
+  ["privacy", "/privacy"],
+  ["terms", "/terms"],
+  ["refunds", "/refund"],
+  ["contact", "/contact"],
+  ["changelog", "/changelog"],
+] as const;
 
 export function Footer() {
   const { t } = useT();
-  const cols = t("footer.columns", { returnObjects: true }) as FooterCol[];
-  const matches = useMatches();
-  const locale = localeFromRouteId(matches[matches.length - 1]?.id ?? "");
-  const homeHref = locale === "en" ? "/" : `/${locale}`;
-  const year = new Date().getFullYear();
+  const locale = useRouteLocale();
+  const { pathname } = useLocation();
   return (
-    <footer className={styles.footer} id="support">
+    <footer className={styles.foot}>
       <div className="wrap">
-        <div className={styles.grid}>
-          <div className={styles.brandCol}>
-            <Link to={homeHref} className={styles.brandRow} aria-label={t("nav.brand")}>
-              <picture>
-                <source srcSet={logoUrl} type="image/webp" />
-                <img
-                  src={logoFallback}
-                  alt=""
-                  width="36"
-                  height="36"
-                  className={styles.brandLogo}
-                />
-              </picture>
-              <span className={styles.brandText}>{t("nav.brand")}</span>
+        <div className={styles["foot-top"]}>
+          <div>
+            <Link className="mark" to={localizedPath("/", locale)} aria-label={t("nav.home")}>
+              <svg viewBox="0 0 300 114" aria-hidden="true">
+                <use href="#miia-mark" />
+              </svg>
             </Link>
-            <p className={styles.tagline}>{t("nav.brandSub")}</p>
+            <p className={styles["foot-about"]}>{t("footer.about")}</p>
           </div>
-          {cols.map((col, i) => (
-            <div key={i}>
-              <div className={styles.colTitle}>{col.title}</div>
-              <ul className={styles.linkList}>
-                {col.links.map((link, j) => (
-                  <li key={j}>
-                    <FooterLinkItem link={link} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav className={styles["foot-links"]} aria-label={t("footer.navLabel")}>
+            {PAGES.map(([key, path]) => (
+              <Link key={key} to={localizedPath(path, locale)}>
+                {t(`footer.links.${key}`)}
+              </Link>
+            ))}
+          </nav>
+          <dl className={styles["foot-small"]}>
+            <dt>{t("footer.supportLabel")}</dt>
+            <dd>
+              <a href="mailto:miia.bot@atomicmail.io">miia.bot@atomicmail.io</a>{" "}
+              <a href="https://t.me/mariuschik" target="_blank" rel="noopener noreferrer">
+                @mariuschik
+              </a>
+            </dd>
+            <dt>{t("footer.languageLabel")}</dt>
+            <dd>
+              {supportedLanguages.map((lang) => [
+                <Link
+                  key={lang}
+                  to={localizedPath(pathname, lang)}
+                  lang={lang}
+                  hrefLang={lang}
+                  onClick={() => rememberLocale(lang)}
+                >
+                  {t(`lang.${lang}`)}
+                </Link>,
+                " ",
+              ])}
+            </dd>
+          </dl>
         </div>
-        <div className={styles.bottom}>
-          <span>© {year} Miia</span>
-          <span>{t("footer.tg")}</span>
+        <div className={cx(styles, "foot-end")}>
+          <p>{t("footer.adults")}</p>
+          <p>{t("footer.notAffiliated")}</p>
+          <p>{t("footer.copyright")}</p>
         </div>
       </div>
     </footer>
-  );
-}
-
-function FooterLinkItem({ link }: { link: FooterLink }) {
-  const isInternal = link.href.startsWith("/") && !link.external;
-  if (isInternal) {
-    return (
-      <Link to={link.href} className={styles.link}>
-        {link.label}
-      </Link>
-    );
-  }
-  return (
-    <a
-      href={link.href}
-      className={styles.link}
-      target={link.external ? "_blank" : undefined}
-      rel={link.external ? "noopener noreferrer" : undefined}
-    >
-      {link.label}
-      <span className={styles.arrow}>↗</span>
-    </a>
   );
 }

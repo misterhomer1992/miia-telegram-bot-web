@@ -7,7 +7,7 @@ const LOCALES = ["en", "uk", "pl"] as const;
 // home index.html shell) means the browser receives the page's own correct
 // HTML and React *hydrates* it — avoiding the layout/theme flash that happens
 // when React discards the home shell and re-renders a different route.
-const PAGES = ["contact", "changelog", "privacy", "terms", "data-security", "success-url"];
+const PAGES = ["contact", "changelog", "privacy", "terms", "refund", "success-url"];
 
 function prerenderPaths(): string[] {
   const paths = ["/", "/uk", "/pl"];

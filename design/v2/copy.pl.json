@@ -1,0 +1,390 @@
+{
+  "meta": {
+    "title": "Miia, asystentka AI w Telegramie",
+    "description": "Pisz do Mii w Telegramie zwykłymi słowami. Odpowiada na pytania, rysuje obrazki, pisze piosenki, robi krótkie klipy, naklejki i pliki PDF. Start za darmo, plany od $5 miesięcznie."
+  },
+  "nav": {
+    "label": "Menu główne",
+    "home": "Miia, strona główna",
+    "skip": "Przejdź do treści",
+    "links": {
+      "what": "Co potrafi",
+      "start": "Jak zacząć",
+      "prices": "Ceny",
+      "questions": "Pytania"
+    },
+    "language": "Język",
+    "toDark": "Włącz ciemny motyw",
+    "toLight": "Włącz jasny motyw",
+    "cta": "Otwórz w Telegramie",
+    "ctaShort": "Otwórz"
+  },
+  "hero": {
+    "title": "Miia to asystentka AI w Twoim Telegramie",
+    "lede": "Napisz albo powiedz, czego potrzebujesz, tak jak do człowieka. Miia odpowiada na pytania, rysuje obrazki, pisze piosenki, robi naklejki i pliki PDF, a do tego czyta to, co jej wyślesz.",
+    "cta": "Otwórz Miię w Telegramie",
+    "note": "Zaczynasz za darmo i bez rejestracji: uruchom bota i pisz.",
+    "picture": "Rysunek salonu: komoda z gramofonem i papugą, pies w niebieskim fotelu, lampa stojąca, okno, telewizor i lodówka.",
+    "find": {
+      "intro": "Miia zakreśla rzeczy na Twoich zdjęciach. Spróbuj na tym obrazku:",
+      "legend": "Gdzie jest…",
+      "items": {
+        "collar": {
+          "ask": "obroża psa?",
+          "answer": "Na psie, w niebieskim fotelu. Wyślij Mii dowolne zdjęcie i zapytaj, gdzie coś jest: wróci z zakreślonym miejscem."
+        },
+        "picture": {
+          "ask": "latarnia morska?",
+          "answer": "W ramce nad lodówką. Taki obrazek Miia narysuje z jednego zdania. Przerobi też zdjęcie, które wyślesz."
+        },
+        "clip": {
+          "ask": "klip wideo?",
+          "answer": "W telewizorze. To ta sama latarnia, tylko w ruchu: Miia zamienia jeden obrazek w 6-sekundowy klip z dźwiękiem."
+        },
+        "song": {
+          "ask": "piosenka?",
+          "answer": "Na gramofonie. Powiedz, o czym ma być, albo wyślij własny tekst. Będzie gotowa w niecałą minutę."
+        },
+        "sticker": {
+          "ask": "naklejka?",
+          "answer": "Na drzwiach lodówki, śpiące awokado. Naklejki, o które prosisz, trafiają do Twojego własnego zestawu w Telegramie."
+        },
+        "chart": {
+          "ask": "wykres?",
+          "answer": "Na lodówce, pod magnesem. Podaj Mii liczby, a przyśle plik PDF z wykresem w środku."
+        },
+        "voice": {
+          "ask": "papuga?",
+          "answer": "Na książkach. Powtarza wszystko, co usłyszy. Miia robi coś podobnego z głosówkami: przekaż jej wiadomość, a dostaniesz jej tekst i sens."
+        },
+        "book": {
+          "ask": "gruba książka?",
+          "answer": "Na komodzie, po lewej. Nie musisz czytać całej: wyślij Mii dokument, link albo film z YouTube i pytaj."
+        }
+      }
+    }
+  },
+  "makes": {
+    "title": "Zacznij od obrazka, a potem idź dalej",
+    "lede": "Piszesz wiadomość, a Miia odsyła wynik jako wiadomość. Następną możesz go zmienić, ożywić albo zrobić z niego coś innego.",
+    "you": "Ty",
+    "picture": {
+      "ask": "narysuj przytulną latarnię morską o zachodzie słońca",
+      "alt": "Obrazek: latarnia morska w paski na skale o zachodzie słońca, obok mały domek.",
+      "buttons": [
+        { "icon": "🎬", "label": "Animate" },
+        { "icon": "🗑️", "label": "Delete result" }
+      ],
+      "title": "Obrazek",
+      "body": "Z opisu albo ze zdjęcia, do którego dopiszesz, co zmienić. Miia potrafi też połączyć do 5 zdjęć w jeden obrazek.",
+      "cost": "Około 56 000 kredytów"
+    },
+    "clip": {
+      "ask": "niech światło się obraca, a fale płyną",
+      "alt": "Ta sama latarnia jako klip wideo: światło się obraca, a fale się poruszają.",
+      "duration": "0:06",
+      "title": "Klip wideo",
+      "body": "6 sekund, z dźwiękiem. Klip zawsze powstaje z jednego obrazka, Twojego albo narysowanego przez Miię, i trwa to kilka minut.",
+      "cost": "Około 190 000 kredytów. W planie darmowym pierwszy klip jest gratis."
+    },
+    "sticker": {
+      "ask": "zrób z tego naklejkę",
+      "alt": "Latarnia morska jako naklejka z grubą białą obwódką.",
+      "button": { "icon": "🗑️", "label": "Remove" },
+      "title": "Naklejka",
+      "body": "Wycięta i dodana do Twojego zestawu. Możesz ją wysłać każdemu w Telegramie.",
+      "cost": "Około 40 000-45 000 kredytów"
+    }
+  },
+  "song": {
+    "title": "Piosenka o czymkolwiek",
+    "body": "Powiedz, o czym ma być i jak ma brzmieć, albo wyślij własny tekst. Ze śpiewem lub bez, gotowa w niecałą minutę.",
+    "ask": "napisz jazzową piosenkę o kocie, który nie lubi poniedziałków",
+    "track": "Nie przed południem",
+    "performer": "Miia",
+    "lyricsHeader": "Tekst piosenki „Nie przed południem”",
+    "lyrics": [
+      "Budzik dzwonił o siódmej,",
+      "udałem, że mocno śpię.",
+      "Miska jest w połowie pusta,",
+      "a poniedziałek zjada mnie."
+    ],
+    "change": "zrób wolniejszy refren",
+    "changeNote": "Wraca ta sama piosenka, zmienione jest tylko to.",
+    "cost": "Około 100 000 kredytów i tyle samo za każdą zmianę"
+  },
+  "pdf": {
+    "title": "PDF z Twoimi liczbami",
+    "body": "Podaj Mii liczby albo poproś, żeby zapisała to, o czym właśnie rozmawialiście. Dostaniesz plik A4 z tekstem, tabelami i wykresami.",
+    "ask": "wykres kołowy: czynsz 500, jedzenie 300, rozrywka 120",
+    "alt": "Strona pliku PDF: wykres kołowy i tabela miesięcznego budżetu.",
+    "file": "Budżet miesięczny.pdf",
+    "sheetTitle": "Budżet miesięczny",
+    "columns": ["Pozycja", "Kwota", "Udział"],
+    "rows": [
+      ["Czynsz", "500", "54%"],
+      ["Jedzenie", "300", "33%"],
+      ["Rozrywka", "120", "13%"]
+    ],
+    "total": ["Razem", "920", "100%"],
+    "cost": "Kosztuje mniej więcej tyle, co długa odpowiedź"
+  },
+  "reads": {
+    "title": "Wyślij to, co masz",
+    "lede": "Miia patrzy, czyta i słucha, a potem odpowiada na Twoje pytanie.",
+    "ask": "gdzie są moje klucze?",
+    "photoAlt": "Zdjęcie wieszaka z płaszczem, żółtym szalikiem i torbą. Klucze na drugim haczyku są zakreślone na czerwono.",
+    "reply": "Twoje klucze są na drugim haczyku, obok żółtego szalika.",
+    "items": [
+      {
+        "title": "Zdjęcie",
+        "body": "Zapytaj, co na nim jest, co mówi drobny druk albo gdzie coś leży. Miia zakreśli to na czerwono."
+      },
+      {
+        "title": "Dokument",
+        "body": "PDF, DOCX i podobne pliki. Pytaj zwykłymi słowami, a odpowiedź będzie z tekstu."
+      },
+      {
+        "title": "Link",
+        "body": "Miia otworzy stronę i powie, co na niej jest."
+      },
+      {
+        "title": "Film z YouTube",
+        "body": "Wyślij link i poproś o streszczenie albo zapytaj o konkretny fragment."
+      },
+      {
+        "title": "Głosówka",
+        "body": "Mów zamiast pisać. Możesz też włączyć odpowiedzi na głos."
+      },
+      {
+        "title": "Cudza głosówka",
+        "body": "Przekaż ją i przeczytaj: dostaniesz tekst i krótki sens."
+      }
+    ]
+  },
+  "chats": {
+    "title": "Pytaj o wszystko, a tematy trzymaj osobno",
+    "body": "Miia odpowiada na pytania i szuka w internecie. Model AI do każdej rozmowy wybiera sama, spośród modeli OpenAI i Google. W płatnym planie możesz poprosić, żeby pomyślała dokładniej, i wtedy sięgnie po mocniejszy.",
+    "body2": "Możesz też mieć do 10 własnych czatów. Każdy to osobny temat w Telegramie z własnymi instrukcjami.",
+    "ask": "utwórz czat: nauczyciel angielskiego",
+    "listLabel": "Przykład tematów w Telegramie",
+    "topics": [
+      { "icon": "💬", "name": "Main", "note": "O czymkolwiek" },
+      { "icon": "📚", "name": "Nauczyciel angielskiego", "note": "Poprawiaj błędy i krótko je tłumacz" },
+      { "icon": "🍲", "name": "Kolacje", "note": "Proste przepisy dla dwojga, bez grzybów" },
+      { "icon": "🚆", "name": "Wyjazd do Gdańska", "note": "Pociągiem, tanio, z planem na deszcz" }
+    ]
+  },
+  "start": {
+    "title": "Jak zacząć",
+    "steps": [
+      {
+        "title": "Otwórz bota",
+        "body": "Telegram pokaże czat z tym obrazkiem i nazwą Miia AI."
+      },
+      {
+        "title": "Uruchom go",
+        "body": "Naciśnij przycisk na dole czatu i wybierz język: angielski, ukraiński albo rosyjski. W tym języku Miia ma menu i odpowiada, polskiego jeszcze nie ma. Bez formularza, e-maila i hasła."
+      },
+      {
+        "title": "Napisz pierwszą wiadomość",
+        "body": "Brak pomysłu? Naciśnij „💡 What can you do?”."
+      }
+    ],
+    "avatarAlt": "Zdjęcie profilowe Mii w Telegramie: litera M z żółtych i białych pasków papieru na ciemnoturkusowym kole",
+    "botName": "Miia AI",
+    "botHandle": "@miia_ai_assistant_bot"
+  },
+  "pricing": {
+    "title": "Ile to kosztuje",
+    "lede": "Za wszystko, co robi Miia, płaci się kredytami. Część dostajesz za darmo i możesz zostać przy planie darmowym tak długo, jak chcesz. Plany i pakiety kupuje się w samym bocie, w sekcji 💳 Subscription.",
+    "jarsNote": "Słoiki są narysowane w skali.",
+    "perMonth": "miesięcznie",
+    "plans": [
+      {
+        "id": "free",
+        "name": "Darmowy",
+        "price": "$0",
+        "credits": "250 000 kredytów na start",
+        "more": "Potem 8 300 więcej każdego dnia. Niewykorzystane zbierają się do 250 000. Jeden darmowy klip wideo, jeden raz.",
+        "buys": "Wystarczy na około 4 obrazki albo 2 piosenki"
+      },
+      {
+        "id": "basic",
+        "name": "Basic",
+        "price": "$5",
+        "credits": "2 000 000 kredytów miesięcznie",
+        "buys": "Wystarczy na około 35 obrazków, 20 piosenek albo 10 klipów"
+      },
+      {
+        "id": "intelligent",
+        "name": "Intelligent",
+        "price": "$8",
+        "credits": "4 000 000 kredytów miesięcznie",
+        "buys": "Wystarczy na około 70 obrazków, 40 piosenek albo 21 klipów"
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "price": "$14",
+        "credits": "8 400 000 kredytów miesięcznie",
+        "buys": "Wystarczy na około 150 obrazków, 84 piosenki albo 44 klipy"
+      }
+    ],
+    "terms": "Plany odnawiają się co miesiąc, dopóki ich nie anulujesz. Możesz to zrobić w bocie w każdej chwili, a plan działa do końca opłaconego okresu. Niewykorzystane kredyty z planu nie przechodzą na następny okres.",
+    "extrasTitle": "Pakiety jednorazowe",
+    "pack": {
+      "name": "Pakiet kredytów",
+      "price": "$3",
+      "amount": "1 500 000 kredytów",
+      "body": "Dla subskrybentów, gdy plan skończy się wcześniej. Te kredyty przechodzą dalej."
+    },
+    "video": {
+      "name": "Pakiety wideo",
+      "body": "Dla każdego, także w planie darmowym. Kredyty wideo nie wygasają i służą tylko do klipów.",
+      "packs": [
+        { "price": "$5", "clips": "13 klipów" },
+        { "price": "$12", "clips": "34 klipy" },
+        { "price": "$20", "clips": "58 klipów" }
+      ]
+    },
+    "costsTitle": "Ile kosztuje jedna rzecz",
+    "costsColumns": ["O co prosisz", "Kredytów, około"],
+    "costs": [
+      ["Odpowiedź tekstowa", "kilkaset w planie darmowym, do kilku tysięcy w płatnym; więcej przy długich dokumentach i filmach albo gdy poprosisz, żeby pomyślała dokładniej"],
+      ["Naklejka", "40 000-45 000"],
+      ["Obrazek", "56 000"],
+      ["Piosenka", "100 000"],
+      ["Klip, 6 sekund", "190 000"]
+    ],
+    "payment": "Płatności obsługuje Polar (polar.sh), oficjalny sprzedawca (merchant of record), więc to Polar widnieje na rachunku. Ceny są w dolarach amerykańskich. Podatek, jeśli obowiązuje, jest doliczany przy płatności.",
+    "links": {
+      "terms": "Warunki",
+      "refunds": "Zwroty"
+    }
+  },
+  "faq": {
+    "title": "Pytania",
+    "items": [
+      {
+        "q": "Czego Miia nie potrafi?",
+        "a": "Nie robi GIF-ów ani animowanych naklejek, nie edytuje Twoich plików wideo i audio, nie ustawia przypomnień, nie tworzy plików Word, Excel ani PowerPoint i nie pobiera filmów z YouTube. I jak każda AI czasem się myli, więc ważne rzeczy sprawdzaj."
+      },
+      {
+        "q": "Czy plan darmowy wystarczy?",
+        "a": "Do codziennych pytań zwykle tak. 8 300 kredytów dziennie to kilka zwykłych odpowiedzi. Jeśli ich nie ruszysz, mniej więcej po tygodniu uzbiera się na obrazek."
+      },
+      {
+        "q": "Jak anulować plan?",
+        "a": "W bocie otwórz 👤 My Settings, potem 💳 Subscription i naciśnij 🛑 Deactivate. Plan działa do końca opłaconego okresu, a potem wracasz na darmowy. Nic więcej nie zostanie pobrane."
+      },
+      {
+        "q": "Czy mogę dostać zwrot pieniędzy?",
+        "a": "Zwykle nie: kredyty trafiają do Ciebie od razu po płatności, więc zakupy są co do zasady ostateczne. Jeśli opłata została pobrana dwa razy albo zakup nie dotarł, napisz na miia.bot@atomicmail.io, a zostanie to naprawione.",
+        "link": { "label": "Zasady zwrotów", "to": "/refund" }
+      },
+      {
+        "q": "Co się dzieje z moimi danymi?",
+        "a": "Miia przechowuje Waszą rozmowę, żeby pamiętać, o czym była mowa. Żeby odpowiedzieć, wysyła Twoje wiadomości i pliki do usług AI, które wykonują pracę, takich jak OpenAI, Google i xAI. Historię czatu możesz wyczyścić w bocie, kiedy chcesz.",
+        "link": { "label": "Przeczytaj politykę prywatności", "to": "/privacy" }
+      },
+      {
+        "q": "Kto robi Miię?",
+        "a": "Marius Chik, niezależny programista. Możesz do niego napisać na miia.bot@atomicmail.io. Miia nie jest powiązana z Telegramem, OpenAI, Google ani xAI."
+      }
+    ]
+  },
+  "closing": {
+    "question": "Gdzie jest początek?",
+    "cta": "Otwórz Miię w Telegramie",
+    "note": "Na start dostajesz 250 000 kredytów. Bez podawania karty."
+  },
+  "footer": {
+    "about": "Miia to asystentka AI w Telegramie. Tworzy ją i prowadzi Marius Chik, niezależny programista.",
+    "navLabel": "Strony",
+    "links": {
+      "privacy": "Prywatność",
+      "terms": "Warunki",
+      "refunds": "Zwroty",
+      "contact": "Kontakt",
+      "changelog": "Co nowego"
+    },
+    "supportLabel": "Pomoc",
+    "languageLabel": "Język",
+    "adults": "Miia jest dla dorosłych, od 18 lat. Odpowiedzi AI mogą być błędne i nie są poradą medyczną, prawną ani finansową.",
+    "notAffiliated": "Miia nie jest powiązana z Telegramem, OpenAI, Google ani xAI.",
+    "copyright": "© 2026 Marius Chik"
+  },
+  "pages": {
+    "contents": "Na tej stronie",
+    "contact": {
+      "meta": {
+        "title": "Kontakt | Miia",
+        "description": "Napisz do osoby, która tworzy Miię: miia.bot@atomicmail.io albo @mariuschik w Telegramie."
+      },
+      "title": "Kontakt",
+      "lede": "Pytanie, problem, zwrot albo prośba o usunięcie danych: napisz, odpowie Marius, który tworzy Miię. Staramy się odpowiadać w ciągu dwóch dni roboczych.",
+      "emailLabel": "E-mail",
+      "telegramLabel": "Telegram",
+      "tipsTitle": "Warto podać",
+      "tips": [
+        "swoją nazwę użytkownika w Telegramie, żeby dało się znaleźć konto",
+        "przy płatności: numer zamówienia i adres e-mail z rachunku od Polar",
+        "o co prosisz Miię i co przyszło zamiast tego"
+      ],
+      "cta": "Napisz e-mail"
+    },
+    "changelog": {
+      "meta": {
+        "title": "Co nowego | Miia",
+        "description": "Co nowego w Mii, miesiąc po miesiącu."
+      },
+      "title": "Co nowego",
+      "lede": "Zmiany w Mii, miesiąc po miesiącu.",
+      "entries": [
+        {
+          "date": "2026-12",
+          "dateLabel": "Grudzień 2026",
+          "title": "Pliki, piosenki, naklejki i kółko we właściwym miejscu",
+          "body": "Duży miesiąc. Wszystko poniżej działa w każdym czacie z Miią.",
+          "items": [
+            "Pliki PDF z tabelami i wykresami, z Twojej rozmowy albo Twoich liczb.",
+            "Naklejki z opisu lub zdjęcia, dodawane do Twojego własnego zestawu.",
+            "Piosenki i muzyka instrumentalna, z pomysłu albo z własnego tekstu. Gotową piosenkę można zmienić.",
+            "Klipy wideo w każdym czacie: 6 sekund z dźwiękiem, z jednego obrazka.",
+            "Zapytaj, gdzie coś jest na zdjęciu, a wróci zakreślone.",
+            "Obrazki można tworzyć i edytować w każdym czacie, a nie w osobnym.",
+            "Przekaż głosówkę, a dostaniesz jej tekst i krótki sens.",
+            "W planie darmowym 8 300 kredytów przychodzi teraz codziennie, do 250 000."
+          ]
+        },
+        {
+          "date": "2026-05",
+          "dateLabel": "Maj 2026",
+          "title": "Nowa strona",
+          "body": "Strona została przeprojektowana i jest teraz w trzech językach: angielskim, ukraińskim i polskim.",
+          "items": []
+        }
+      ]
+    }
+  },
+  "success": {
+    "meta": {
+      "title": "Płatność przyjęta | Miia",
+      "description": "Płatność się powiodła. Wróć do Mii w Telegramie."
+    },
+    "title": "Dziękujemy, płatność się powiodła",
+    "body": "To, co kupujesz, jest już w drodze do bota. Miia napisze do Ciebie w Telegramie, gdy tylko kredyty zostaną dodane.",
+    "question": "Gdzie są moje kredyty?",
+    "answer": "W bocie, w sekcji 💳 Subscription.",
+    "cta": "Otwórz Miię w Telegramie",
+    "help": "Po kilku minutach nadal nic? Napisz na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) i podaj e-mail z rachunku.",
+    "close": "Tę kartę możesz zamknąć.",
+    "pictureAlt": "Pełny słoik kredytów na półce, zakreślony na czerwono."
+  },
+  "lang": {
+    "en": "English",
+    "uk": "Українська",
+    "pl": "Polski"
+  }
+}

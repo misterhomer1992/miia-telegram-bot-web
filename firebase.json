@@ -10,10 +10,14 @@
         "headers": [{ "key": "Cache-Control", "value": "public,max-age=31536000,immutable" }]
       },
       {
-        "source": "**/*.html",
+        "source": "!**/*.@(js|css|woff2|webp|avif|jpg|png|svg)",
         "headers": [{ "key": "Cache-Control", "value": "public,max-age=0,must-revalidate" }]
       }
     ],
-    "rewrites": [{ "source": "**", "destination": "/index.html" }]
+    "redirects": [
+      { "source": "/data-security", "destination": "/privacy", "type": 301 },
+      { "source": "/uk/data-security", "destination": "/uk/privacy", "type": 301 },
+      { "source": "/pl/data-security", "destination": "/pl/privacy", "type": 301 }
+    ]
   }
 }

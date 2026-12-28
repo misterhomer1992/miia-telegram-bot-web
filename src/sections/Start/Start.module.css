@@ -1,0 +1,11 @@
+.steps{display:grid;gap:40px;margin-top:clamp(36px,5vw,64px);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;gap:0 20px}
+.steps li::before{content:counter(s);grid-row:1/span 3;font:800 clamp(5rem,8vw,8.5rem)/.76 var(--font-display);color:var(--num)}
+.steps p{margin-top:8px;color:var(--ink-2);max-width:24em}
+.botcard{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.botcard img{width:80px;height:80px;border-radius:50%}
+.botcard b{display:block;line-height:1.3}
+.botcard span{color:var(--ink-2);overflow-wrap:anywhere}
+/* Narrow three-column layouts: the handle needs the numeral's column too. */
+@media (min-width:900px) and (max-width:1279px){.botcard{grid-column:1/-1}}
+@media (min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:48px}}

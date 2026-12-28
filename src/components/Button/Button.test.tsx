@@ -21,13 +21,24 @@ describe("Button", () => {
     expect(fn).toHaveBeenCalledOnce();
   });
 
-  it("applies variant attribute for styling", () => {
-    render(<Button variant="ghost">G</Button>);
-    expect(screen.getByRole("button")).toHaveAttribute("data-variant", "ghost");
+  it("is primary by default and small on request", () => {
+    render(
+      <>
+        <Button>Big</Button>
+        <Button variant="small">Small</Button>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Big" })).toHaveClass("btn");
+    expect(screen.getByRole("button", { name: "Big" })).not.toHaveClass("btn-small");
+    expect(screen.getByRole("button", { name: "Small" })).toHaveClass("btn", "btn-small");
   });
 
   it("opens external links in a new tab securely", () => {
-    render(<Button href="https://example.com" external>Open</Button>);
+    render(
+      <Button href="https://example.com" external>
+        Open
+      </Button>,
+    );
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");

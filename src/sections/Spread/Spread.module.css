@@ -1,0 +1,36 @@
+.spread{display:grid}
+.leaf{padding:var(--section) var(--gutter)}
+.leaf-song{background:var(--sun-ground);display:flex;flex-direction:column}
+.leaf-song .leaf-in{width:100%}
+.stand-art{width:min(300px,56%);height:auto;margin:48px auto calc(-1*var(--section));flex:none}
+@media (min-width:980px){.stand-art{margin-top:auto}}
+.leaf-pdf{background:var(--sky-ground);overflow:hidden}
+.leaf-in{max-width:40rem}
+.leaf h2+p{margin-top:16px;max-width:32em}
+.leaf :global(.you){margin-top:36px}
+.track{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 20px 14px 14px;border-radius:5px 22px 0 0;background:var(--sheet);color:var(--sheet-ink)}
+.play{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--a-chair)}
+.track b{display:block;font:800 1.25rem/1.2 var(--font-display)}
+.track span{color:var(--sheet-2)}
+.lyrics{margin-top:-1px;padding:4px 20px 18px 14px;border-radius:0 0 22px 22px;background:var(--sheet);color:var(--sheet-ink)}
+.lyrics p{font-weight:600}
+.lyrics blockquote{margin:8px 0 0;padding:10px 16px 12px;border-left:4px solid var(--a-chair);border-radius:6px;background:#4b7dcb1c}
+.lyrics blockquote span{display:block}
+.leaf :global(.you).second{margin-top:14px}
+.after{margin-top:12px}
+.sheet{position:relative;width:min(100%,430px);margin:22px 0 0;padding:44px 40px 30px;background:var(--sheet);color:var(--sheet-ink);transform:rotate(-2deg);box-shadow:10px 12px 0 #17332a1f;font-size:1rem}
+.sheet h3{font:700 1.75rem/1.15 var(--font-text);letter-spacing:-.01em}
+.sheet svg{width:62%;margin:22px auto}
+.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:7px 4px;text-align:right;border-bottom:1.500px solid #dfe5df;font-weight:400}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet thead th,.sheet tfoot td{font-weight:700}
+.sheet tfoot td{border-bottom:0}
+.sheet i{display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:3px}
+.sheet .page{margin-top:26px;text-align:center;color:var(--sheet-2);font-size:.875rem}
+.filename{display:flex;gap:.45em;margin-top:30px;font-weight:600}
+@media (min-width:980px){.spread{grid-template-columns:1fr 1fr}
+  .leaf-song{padding-left:max(var(--gutter),100% - var(--wrap)/2)}
+  .leaf-pdf{padding-right:max(var(--gutter),100% - var(--wrap)/2);padding-left:clamp(48px,6vw,96px)}
+  .leaf-in{max-width:38rem}
+}

@@ -1,0 +1,21 @@
+.makes :global(.lede){margin-top:18px}
+.makes-grid{display:grid;gap:72px;margin-top:clamp(40px,5vw,72px)}
+.make h3{margin-top:26px}
+.make h3+p{margin-top:8px;color:var(--ink-2);max-width:32em}
+.shot{margin-top:14px}
+.shot svg{width:100%;height:auto;border-radius:var(--r-s)}
+.clip-shot{position:relative}
+.clip-shot::before{content:attr(data-time);position:absolute;left:12px;top:12px;padding:3px 10px;border-radius:9px;background:#0f2522c7;color:#fff;font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.clip-shot svg{--loops:2}
+.clip-shot.seen svg{--play:running}
+.sticker-shot{width:min(280px,72%);margin:22px 0 0}
+.sticker-shot svg{width:100%;height:auto;transform:rotate(-5deg);filter:drop-shadow(0 7px 0 #17332a24)}
+.sticker-shot :global(.keys){margin-top:18px}
+@media (min-width:900px){
+  .makes-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px clamp(48px,6vw,96px)}
+  .make-clip{margin-top:clamp(120px,15vw,220px)}
+  .sticker-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center}
+  .sticker-row :global(.you){grid-column:1}
+  .sticker-shot{grid-column:1;width:min(56%,380px);margin:-20px auto 0 6%}
+  .sticker-words{grid-column:2;grid-row:1/span 2}
+}

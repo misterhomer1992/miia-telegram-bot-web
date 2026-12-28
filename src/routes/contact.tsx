@@ -1,38 +1,47 @@
-import { useMatches } from "react-router";
 import { Button } from "~/components/Button/Button";
 import { setupI18n } from "~/i18n/config";
-import { localeFromRouteId } from "~/i18n/route";
 import { pageMeta } from "~/i18n/pageMeta";
+import { useRouteLocale } from "~/i18n/useRouteLocale";
 import { useT } from "~/i18n/useT";
+import { cx } from "~/lib/cx";
 import { PageLayout } from "~/sections/PageLayout/PageLayout";
+import styles from "./contact.module.css";
 
 export const meta = pageMeta("contact");
 
 const CONTACT_EMAIL = "miia.bot@atomicmail.io";
 
 export default function Contact() {
-  const matches = useMatches();
-  const locale = localeFromRouteId(matches[matches.length - 1]?.id ?? "");
-  setupI18n(locale);
+  setupI18n(useRouteLocale());
 
   const { t } = useT();
+  const tips = t("pages.contact.tips", { returnObjects: true }) as string[];
   return (
-    <PageLayout locale={locale} title={t("pages.contact.title")} lede={t("pages.contact.lede")}>
-      <div>
-        <p style={{ marginTop: 0, marginBottom: 4, fontSize: 14, color: "var(--text-3)", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-          {t("pages.contact.emailLabel")}
-        </p>
-        <p style={{ fontSize: 22, margin: "0 0 20px" }}>
-          <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--text)", textDecoration: "underline" }}>
-            {CONTACT_EMAIL}
-          </a>
-        </p>
-        <p style={{ marginTop: 0, marginBottom: 24, fontSize: 14, color: "var(--text-3)" }}>
-          {t("pages.contact.emailNote")}
-        </p>
-        <Button href={`mailto:${CONTACT_EMAIL}`} external variant="primary">
-          {t("pages.contact.cta")}
-        </Button>
+    <PageLayout title={t("pages.contact.title")} lede={t("pages.contact.lede")} prop="dog">
+      <div className={cx(styles, "wrap reach")}>
+        <div>
+          <dl>
+            <dt>{t("pages.contact.emailLabel")}</dt>
+            <dd>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            </dd>
+            <dt>{t("pages.contact.telegramLabel")}</dt>
+            <dd>
+              <a href="https://t.me/mariuschik" target="_blank" rel="noopener noreferrer">
+                @mariuschik
+              </a>
+            </dd>
+          </dl>
+          <Button href={`mailto:${CONTACT_EMAIL}`}>{t("pages.contact.cta")}</Button>
+        </div>
+        <section className={styles.tips} aria-labelledby="tips-title">
+          <h2 id="tips-title">{t("pages.contact.tipsTitle")}</h2>
+          <ul className="dots">
+            {tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </section>
       </div>
     </PageLayout>
   );

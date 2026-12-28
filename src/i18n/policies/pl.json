@@ -1,0 +1,352 @@
+{
+  "privacy": {
+    "title": "Polityka prywatności",
+    "metaDescription": "Jakie dane zbierają bot Miia w Telegramie i ta strona, które firmy je przetwarzają, jak długo je przechowujemy i jak je usunąć.",
+    "lede": "Co Miia o Państwu przechowuje, które firmy to widzą i jak doprowadzić do usunięcia danych.",
+    "updated": "Ostatnia aktualizacja: 27 grudnia 2026 r.",
+    "sections": [
+      {
+        "id": "scope",
+        "heading": "Czego dotyczy ta polityka",
+        "body": [
+          "Ta polityka wyjaśnia, jakie dane Miia zbiera, gdy korzystają Państwo z bota w Telegramie ([@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot)) lub z tej strony, w jakim celu i jak doprowadzić do ich usunięcia.",
+          "Miię tworzy i prowadzi Marius Chik, niezależny programista. We wszystkich sprawach dotyczących Państwa danych prosimy pisać na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie."
+        ]
+      },
+      {
+        "id": "bot-data",
+        "heading": "Co zbieramy w bocie",
+        "body": [
+          "Miia nie ma osobnych kont: to Telegram informuje bota, kto pisze. Państwa zdjęcia, wiadomości głosowe i pliki pozostają na czacie w Telegramie. Bot pobiera plik z Telegrama, gdy go potrzebuje, i nie zachowuje własnej kopii. Wyjątkiem są duże dokumenty, o których piszemy niżej.",
+          "Jeśli przekazują Państwo cudzą wiadomość głosową, bot zapisuje jej tekst oraz nazwę nadawcy widoczną w Telegramie. Prosimy przesyłać tylko takie materiały o innych osobach, którymi wolno się Państwu dzielić, i nie wysyłać haseł ani numerów kart.",
+          "Nasze dzienniki techniczne zapisują zdarzenia i błędy wraz z Państwa identyfikatorem w Telegramie. Wpis o błędzie może zawierać fragment wiadomości lub odpowiedzi.",
+          "Aby odpowiadać i pamiętać rozmowę, przechowujemy:"
+        ],
+        "list": [
+          "Państwa identyfikator w Telegramie, nazwę użytkownika, imię i nazwisko, język oraz ustawienia bota;",
+          "tekst „About me” (o sobie), jeśli go Państwo wpiszą;",
+          "Państwa rozmowy: to, co Państwo piszą, tekst Państwa wiadomości głosowych, odpowiedzi Mii (w tym tekst plików PDF, które tworzy) oraz instrukcje utworzonych przez Państwa czatów. Starsze części długiej rozmowy zastępuje krótkie podsumowanie;",
+          "odnośniki do zdjęć i filmów z YouTube na czacie oraz opisy, na podstawie których Miia stworzyła obrazy, naklejki, klipy i piosenki;",
+          "dokumenty: nazwę i odnośnik do pliku. Mały dokument bot odczytuje z Telegrama za każdym razem, gdy jest potrzebny. Duży jest kopiowany do wyszukiwarki dokumentów Google i pozostaje tam, dopóki nie wyczyszczą Państwo czatu;",
+          "zakres korzystania z bota: liczbę tekstów, obrazów, klipów i piosenek według dni i modeli AI oraz saldo kredytów."
+        ]
+      },
+      {
+        "id": "use",
+        "heading": "Do czego używamy danych",
+        "body": [
+          "Używamy tych danych, aby odpowiadać, pamiętać rozmowę, liczyć kredyty oraz znajdować i usuwać błędy. Nie sprzedajemy ich, nie wyświetlamy reklam i nie trenujemy modeli AI na Państwa rozmowach.",
+          "Po naszej stronie zapisane rozmowy może czytać wyłącznie programista, który prowadzi Miię, i tylko po to, aby usługa działała, albo by Państwu pomóc, gdy o to Państwo poproszą."
+        ]
+      },
+      {
+        "id": "purchases",
+        "heading": "Zakupy",
+        "body": [
+          "Płatności obsługuje Polar (polar.sh) jako sprzedawca (Merchant of Record) za pośrednictwem Stripe. Płacą Państwo na stronie Polar i to Polar otrzymuje tam Państwa adres e-mail, dane rozliczeniowe i metodę płatności. Nigdy nie widzimy ani nie przechowujemy danych Państwa karty.",
+          "Aby powiązać płatność z botem, przekazujemy Polar Państwa identyfikator w Telegramie oraz wybrany plan lub pakiet. Przechowujemy Państwa plan, jego daty i status oraz zapis każdej płatności: numer zamówienia, datę, kwotę i liczbę kredytów. Jako dostawca widzimy też w Polar Państwa zamówienie wraz z podanym tam adresem e-mail i danymi rozliczeniowymi. Jeśli powiadomienia o płatności od Polar nie da się przetworzyć automatycznie, zachowujemy jego kopię, aby rozwiązać problem."
+        ]
+      },
+      {
+        "id": "website",
+        "heading": "Strona: pliki cookie, analityka i Państwa przeglądarka",
+        "body": [
+          "Strona używa Google Analytics do zliczania odwiedzin i kilku działań, takich jak otwarcie bota czy zmiana języka lub motywu. Google Analytics używa plików cookie i podobnych identyfikatorów oraz otrzymuje dane techniczne, takie jak przeglądarka, urządzenie i przybliżona lokalizacja. Nie przekazujemy tam Państwa imienia, adresu e-mail, konta w Telegramie ani niczego, co piszą Państwo do bota. Analityczne pliki cookie można zablokować w przeglądarce lub użyć [dodatku Google blokującego analitykę](https://tools.google.com/dlpage/gaoptout); strona działa także bez nich.",
+          "Strona zapisuje w Państwa przeglądarce wybrany język i motyw. Nie ma na niej rejestracji. Jeśli napiszą Państwo do nas e-mail, przechowujemy adres i treść wiadomości."
+        ]
+      },
+      {
+        "id": "sharing",
+        "heading": "Kto jeszcze przetwarza Państwa dane",
+        "body": [
+          "Miia działa dzięki usługom firm wymienionych niżej. To, która firma AI otrzyma wiadomość, zależy od Państwa prośby. Dostaje to, czego wymaga zadanie: Państwa wiadomość, ostatnią część rozmowy wraz z podsumowaniem starszej, tekst „About me” oraz zdjęcia, dokumenty lub linki, których dotyczy zadanie.",
+          "Do zapytań wysyłanych firmom AI nie dodajemy Państwa imienia ani nazwy użytkownika. Firmy te widzą jednak wszystko, co Państwo piszą lub wysyłają, oraz nazwę nadawcy przekazanej wiadomości głosowej. Zapytania czatu do OpenAI i xAI zawierają też klucz techniczny z Państwa identyfikatorem w Telegramie.",
+          "Każda firma przetwarza dane na własnych warunkach i zgodnie z własną polityką prywatności i może przez ograniczony czas przechowywać zapytania, na przykład aby wykrywać nadużycia. Serwery tych firm mogą znajdować się poza Państwa krajem, w tym w Stanach Zjednoczonych."
+        ],
+        "list": [
+          "Telegram dostarcza wiadomości i przechowuje Państwa czaty oraz pliki ([polityka prywatności](https://telegram.org/privacy)).",
+          "Google hostuje bota, jego bazę danych i tę stronę oraz dostarcza Gemini i inne modele do czatu, obrazów, piosenek, mowy, zdjęć, dokumentów, linków i filmów z YouTube. Dostarcza też Google Analytics na tej stronie ([polityka prywatności](https://policies.google.com/privacy)).",
+          "OpenAI dostarcza modele do części czatów oraz do krótkich sprawdzeń, które ustalają, o co prosi wiadomość ([polityka prywatności](https://openai.com/policies/privacy-policy/)).",
+          "xAI tworzy klipy wideo: otrzymuje obraz i opis ruchu. Może też odpowiadać w niektórych starszych czatach ([polityka prywatności](https://x.ai/legal/privacy-policy)).",
+          "TypeSafe rozpoznaje polecenia w krótkich wiadomościach: otrzymuje wiadomość i, dla kontekstu, kilka ostatnich fragmentów rozmowy ([polityka prywatności](https://typesafe.ai/legal/privacy-policy)).",
+          "Polar ([polityka prywatności](https://polar.sh/legal/privacy-policy)) i Stripe ([polityka prywatności](https://stripe.com/privacy)) obsługują płatności.",
+          "Atomic Mail obsługuje naszą skrzynkę pomocy."
+        ]
+      },
+      {
+        "id": "retention",
+        "heading": "Jak długo przechowujemy dane",
+        "body": [
+          "Rozmowy przechowujemy do czasu, aż je Państwo wyczyszczą lub poproszą nas o ich usunięcie. Profil, statystyki korzystania i zapisy płatności przechowujemy do czasu prośby o ich usunięcie, podobnie jak wiadomości e-mail. Dzienniki techniczne przechowujemy przez ograniczony czas, a potem są usuwane automatycznie.",
+          "Google przechowuje zapytania i wyniki dotyczące piosenek oraz odpowiedzi głosowych do 55 dni. Dzięki temu Miia może zmienić piosenkę, którą już stworzyła. Polar prowadzi własny rejestr Państwa zamówień zgodnie ze swoją polityką."
+        ]
+      },
+      {
+        "id": "deletion",
+        "heading": "Usuwanie danych",
+        "body": [
+          "W bocie prosimy wysłać na czacie polecenie /clear. Usuwa ono z naszej bazy wiadomości, podsumowanie i załączniki tego czatu oraz kopie jego dokumentów w wyszukiwarce dokumentów Google. Polecenie działa na jeden czat. Wiadomości widoczne w Telegramie pozostają tam, dopóki nie usuną ich Państwo w samym Telegramie.",
+          "Aby usunąć utworzony przez Państwa czat, prosimy najpierw wysłać w nim /clear, a potem poprosić Miię o usunięcie czatu.",
+          "Aby usunąć wszystko, co o Państwu przechowujemy, prosimy napisać na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie i podać swoją nazwę użytkownika w Telegramie, abyśmy mogli znaleźć dane. Usuniemy je w ciągu 30 dni. Jeśli mają Państwo subskrypcję, prosimy najpierw ją anulować: usunięcie danych nie zatrzymuje płatności, a niewykorzystane kredyty również zostaną usunięte."
+        ]
+      },
+      {
+        "id": "rights",
+        "heading": "Państwa prawa",
+        "body": [
+          "W zależności od miejsca zamieszkania mogą Państwo mieć prawo wglądu w dane, które o Państwu przechowujemy, ich sprostowania lub usunięcia, otrzymania kopii, sprzeciwu wobec ich wykorzystywania oraz wniesienia skargi do organu ochrony danych. Aby skorzystać z któregokolwiek z tych praw, prosimy do nas napisać."
+        ]
+      },
+      {
+        "id": "children",
+        "heading": "Dzieci",
+        "body": [
+          "Miia jest przeznaczona dla dorosłych. Aby z niej korzystać, trzeba mieć ukończone 18 lat. Nie zbieramy świadomie danych osobowych osób poniżej 18 lat. Jeśli uważają Państwo, że z Mii korzystało dziecko, prosimy napisać, a usuniemy te dane."
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Zmiany w tej polityce",
+        "body": [
+          "Gdy zmieniamy tę politykę, publikujemy nową wersję na tej stronie i aktualizujemy datę u góry."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Warunki użytkowania",
+    "metaDescription": "Zasady korzystania z Mii: kredyty, plany i pakiety, płatności przez Polar, dozwolone użycie i ograniczenia wyników AI.",
+    "lede": "Zasady korzystania z Mii, zawartość planów i sposób działania płatności.",
+    "updated": "Ostatnia aktualizacja: 27 grudnia 2026 r.",
+    "sections": [
+      {
+        "id": "acceptance",
+        "heading": "Akceptacja warunków",
+        "body": [
+          "Korzystając z bota Miia lub z tej strony, akceptują Państwo niniejsze Warunki użytkowania. Jeśli nie wyrażają Państwo zgody, prosimy nie korzystać z Mii. To, jak postępujemy z Państwa danymi, opisuje [Polityka prywatności](/privacy)."
+        ]
+      },
+      {
+        "id": "service",
+        "heading": "Czym jest Miia",
+        "body": [
+          "Miia to uniwersalny asystent AI działający w Telegramie: [@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot). Tworzy ją i prowadzi Marius Chik, niezależny programista.",
+          "Miia rozmawia tekstem i głosem, szuka informacji w internecie i odpowiada na pytania o zdjęcia, dokumenty, linki i filmy z YouTube, które Państwo przesyłają. Na prośbę tworzy i zmienia obrazy, zamienia obraz w 6-sekundowy klip z dźwiękiem oraz tworzy piosenki, naklejki i pliki PDF. Filmy z YouTube Miia odczytuje przez link, aby odpowiadać na pytania o nie; nie pobiera ich i nie wysyła Państwu plików wideo.",
+          "Miia to narzędzie do codziennych spraw. Nie jest serwisem towarzyskim ani randkowym i nie zastępuje porady specjalisty."
+        ]
+      },
+      {
+        "id": "eligibility",
+        "heading": "Kto może korzystać z Mii",
+        "body": [
+          "Trzeba mieć ukończone 18 lat lub więcej, jeśli wymaga tego prawo w Państwa kraju. Potrzebne jest konto w Telegramie i to Państwo odpowiadają za jego bezpieczeństwo: każdy, kto ma do niego dostęp, może wydać Państwa kredyty."
+        ]
+      },
+      {
+        "id": "credits",
+        "heading": "Kredyty",
+        "body": [
+          "Miia liczy użycie w kredytach. Odpowiedź kosztuje więcej, gdy rozmowa lub sama odpowiedź jest dłuższa; obrazy, piosenki i klipy kosztują więcej niż tekst. Orientacyjne ceny bot pokazuje pod przyciskiem „What can you do?”. Kredyty służą tylko do mierzenia użycia w Mii: nie są pieniędzmi i nie można ich wypłacić ani przekazać.",
+          "Jeśli Miia odmówi stworzenia obrazu, piosenki lub klipu albo jej się to nie uda, nie pobieramy za nie kredytów. Odczytanie prośby może jednak zużyć niewielką liczbę kredytów. Jeśli kredyty za klip zostały pobrane, ale usługa wideo go nie zwróciła albo Telegram odmówił jego dostarczenia, kredyty wracają automatycznie."
+        ]
+      },
+      {
+        "id": "plans",
+        "heading": "Plany i pakiety",
+        "body": [
+          "Kredyty z planu są ważne przez jeden miesięczny okres i nie przechodzą na następny. Kredyty z pakietu kredytów przechodzą. Kredyty wideo służą tylko do klipów i nigdy nie wygasają. Przy aktywnej subskrypcji za klip płaci się najpierw kredytami wideo, a gdy ich nie ma, kredytami z planu.",
+          "Ceny podano w dolarach amerykańskich. Jeśli obowiązuje podatek, jest widoczny przy płatności."
+        ],
+        "list": [
+          "Darmowy: 250 000 kredytów na start, potem 8 300 kredytów dziennie, aż darmowe saldo wróci do 250 000. Jeden darmowy klip wideo.",
+          "Basic: $5 miesięcznie, 2 000 000 kredytów miesięcznie.",
+          "Intelligent: $8 miesięcznie, 4 000 000 kredytów miesięcznie.",
+          "Pro: $14 miesięcznie, 8 400 000 kredytów miesięcznie.",
+          "Pakiet kredytów: $3 jednorazowo, 1 500 000 kredytów. Tylko dla subskrybentów.",
+          "Pakiety wideo: 13 klipów za $5, 34 klipy za $12 lub 58 klipów za $20, płatność jednorazowa. Dla wszystkich, z subskrypcją lub bez niej."
+        ]
+      },
+      {
+        "id": "payments",
+        "heading": "Zakupy i płatności",
+        "body": [
+          "Plan lub pakiet wybierają Państwo w bocie, a płacą na stronie prowadzonej przez Polar (polar.sh). Polar działa jako Merchant of Record: jest sprzedawcą, pobiera opłatę oraz nalicza i odprowadza należne podatki. Płatności są przetwarzane za pośrednictwem Stripe. Nie przechowujemy danych kart płatniczych.",
+          "Finalizując zakup, akceptują Państwo również [Warunki dla kupujących](https://polar.sh/legal/checkout-buyer-terms) i [Politykę prywatności](https://polar.sh/legal/privacy-policy) Polar. Plan lub kredyty pojawiają się w bocie automatycznie, gdy Polar potwierdzi płatność.",
+          "Zwroty opisuje [Polityka zwrotów](/refund)."
+        ]
+      },
+      {
+        "id": "subscriptions",
+        "heading": "Odnowienie, anulowanie i zmiana planu",
+        "body": [
+          "Basic, Intelligent i Pro to subskrypcje. Odnawiają się automatycznie co miesiąc, a Polar przy każdym odnowieniu pobiera opłatę, dopóki nie anulują Państwo subskrypcji.",
+          "Subskrypcję można anulować w dowolnej chwili w bocie: „My Settings”, potem „Subscription”, potem „Deactivate”. Można też napisać do Polar na [support@polar.sh](mailto:support@polar.sh). Po anulowaniu nie pobieramy kolejnych opłat, a plan działa do końca opłaconego okresu. Potem niewykorzystane kredyty z planu wygasają, kredyty z pakietów zostają, a Państwo przechodzą na plan darmowy.",
+          "Przejście na droższy plan działa od razu: Polar pobiera różnicę za pozostałą część bieżącego okresu, a kredyty za tę część są dodawane. Przejście na tańszy plan następuje od kolejnego okresu.",
+          "Jeśli płatność za odnowienie się nie powiedzie, Polar ponawia próby przez około trzy tygodnie. W tym czasie zachowują Państwo plan i pozostałe kredyty, a kredyty na nowy okres pojawią się, gdy płatność dojdzie do skutku. Jeśli tak się nie stanie, subskrypcja wygaśnie."
+        ]
+      },
+      {
+        "id": "acceptable-use",
+        "heading": "Czego nie wolno robić",
+        "body": [
+          "Firmy AI, z których modeli korzysta Miia, mogą blokować niebezpieczne prośby, a zamiast wyniku pojawia się wtedy informacja o odmowie. Filtry nie są doskonałe, dlatego te zasady obejmują wszystko, co Państwo wysyłają i tworzą, niezależnie od tego, czy filtr zadziałał.",
+          "Mii nie wolno używać do tego, aby:"
+        ],
+        "list": [
+          "tworzyć treści dla dorosłych lub treści seksualne jakiegokolwiek rodzaju, w tym seksualne odgrywanie ról, ani niczego, co seksualizuje osoby niepełnoletnie;",
+          "tworzyć deepfake'i, podmieniać twarze ani pokazywać prawdziwych osób w fałszywych, intymnych lub poniżających sytuacjach;",
+          "klonować lub naśladować głosu prawdziwej osoby ani podszywać się pod osobę, firmę lub organizację;",
+          "naruszać praw autorskich, znaków towarowych lub innych praw, na przykład kopiować bez zgody piosenek, tekstów, postaci, logotypów lub prac artystów;",
+          "oszukiwać ludzi: oszustwa, spam, fałszywe opinie, nieprawdziwe twierdzenia lub treści AI podawane za prawdziwe;",
+          "nękać, zastraszać lub poniżać kogokolwiek ani promować przemocy, nienawiści lub samookaleczania;",
+          "łamać prawa ani pomagać w tym innym;",
+          "zbierać lub ujawniać danych osobowych innych osób ani wysyłać materiałów, do których nie mają Państwo prawa;",
+          "obchodzić filtrów bezpieczeństwa, limitów użycia lub zasad firm AI;",
+          "wysyłać zautomatyzowanych lub masowych zapytań, zbierać darmowych kredytów z kilku kont, odsprzedawać dostępu, zakłócać działania usługi ani się do niej włamywać."
+        ]
+      },
+      {
+        "id": "ai-output",
+        "heading": "Wyniki AI",
+        "body": [
+          "Odpowiedzi, obrazy, klipy, piosenki i pliki tworzy AI. Mogą być błędne, niepełne, nieaktualne lub podobne do czegoś, co już istnieje. Wszystko, co ważne, prosimy sprawdzić, zanim Państwo na tym polegną.",
+          "Nic, co mówi Miia, nie jest poradą medyczną, prawną ani finansową. Prosimy nie podejmować na tej podstawie decyzji dotyczących zdrowia, spraw prawnych lub pieniędzy ani nie polegać na niej w nagłych sytuacjach.",
+          "Odpowiadają Państwo za to, o co Państwo proszą, i za sposób wykorzystania wyniku. Publikując obraz, klip lub piosenkę, które można wziąć za prawdziwe, prosimy zaznaczyć, że powstały z pomocą AI."
+        ]
+      },
+      {
+        "id": "third-parties",
+        "heading": "Usługi innych firm",
+        "body": [
+          "Miia zależy od Telegrama, Google, OpenAI, xAI, TypeSafe i Polar. Korzystanie z Telegrama i Polar podlega także ich własnym warunkom. Miia jest niezależnym produktem, który nie jest powiązany z tymi firmami ani przez nie wspierany.",
+          "Nie mamy kontroli nad tymi usługami. Jeśli któraś z nich się zmieni, przestanie działać lub odrzuci prośbę, część funkcji Mii może się zmienić lub przestać działać."
+        ]
+      },
+      {
+        "id": "availability",
+        "heading": "Zmiany usługi i cen",
+        "body": [
+          "Możemy dodawać, zmieniać lub usuwać funkcje, modele AI i limity, zmieniać ceny i zawartość planów albo zakończyć świadczenie usługi. Staramy się z rozsądnym wyprzedzeniem informować o istotnych zmianach.",
+          "Zmiana ceny nie dotyczy okresu, który już Państwo opłacili. Jeśli cena Państwa subskrypcji wzrośnie, Polar poinformuje o tym z wyprzedzeniem i będą Państwo mogli anulować subskrypcję, zanim nowa cena zacznie obowiązywać."
+        ]
+      },
+      {
+        "id": "suspension",
+        "heading": "Zawieszenie dostępu",
+        "body": [
+          "Możemy ograniczyć, zawiesić lub zakończyć dostęp każdej osobie, która narusza te warunki lub nadużywa usługi. Jeśli uważają Państwo, że stało się to przez pomyłkę, prosimy do nas napisać."
+        ]
+      },
+      {
+        "id": "disclaimer",
+        "heading": "Wyłączenie gwarancji",
+        "body": [
+          "Usługa jest świadczona „w stanie, w jakim jest” (as is), bez jakichkolwiek gwarancji, wyraźnych ani dorozumianych. Nie gwarantujemy, że będzie działać nieprzerwanie, bezpiecznie i bezbłędnie ani że wynik będzie odpowiadał Państwa celom."
+        ]
+      },
+      {
+        "id": "liability",
+        "heading": "Ograniczenie odpowiedzialności",
+        "body": [
+          "W maksymalnym zakresie dozwolonym przez prawo Miia ani jej twórca nie ponoszą odpowiedzialności za jakiekolwiek pośrednie, przypadkowe, szczególne, wynikowe czy karne szkody wynikające z korzystania z usługi lub z nią związane."
+        ]
+      },
+      {
+        "id": "changes",
+        "heading": "Zmiany warunków",
+        "body": [
+          "Od czasu do czasu możemy aktualizować niniejsze Warunki użytkowania. Nową wersję publikujemy na tej stronie i aktualizujemy datę u góry. Dalsze korzystanie z Mii oznacza akceptację nowej wersji."
+        ]
+      },
+      {
+        "id": "contact",
+        "heading": "Kontakt",
+        "body": [
+          "Pytania dotyczące tych warunków: [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) lub [@mariuschik](https://t.me/mariuschik) w Telegramie."
+        ]
+      }
+    ]
+  },
+  "refund": {
+    "title": "Polityka zwrotów",
+    "metaDescription": "Jak działają zwroty za subskrypcje, pakiety kredytów i pakiety wideo Mii, jak anulować subskrypcję i gdzie zgłosić problem z płatnością.",
+    "lede": "Kiedy można zwrócić płatność za Miię, jak anulować subskrypcję i jak poprosić o pomoc.",
+    "updated": "Ostatnia aktualizacja: 27 grudnia 2026 r.",
+    "sections": [
+      {
+        "id": "digital-service",
+        "heading": "Co Państwo kupują",
+        "body": [
+          "Miia sprzedaje usługę cyfrową: miesięczne subskrypcje, pakiet kredytów i pakiety wideo. Wszystkiego używa się w bocie w Telegramie i nie wysyłamy niczego fizycznego. Ceny i zawartość opisują [Warunki użytkowania](/terms). Jest plan darmowy, więc Miię można wypróbować przed zakupem."
+        ]
+      },
+      {
+        "id": "purchases-final",
+        "heading": "Zakupy są co do zasady ostateczne",
+        "body": [
+          "Ponieważ usługa jest cyfrowa, a kredyty dodajemy od razu po potwierdzeniu płatności, wszystkie zakupy są co do zasady ostateczne. Nasz dostawca płatności, Polar, może jednak według własnego uznania zwrócić środki w ciągu 60 dni od zakupu, aby zapobiec obciążeniu zwrotnemu."
+        ]
+      },
+      {
+        "id": "what-we-fix",
+        "heading": "Co naprawimy",
+        "body": [
+          "Jeśli coś poszło nie tak z płatnością, prosimy do nas napisać. Sprawdzimy zamówienie i, zależnie od sytuacji, dodamy to, czego brakuje, lub zwrócimy płatność przez Polar, jeśli:"
+        ],
+        "list": [
+          "opłata za ten sam zakup została pobrana dwa razy;",
+          "płatność została pobrana, ale plan, kredyty lub klipy wideo nie pojawiły się w bocie."
+        ]
+      },
+      {
+        "id": "failed-results",
+        "heading": "Nieudane wyniki",
+        "body": [
+          "Jeśli Miia odmówi stworzenia obrazu, piosenki lub klipu albo jej się to nie uda, nie pobieramy za nie kredytów. Jeśli kredyty za klip zostały pobrane, ale usługa wideo go nie zwróciła albo Telegram odmówił jego dostarczenia, kredyty automatycznie wracają na Państwa saldo. Są to kredyty w bocie, a nie zwrot pieniędzy."
+        ]
+      },
+      {
+        "id": "cancelling",
+        "heading": "Anulowanie subskrypcji",
+        "body": [
+          "Subskrypcję można anulować w dowolnej chwili w bocie: „My Settings”, potem „Subscription”, potem „Deactivate”. Można też napisać do Polar na [support@polar.sh](mailto:support@polar.sh). Anulowanie zatrzymuje następne odnowienie. Nie oznacza zwrotu za bieżący okres: plan działa do końca opłaconego okresu."
+        ]
+      },
+      {
+        "id": "credits-after-refund",
+        "heading": "Co zwrot zmienia w kredytach",
+        "body": [
+          "Zwrot usuwa z Państwa salda kredyty, które dodała ta płatność. Przy zwrocie częściowym usuwana jest odpowiednia część. Jeśli część z nich została już wykorzystana, saldo nie spadnie poniżej zera.",
+          "Zwrot nie zawsze anuluje subskrypcję. Jeśli nie chcą Państwo jej odnawiać, prosimy ją również anulować."
+        ]
+      },
+      {
+        "id": "disputes",
+        "heading": "Spory i obciążenia zwrotne",
+        "body": [
+          "W razie problemu z zakupem prosimy najpierw skontaktować się z nami. Sporami dotyczącymi płatności zajmuje się Polar. Obciążenia zwrotne zgłaszane bezpośrednio w banku mogą wiązać się z dodatkowymi opłatami."
+        ]
+      },
+      {
+        "id": "how-to-ask",
+        "heading": "Jak się zgłosić",
+        "body": [
+          "Prosimy napisać na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io). Staramy się odpowiadać w ciągu dwóch dni roboczych. Prosimy nigdy nie wysyłać nam numeru karty. W wiadomości prosimy podać:"
+        ],
+        "list": [
+          "swoją nazwę użytkownika w Telegramie;",
+          "numer zamówienia z e-maila od Polar albo datę i kwotę płatności;",
+          "adres e-mail użyty przy płatności;",
+          "co poszło nie tak."
+        ]
+      },
+      {
+        "id": "merchant-of-record",
+        "heading": "Kto jest sprzedawcą",
+        "body": [
+          "Płatności przetwarza Polar (polar.sh), działający jako Merchant of Record, za pośrednictwem Stripe. Polar jest sprzedawcą, nalicza i odprowadza należne podatki oraz dokonuje zwrotów. Finalizując zakup, akceptują Państwo również [Warunki dla kupujących](https://polar.sh/legal/checkout-buyer-terms) i [Politykę prywatności](https://polar.sh/legal/privacy-policy) Polar."
+        ]
+      }
+    ]
+  }
+}

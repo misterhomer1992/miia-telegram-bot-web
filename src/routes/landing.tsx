@@ -2,42 +2,30 @@ import { useEffect } from "react";
 import { useMatches, useLocation } from "react-router";
 import { pageview } from "~/lib/analytics";
 import type { MetaFunction } from "react-router";
-import { setupI18n, resources, type Locale } from "~/i18n/config";
+import { setupI18n, resources } from "~/i18n/config";
 import { SITE_URL } from "~/lib/constants";
-import { Capabilities } from "~/sections/Capabilities/Capabilities";
-import { FinalCTA } from "~/sections/FinalCTA/FinalCTA";
+import { ArtSprite } from "~/components/ArtSprite/ArtSprite";
+import { indexableTags } from "~/i18n/pageMeta";
+import { localeFromRouteId } from "~/i18n/route";
+import { Chats } from "~/sections/Chats/Chats";
+import { Closing } from "~/sections/Closing/Closing";
 import { Footer } from "~/sections/Footer/Footer";
-import { Hero } from "~/sections/Hero/Hero";
-import { HowItWorks } from "~/sections/HowItWorks/HowItWorks";
+import { Makes } from "~/sections/Makes/Makes";
 import { Nav } from "~/sections/Nav/Nav";
-import { WhyMiia } from "~/sections/WhyMiia/WhyMiia";
+import { Prices } from "~/sections/Prices/Prices";
+import { Questions } from "~/sections/Questions/Questions";
+import { Reads } from "~/sections/Reads/Reads";
+import { Room } from "~/sections/Room/Room";
+import { Spread } from "~/sections/Spread/Spread";
+import { Start } from "~/sections/Start/Start";
 
 export const meta: MetaFunction = (args) => {
   const id = args.matches[args.matches.length - 1]?.id ?? "";
-  const locale = id === "landing-uk" ? "uk" : id === "landing-pl" ? "pl" : "en";
-  const t = resources[locale].translation as { meta: { title: string; description: string } };
-  const path = locale === "en" ? "/" : `/${locale}`;
-  const url = `${SITE_URL}${path}`;
-  const ogImage = `${SITE_URL}/og-image.jpg`;
+  const locale = localeFromRouteId(id);
+  const { title, description } = resources[locale].translation.meta;
 
   return [
-    { title: t.meta.title },
-    { name: "description", content: t.meta.description },
-    { property: "og:title", content: t.meta.title },
-    { property: "og:description", content: t.meta.description },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: url },
-    { property: "og:image", content: ogImage },
-    { property: "og:locale", content: locale === "uk" ? "uk_UA" : locale === "pl" ? "pl_PL" : "en_US" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: t.meta.title },
-    { name: "twitter:description", content: t.meta.description },
-    { name: "twitter:image", content: ogImage },
-    { tagName: "link", rel: "canonical", href: url },
-    { tagName: "link", rel: "alternate", hrefLang: "en", href: `${SITE_URL}/` },
-    { tagName: "link", rel: "alternate", hrefLang: "uk", href: `${SITE_URL}/uk` },
-    { tagName: "link", rel: "alternate", hrefLang: "pl", href: `${SITE_URL}/pl` },
-    { tagName: "link", rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}/` },
+    ...indexableTags("", locale, title, description),
     {
       "script:ld+json": {
         "@context": "https://schema.org",
@@ -49,12 +37,6 @@ export const meta: MetaFunction = (args) => {
     },
   ];
 };
-
-function localeFromRouteId(id: string): Locale {
-  if (id === "landing-uk") return "uk";
-  if (id === "landing-pl") return "pl";
-  return "en";
-}
 
 export default function Landing() {
   const matches = useMatches();
@@ -75,13 +57,18 @@ export default function Landing() {
 
   return (
     <>
+      <ArtSprite />
       <Nav />
-      <main>
-        <Hero />
-        <WhyMiia />
-        <Capabilities />
-        <HowItWorks />
-        <FinalCTA />
+      <main id="content">
+        <Room />
+        <Makes />
+        <Spread />
+        <Reads />
+        <Chats />
+        <Start />
+        <Prices />
+        <Questions />
+        <Closing />
       </main>
       <Footer />
     </>

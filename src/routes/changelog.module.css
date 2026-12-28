@@ -1,0 +1,9 @@
+.log{display:grid;gap:clamp(56px,7vw,96px)}
+.log .entry{display:grid;gap:10px}
+.log .when{font:800 1.25rem/1.2 var(--font-display);color:var(--ink-2)}
+.log .body h2{font-size:clamp(1.5rem,1.36rem + .9vw,2.125rem);line-height:1.1}
+.log .body p{margin-top:14px}
+@media (min-width:1000px){
+  .log .entry{grid-template-columns:17rem minmax(0,43rem);gap:clamp(48px,7vw,112px)}
+  .log .when{padding-top:.5em}
+}

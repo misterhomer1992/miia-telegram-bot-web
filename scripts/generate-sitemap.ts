@@ -11,7 +11,7 @@ const SITE_URL = process.env.VITE_SITE_URL ?? "https://miia.example.com";
 const LOCALES = ["en", "uk", "pl"] as const;
 type Locale = (typeof LOCALES)[number];
 
-const PAGES = ["contact", "changelog", "privacy", "terms", "data-security"];
+const PAGES = ["contact", "changelog", "privacy", "terms", "refund"];
 
 function homePath(locale: Locale): string {
   return locale === "en" ? "/" : `/${locale}`;

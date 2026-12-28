@@ -8,11 +8,13 @@ describe("useTheme", () => {
   beforeEach(() => {
     document.documentElement.dataset.theme = "dark";
     localStorage.clear();
-    // Default to "OS prefers dark" so the no-stored-preference cases are
+    // Default to "OS does not prefer dark" so the no-stored-preference cases are
     // deterministic; individual tests override matchMedia as needed.
-    window.matchMedia = vi
-      .fn()
-      .mockReturnValue({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }) as unknown as typeof window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: false,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }) as unknown as typeof window.matchMedia;
   });
 
   afterEach(() => {
@@ -32,33 +34,40 @@ describe("useTheme", () => {
 
   it("falls back to OS prefers-color-scheme when there is no stored preference", () => {
     const original = window.matchMedia;
-    window.matchMedia = vi
-      .fn()
-      .mockReturnValue({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }) as unknown as typeof window.matchMedia;
+    window.matchMedia = vi.fn().mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }) as unknown as typeof window.matchMedia;
+    const { result } = renderHook(() => useTheme());
+    expect(result.current[0]).toBe("dark");
+    window.matchMedia = original;
+  });
+
+  it("falls back to light when the OS does not ask for dark", () => {
     const { result } = renderHook(() => useTheme());
     expect(result.current[0]).toBe("light");
-    window.matchMedia = original;
   });
 
   it("toggling flips between dark and light", () => {
     const { result } = renderHook(() => useTheme());
-    expect(result.current[0]).toBe("dark");
-    act(() => result.current[1]());
     expect(result.current[0]).toBe("light");
     act(() => result.current[1]());
     expect(result.current[0]).toBe("dark");
+    act(() => result.current[1]());
+    expect(result.current[0]).toBe("light");
   });
 
   it("toggling writes data-theme attribute on documentElement", () => {
     const { result } = renderHook(() => useTheme());
     act(() => result.current[1]());
-    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.documentElement.dataset.theme).toBe("dark");
   });
 
   it("toggling persists to localStorage under miia.theme", () => {
     const { result } = renderHook(() => useTheme());
     act(() => result.current[1]());
-    expect(localStorage.getItem("miia.theme")).toBe("light");
+    expect(localStorage.getItem("miia.theme")).toBe("dark");
   });
 
   it("does not persist to localStorage on initial render (no user override)", () => {
@@ -77,12 +86,12 @@ describe("useTheme", () => {
     window.matchMedia = vi.fn().mockReturnValue(mql) as unknown as typeof window.matchMedia;
 
     const { result } = renderHook(() => useTheme());
-    expect(result.current[0]).toBe("dark");
+    expect(result.current[0]).toBe("light");
 
     act(() => {
       listeners.forEach((cb) => cb({ matches: true } as MediaQueryListEvent));
     });
-    expect(result.current[0]).toBe("light");
+    expect(result.current[0]).toBe("dark");
 
     window.matchMedia = original;
   });
@@ -99,13 +108,13 @@ describe("useTheme", () => {
 
     const { result } = renderHook(() => useTheme());
     act(() => result.current[1]());
-    expect(result.current[0]).toBe("light");
-    expect(localStorage.getItem("miia.theme")).toBe("light");
+    expect(result.current[0]).toBe("dark");
+    expect(localStorage.getItem("miia.theme")).toBe("dark");
 
     act(() => {
       listeners.forEach((cb) => cb({ matches: false } as MediaQueryListEvent));
     });
-    expect(result.current[0]).toBe("light");
+    expect(result.current[0]).toBe("dark");
 
     window.matchMedia = original;
   });

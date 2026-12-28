@@ -1,9 +1,8 @@
 import type { ReactNode, MouseEvent } from "react";
-import styles from "./Button.module.css";
 
 type ButtonProps = {
   children: ReactNode;
-  variant?: "primary" | "ghost";
+  variant?: "primary" | "small";
   href?: string;
   external?: boolean;
   onClick?: (e: MouseEvent<HTMLElement>) => void;
@@ -20,12 +19,11 @@ export function Button({
   className,
   ...rest
 }: ButtonProps) {
-  const cls = [styles.button, className].filter(Boolean).join(" ");
+  const cls = ["btn", variant === "small" && "btn-small", className].filter(Boolean).join(" ");
   if (href) {
     return (
       <a
         href={href}
-        data-variant={variant}
         className={cls}
         onClick={onClick}
         target={external ? "_blank" : undefined}
@@ -37,7 +35,7 @@ export function Button({
     );
   }
   return (
-    <button type="button" data-variant={variant} className={cls} onClick={onClick} {...rest}>
+    <button type="button" className={cls} onClick={onClick} {...rest}>
       {children}
     </button>
   );

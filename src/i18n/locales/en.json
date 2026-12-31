@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Miia, an AI helper in Telegram",
-    "description": "Message Miia in Telegram in your own words. It answers questions, draws pictures, writes songs, makes short clips, stickers and PDF files. Free to start, plans from $5 a month."
+    "description": "Message Miia in Telegram in your own words. It answers questions, draws pictures, writes songs, records podcasts, makes short clips, stickers, PDF files and quizzes, and sets reminders. Free to start, plans from $5 a month."
   },
   "nav": {
     "label": "Main",
@@ -21,14 +21,18 @@
   },
   "hero": {
     "title": "Miia is an AI helper you message in Telegram",
-    "lede": "Write or say what you need, the way you'd ask a person. Miia answers questions, draws pictures, writes songs, makes stickers and PDF files, and reads what you send.",
+    "lede": "Write or say what you need, the way you'd ask a person. Miia answers questions, draws pictures, writes songs, records podcasts, makes stickers and PDF files, and reads what you send.",
     "cta": "Open Miia in Telegram",
     "note": "Free to start. There's no sign-up: press Start and write.",
-    "picture": "A drawing of a living room: a sideboard with a gramophone and a parrot, a dog in a blue armchair, a floor lamp, a window, a television and a fridge.",
+    "picture": "A drawing of a living room: a sideboard with a gramophone and a parrot, a dog in a blue armchair, a floor lamp, a window with a radio on the sill, a television and a fridge.",
     "find": {
       "intro": "Miia circles things on your photos. Try it on this picture:",
       "legend": "Where is…",
       "items": {
+        "podcast": {
+          "ask": "the podcast?",
+          "answer": "In the radio on the windowsill. Give Miia a topic, an article or a document and say what voice, tone and style you want. It can be one voice or several, up to four."
+        },
         "collar": {
           "ask": "the dog's collar?",
           "answer": "On the dog, in the blue armchair. Send Miia any photo and ask where something is: the photo comes back with it circled."
@@ -92,8 +96,8 @@
       "alt": "The lighthouse as a sticker with a thick white outline.",
       "button": { "icon": "🗑️", "label": "Remove" },
       "title": "A sticker",
-      "body": "Cut out and added to your own sticker pack, ready to send to anyone in Telegram.",
-      "cost": "About 40,000 to 45,000 credits"
+      "body": "Cut out and added to your own sticker pack, ready to send to anyone in Telegram. Ask for a sticker pack and you get nine stickers of one character in a pack of their own.",
+      "cost": "About 40,000 to 45,000 credits, a pack 60,000 to 77,000"
     }
   },
   "song": {
@@ -115,7 +119,7 @@
   },
   "pdf": {
     "title": "A PDF with your numbers in it",
-    "body": "Give Miia the figures, or ask it to save what you've just talked through. You get an A4 file with text, tables and charts.",
+    "body": "Give Miia the figures, or ask it to save what you've just talked through. It can also build the file from a link, a document, a photo, a YouTube video or a web search. You get an A4 file with text, tables and charts, and pictures if you ask for them.",
     "ask": "pie chart: rent 500, food 300, fun 120",
     "alt": "A page of a PDF file: a pie chart and a table of a monthly budget.",
     "file": "Monthly budget.pdf",
@@ -128,6 +132,42 @@
     ],
     "total": ["Total", "920", "100%"],
     "cost": "Costs about as much as a long answer"
+  },
+  "extras": {
+    "title": "It reads aloud, quizzes you and reminds you",
+    "podcast": {
+      "ask": "make a podcast of this article: a calm woman and an angry man",
+      "track": "Why We Drink Coffee",
+      "length": "4:10, two voices",
+      "change": "now make them both cheerful",
+      "changeNote": "A new recording comes back, a cheerful one.",
+      "title": "A podcast",
+      "body": "From a topic, an article, a document, a YouTube video or your conversation. Or just ask to have a text read aloud, in one voice or by roles, with up to four voices.",
+      "cost": "About 18,000 credits a minute, plus the script at the price of a long answer"
+    },
+    "quiz": {
+      "ask": "quiz me on world capitals, 5 questions",
+      "question": "1/5. What is the capital of Australia?",
+      "options": [
+        "Sydney",
+        "Canberra",
+        "Melbourne"
+      ],
+      "why": "Canberra was built so that nobody had to choose between Sydney and Melbourne.",
+      "title": "A quiz",
+      "body": "On any subject, or on a document, a photo, a link, a YouTube video or your conversation. Up to 10 questions, each with an explanation.",
+      "cost": "Costs about as much as a long answer"
+    },
+    "reminder": {
+      "ask": "remind me tomorrow at 9 to call mom",
+      "reply": "Reminder",
+      "text": "Call mom",
+      "repeat": "every morning at 8 send me the news about AI",
+      "repeatNote": "Miia writes a fresh summary every morning.",
+      "title": "A reminder",
+      "body": "Once, every day, on the weekdays you choose or once a month. You can have up to 5 scheduled messages at a time, or up to 20 on a paid plan.",
+      "cost": "Reminders are free. Messages that Miia writes anew each time cost credits: you see the price before you confirm."
+    }
   },
   "reads": {
     "title": "Send it what you've got",
@@ -197,7 +237,7 @@
   },
   "pricing": {
     "title": "What it costs",
-    "lede": "Everything Miia does is paid for in credits. You get some for free, and you can stay on the free plan for as long as you like. Plans and packs are bought inside the bot, under 💳 Subscription.",
+    "lede": "Almost everything Miia does is paid for in credits. You get some for free, and you can stay on the free plan for as long as you like. Plans and packs are bought inside the bot, under 💳 Subscription.",
     "jarsNote": "The jars are drawn to scale.",
     "perMonth": "a month",
     "plans": [
@@ -252,8 +292,12 @@
     "costsColumns": ["What you ask for", "Credits, about"],
     "costs": [
       ["A text reply", "a few hundred on the free plan, up to a few thousand on paid ones; more for long documents and videos, or when you ask it to think harder"],
+      ["A reminder", "free"],
+      ["A PDF file or a quiz", "about as much as a long answer"],
       ["A sticker", "40,000 to 45,000"],
       ["A picture", "56,000"],
+      ["A pack of 9 stickers", "60,000 to 77,000"],
+      ["A podcast", "18,000 a minute, plus the script, which costs about as much as a long reply"],
       ["A song", "100,000"],
       ["A 6-second clip", "190,000"]
     ],
@@ -268,7 +312,7 @@
     "items": [
       {
         "q": "What can't Miia do?",
-        "a": "It doesn't make GIFs or animated stickers, edit your video or audio files, set reminders, make Word, Excel or PowerPoint files, or download YouTube videos. And like any AI it gets things wrong sometimes, so check what matters."
+        "a": "It doesn't make GIFs or animated stickers, edit your video or audio files, speak in a particular person's voice, make Word, Excel or PowerPoint files, or download YouTube videos. And like any AI it gets things wrong sometimes, so check what matters."
       },
       {
         "q": "Is the free plan enough?",
@@ -276,7 +320,7 @@
       },
       {
         "q": "How do I cancel a plan?",
-        "a": "In the bot, open 👤 My Settings, then 💳 Subscription, and press 🛑 Deactivate. The plan works until the end of the period you've paid for, then you're back on the free one. Nothing more is charged."
+        "a": "In the bot, open 👤 My Settings, then 💳 Subscription, and press 🛑 Deactivate. Or just write to Miia that you want to cancel your subscription. The plan works until the end of the period you've paid for, then you're back on the free one. Nothing more is charged."
       },
       {
         "q": "Can I get a refund?",
@@ -348,8 +392,12 @@
           "title": "Files, songs, stickers and a circle in the right place",
           "body": "A big month. Everything below works in any chat with Miia.",
           "items": [
-            "PDF files with tables and charts, made from your conversation or your numbers.",
-            "Stickers from a description or a photo, added to your own sticker pack.",
+            "PDF files with tables and charts, made from your conversation or your numbers, and from links, documents, photos, YouTube videos and web searches.",
+            "Podcasts from a topic, a link or a document. You choose the voice, the tone and the style, with up to four voices.",
+            "Quizzes of up to 10 questions with explanations: on a subject, a document, a link or a video.",
+            "Reminders and scheduled messages: once, daily, weekly or monthly.",
+            "Stickers from a description or a photo, added to your own sticker pack. Or a whole pack: nine stickers of one character.",
+            "Your balance, plan and settings: just ask in your own words.",
             "Songs and instrumental tracks, from an idea or from your own lyrics. A finished song can be changed.",
             "Video clips in any chat: 6 seconds with sound, made from one picture.",
             "Ask where something is on a photo, and it comes back circled.",

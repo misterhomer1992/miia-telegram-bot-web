@@ -9,6 +9,7 @@ import { indexableTags } from "~/i18n/pageMeta";
 import { localeFromRouteId } from "~/i18n/route";
 import { Chats } from "~/sections/Chats/Chats";
 import { Closing } from "~/sections/Closing/Closing";
+import { Extras } from "~/sections/Extras/Extras";
 import { Footer } from "~/sections/Footer/Footer";
 import { Makes } from "~/sections/Makes/Makes";
 import { Nav } from "~/sections/Nav/Nav";
@@ -63,6 +64,7 @@ export default function Landing() {
         <Room />
         <Makes />
         <Spread />
+        <Extras />
         <Reads />
         <Chats />
         <Start />

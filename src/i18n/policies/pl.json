@@ -23,10 +23,11 @@
           "Aby odpowiadać i pamiętać rozmowę, przechowujemy:"
         ],
         "list": [
-          "Państwa identyfikator w Telegramie, nazwę użytkownika, imię i nazwisko, język oraz ustawienia bota;",
+          "Państwa identyfikator w Telegramie, nazwę użytkownika, imię i nazwisko, język oraz ustawienia bota, w tym strefę czasową, jeśli ją Państwo podali;",
           "tekst „About me” (o sobie), jeśli go Państwo wpiszą;",
-          "Państwa rozmowy: to, co Państwo piszą, tekst Państwa wiadomości głosowych, odpowiedzi Mii (w tym tekst plików PDF, które tworzy) oraz instrukcje utworzonych przez Państwa czatów. Starsze części długiej rozmowy zastępuje krótkie podsumowanie;",
+          "Państwa rozmowy: to, co Państwo piszą, tekst Państwa wiadomości głosowych, odpowiedzi Mii (w tym tekst plików PDF, quizów i podcastów, które tworzy) oraz instrukcje utworzonych przez Państwa czatów. Starsze części długiej rozmowy zastępuje krótkie podsumowanie;",
           "odnośniki do zdjęć i filmów z YouTube na czacie oraz opisy, na podstawie których Miia stworzyła obrazy, naklejki, klipy i piosenki;",
+          "ustawione przez Państwa przypomnienia i zaplanowane wiadomości: ich treść i harmonogram;",
           "dokumenty: nazwę i odnośnik do pliku. Mały dokument bot odczytuje z Telegrama za każdym razem, gdy jest potrzebny. Duży jest kopiowany do wyszukiwarki dokumentów Google i pozostaje tam, dopóki nie wyczyszczą Państwo czatu;",
           "zakres korzystania z bota: liczbę tekstów, obrazów, klipów i piosenek według dni i modeli AI oraz saldo kredytów."
         ]
@@ -78,14 +79,14 @@
         "heading": "Jak długo przechowujemy dane",
         "body": [
           "Rozmowy przechowujemy do czasu, aż je Państwo wyczyszczą lub poproszą nas o ich usunięcie. Profil, statystyki korzystania i zapisy płatności przechowujemy do czasu prośby o ich usunięcie, podobnie jak wiadomości e-mail. Dzienniki techniczne przechowujemy przez ograniczony czas, a potem są usuwane automatycznie.",
-          "Google przechowuje zapytania i wyniki dotyczące piosenek oraz odpowiedzi głosowych do 55 dni. Dzięki temu Miia może zmienić piosenkę, którą już stworzyła. Polar prowadzi własny rejestr Państwa zamówień zgodnie ze swoją polityką."
+          "Google przechowuje zapytania i wyniki dotyczące piosenek, podcastów i odpowiedzi głosowych do 55 dni. Dzięki temu Miia może zmienić piosenkę, którą już stworzyła. Polar prowadzi własny rejestr Państwa zamówień zgodnie ze swoją polityką."
         ]
       },
       {
         "id": "deletion",
         "heading": "Usuwanie danych",
         "body": [
-          "W bocie prosimy wysłać na czacie polecenie /clear. Usuwa ono z naszej bazy wiadomości, podsumowanie i załączniki tego czatu oraz kopie jego dokumentów w wyszukiwarce dokumentów Google. Polecenie działa na jeden czat. Wiadomości widoczne w Telegramie pozostają tam, dopóki nie usuną ich Państwo w samym Telegramie.",
+          "W bocie prosimy wysłać na czacie polecenie /clear. Usuwa ono z naszej bazy wiadomości, podsumowanie i załączniki tego czatu oraz kopie jego dokumentów w wyszukiwarce dokumentów Google. Polecenie działa na jeden czat. Nie usuwa przypomnień ani zaplanowanych wiadomości: do nich służy polecenie /schedules. Wiadomości widoczne w Telegramie pozostają tam, dopóki nie usuną ich Państwo w samym Telegramie.",
           "Aby usunąć utworzony przez Państwa czat, prosimy najpierw wysłać w nim /clear, a potem poprosić Miię o usunięcie czatu.",
           "Aby usunąć wszystko, co o Państwu przechowujemy, prosimy napisać na [marius.chik@icloud.com](mailto:marius.chik@icloud.com) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie i podać swoją nazwę użytkownika w Telegramie, abyśmy mogli znaleźć dane. Usuniemy je w ciągu 30 dni. Jeśli mają Państwo subskrypcję, prosimy najpierw ją anulować: usunięcie danych nie zatrzymuje płatności, a niewykorzystane kredyty również zostaną usunięte."
         ]
@@ -131,7 +132,7 @@
         "heading": "Czym jest Miia",
         "body": [
           "Miia to uniwersalny asystent AI działający w Telegramie: [@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot). Tworzy ją i prowadzi Marius Chik, niezależny programista.",
-          "Miia rozmawia tekstem i głosem, szuka informacji w internecie i odpowiada na pytania o zdjęcia, dokumenty, linki i filmy z YouTube, które Państwo przesyłają. Na prośbę tworzy i zmienia obrazy, zamienia obraz w 6-sekundowy klip z dźwiękiem oraz tworzy piosenki, naklejki i pliki PDF. Filmy z YouTube Miia odczytuje przez link, aby odpowiadać na pytania o nie; nie pobiera ich i nie wysyła Państwu plików wideo.",
+          "Miia rozmawia tekstem i głosem, szuka informacji w internecie i odpowiada na pytania o zdjęcia, dokumenty, linki i filmy z YouTube, które Państwo przesyłają. Na prośbę tworzy i zmienia obrazy, zamienia obraz w 6-sekundowy klip z dźwiękiem oraz tworzy piosenki, podcasty i inne nagrania tekstu, naklejki, quizy i pliki PDF. Wysyła też przypomnienia i zaplanowane wiadomości. Filmy z YouTube Miia odczytuje przez link, aby odpowiadać na pytania o nie; nie pobiera ich i nie wysyła Państwu plików wideo.",
           "Miia to narzędzie do codziennych spraw. Nie jest serwisem towarzyskim ani randkowym i nie zastępuje porady specjalisty."
         ]
       },

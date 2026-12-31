@@ -23,10 +23,11 @@
           "To answer you and remember the conversation, we store:"
         ],
         "list": [
-          "your Telegram user ID, username, first and last name, language and bot settings;",
+          "your Telegram user ID, username, first and last name, language and bot settings, including your time zone if you gave it;",
           "the \"About me\" text, if you write one;",
-          "your conversations: what you write, the text of your voice messages, Miia's replies (including the text of PDF files it makes) and the instructions of chats you create. Older parts of a long conversation are replaced by a short summary;",
+          "your conversations: what you write, the text of your voice messages, Miia's replies (including the text of PDF files, quizzes and podcasts it makes) and the instructions of chats you create. Older parts of a long conversation are replaced by a short summary;",
           "references to photos and YouTube videos in a chat, and the descriptions from which Miia made pictures, stickers, clips and songs;",
+          "reminders and scheduled messages you set: their text and schedule;",
           "documents: the name and a reference to the file. A small document is read from Telegram again when it is needed. A large one is copied to Google's document search and stays there until you clear the chat;",
           "how much you use: counts of text, pictures, clips and songs by day and by AI model, and your credit balance."
         ]
@@ -78,14 +79,14 @@
         "heading": "How long we keep it",
         "body": [
           "Conversations are kept until you clear them or ask us to delete them. Your profile, usage counts and payment records are kept until you ask us to delete them, and emails until you ask us to remove them. Technical logs are kept for a limited time and then deleted automatically.",
-          "Google keeps the requests and results for songs and voice replies for up to 55 days. This is what lets Miia change a song it has already made. Polar keeps its own records of your orders under its own policy."
+          "Google keeps the requests and results for songs, podcasts and voice replies for up to 55 days. This is what lets Miia change a song it has already made. Polar keeps its own records of your orders under its own policy."
         ]
       },
       {
         "id": "deletion",
         "heading": "Deleting your data",
         "body": [
-          "In the bot, send /clear in a chat. This deletes that chat's messages, summary and attachments from our database, and the copies of its documents in Google's document search. It works for one chat at a time. The messages you see in Telegram stay there until you delete them in Telegram.",
+          "In the bot, send /clear in a chat. This deletes that chat's messages, summary and attachments from our database, and the copies of its documents in Google's document search. It works for one chat at a time. It does not delete reminders and scheduled messages: use /schedules for those. The messages you see in Telegram stay there until you delete them in Telegram.",
           "To remove a chat you created, send /clear in it first and then ask Miia to delete the chat.",
           "To delete everything we hold about you, write to [marius.chik@icloud.com](mailto:marius.chik@icloud.com) or to [@mariuschik](https://t.me/mariuschik) on Telegram and give your Telegram username so that we can find your data. We will delete it within 30 days. If you have a subscription, cancel it first: deleting your data does not stop payments, and unused credits are deleted too."
         ]
@@ -131,7 +132,7 @@
         "heading": "What Miia is",
         "body": [
           "Miia is a general-purpose AI assistant that works inside Telegram: [@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot). It is made and run by Marius Chik, an independent developer.",
-          "Miia chats by text and voice, searches the web, and answers questions about photos, documents, links and YouTube videos you send. On request it makes and edits pictures, turns a picture into a 6-second clip with sound, and makes songs, stickers and PDF files. Miia reads YouTube videos by their link to answer questions about them; it does not download them or send you the video files.",
+          "Miia chats by text and voice, searches the web, and answers questions about photos, documents, links and YouTube videos you send. On request it makes and edits pictures, turns a picture into a 6-second clip with sound, and makes songs, podcasts and other recordings of a text, stickers, quizzes and PDF files. It also sends reminders and scheduled messages. Miia reads YouTube videos by their link to answer questions about them; it does not download them or send you the video files.",
           "Miia is a tool for everyday tasks. It is not a companionship or dating service and does not replace professional advice."
         ]
       },

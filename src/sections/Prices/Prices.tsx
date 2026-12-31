@@ -17,7 +17,7 @@ const PLAN_CREDITS: Record<string, number> = {
   intelligent: 4_000_000,
   pro: 8_400_000,
 };
-const PACK_CREDITS = 1_500_000;
+const PACK_CREDITS = 2_000_000;
 const VIDEO_PACK_CLIPS = [13, 34, 58];
 
 export function Prices() {

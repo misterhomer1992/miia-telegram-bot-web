@@ -9,6 +9,7 @@ import styles from "./Room.module.css";
 
 // The clickable area over each object, in percent of the picture: left, top, width, height.
 const SPOTS = [
+  { id: "podcast", box: [66.5, 36.7, 10.13, 20.64] },
   { id: "collar", box: [45.12, 56.19, 11.88, 27.52] },
   { id: "picture", box: [85.75, 18.58, 12.5, 18.35] },
   { id: "clip", box: [67.5, 63.3, 13.75, 18.35] },
@@ -110,7 +111,7 @@ export function Room() {
                 value={id}
                 aria-labelledby={`ask-${id}`}
                 aria-describedby={`answer-${id}`}
-                defaultChecked={id === "collar"}
+                defaultChecked={id === "podcast"}
               />,
               <label
                 key={`label-${id}`}

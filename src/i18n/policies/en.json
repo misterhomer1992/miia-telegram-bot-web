@@ -66,7 +66,7 @@
         "list": [
           "Telegram delivers your messages and stores your chats and files ([privacy policy](https://telegram.org/privacy)).",
           "Google hosts the bot, its database and this website, and provides Gemini and other models for chat, pictures, songs, speech, photos, documents, links and YouTube videos. It also provides Google Analytics on the website ([privacy policy](https://policies.google.com/privacy)).",
-          "OpenAI provides models for some chats and for small checks that work out what a message asks for ([privacy policy](https://openai.com/policies/privacy-policy/)).",
+          "OpenAI provides models for some chats and for small checks that work out what a message asks for. It also runs an automatic safety check on every request for a picture, a video clip or a song: it receives the text of the request and the photos the result is made from ([privacy policy](https://openai.com/policies/privacy-policy/)).",
           "xAI makes video clips: it receives the picture and the description of the motion. It may also answer in some older chats ([privacy policy](https://x.ai/legal/privacy-policy)).",
           "TypeSafe recognises commands in short messages: it receives the message and, for context, a few recent lines of the conversation ([privacy policy](https://typesafe.ai/legal/privacy-policy)).",
           "Polar ([privacy policy](https://polar.sh/legal/privacy-policy)) and Stripe ([privacy policy](https://stripe.com/privacy)) handle payments.",
@@ -189,7 +189,7 @@
         "id": "acceptable-use",
         "heading": "Acceptable use",
         "body": [
-          "The AI companies behind Miia can block unsafe requests, and a blocked request gets a notice instead of a result. Filters are not perfect, so these rules apply to everything you send and everything you make, whether or not a filter stops it.",
+          "The AI companies behind Miia can block unsafe requests, and a blocked request gets a notice instead of a result. Miia also checks every request for a picture, a video clip or a song automatically before making it, and refuses requests for adult content. Filters are not perfect, so these rules apply to everything you send and everything you make, whether or not a filter stops it.",
           "You must not use Miia to:"
         ],
         "list": [

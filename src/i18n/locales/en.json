@@ -235,8 +235,8 @@
     "extrasTitle": "Extra packs, paid once",
     "pack": {
       "name": "Credit pack",
-      "price": "$3",
-      "amount": "1,500,000 credits",
+      "price": "$5",
+      "amount": "2,000,000 credits",
       "body": "For subscribers, when a plan runs out early. These credits do carry over."
     },
     "video": {
@@ -280,7 +280,7 @@
       },
       {
         "q": "Can I get a refund?",
-        "a": "Usually not: the credits are added as soon as you pay, so purchases are generally final. If you were charged twice, or what you paid for never arrived, write to miia.bot@atomicmail.io and it will be put right.",
+        "a": "Usually not: the credits are added as soon as you pay, so purchases are generally final. If you were charged twice, or what you paid for never arrived, write to marius.chik@icloud.com and it will be put right.",
         "link": { "label": "Read about refunds", "to": "/refund" }
       },
       {
@@ -290,7 +290,7 @@
       },
       {
         "q": "Who makes Miia?",
-        "a": "Marius Chik, an independent developer. You can write to him at miia.bot@atomicmail.io. Miia isn't affiliated with Telegram, OpenAI, Google or xAI."
+        "a": "Marius Chik, an independent developer. You can write to him at marius.chik@icloud.com. Miia isn't affiliated with Telegram, OpenAI, Google or xAI."
       }
     ]
   },
@@ -320,7 +320,7 @@
     "contact": {
       "meta": {
         "title": "Contact | Miia",
-        "description": "Write to the person who makes Miia: miia.bot@atomicmail.io or @mariuschik in Telegram."
+        "description": "Write to the person who makes Miia: marius.chik@icloud.com or @mariuschik in Telegram."
       },
       "title": "Contact",
       "lede": "A question, a problem, a refund, or a request to delete your data: write, and you'll reach Marius, who makes Miia. The aim is to answer within two business days.",
@@ -378,7 +378,7 @@
     "question": "Where are my credits?",
     "answer": "In the bot, under 💳 Subscription.",
     "cta": "Open Miia in Telegram",
-    "help": "Nothing after a few minutes? Write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) with the email address from your receipt.",
+    "help": "Nothing after a few minutes? Write to [marius.chik@icloud.com](mailto:marius.chik@icloud.com) with the email address from your receipt.",
     "close": "You can close this tab.",
     "pictureAlt": "A full jar of credits on a shelf, circled in red."
   },

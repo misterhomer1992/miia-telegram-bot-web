@@ -3,14 +3,14 @@
     "title": "Privacy Policy",
     "metaDescription": "What the Miia Telegram bot and website collect, which companies process it, how long it is kept and how to have it deleted.",
     "lede": "What Miia stores about you, which companies see it, and how to have it deleted.",
-    "updated": "Last updated: December 27, 2026",
+    "updated": "Last updated: December 31, 2026",
     "sections": [
       {
         "id": "scope",
         "heading": "What this policy covers",
         "body": [
           "This policy explains what Miia collects when you use the Telegram bot ([@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot)) or this website, why, and how to have it deleted.",
-          "Miia is made and run by Marius Chik, an independent developer. For anything about your data, write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) or to [@mariuschik](https://t.me/mariuschik) on Telegram."
+          "Miia is made and run by Marius Chik, an independent developer. For anything about your data, write to [marius.chik@icloud.com](mailto:marius.chik@icloud.com) or to [@mariuschik](https://t.me/mariuschik) on Telegram."
         ]
       },
       {
@@ -70,7 +70,7 @@
           "xAI makes video clips: it receives the picture and the description of the motion. It may also answer in some older chats ([privacy policy](https://x.ai/legal/privacy-policy)).",
           "TypeSafe recognises commands in short messages: it receives the message and, for context, a few recent lines of the conversation ([privacy policy](https://typesafe.ai/legal/privacy-policy)).",
           "Polar ([privacy policy](https://polar.sh/legal/privacy-policy)) and Stripe ([privacy policy](https://stripe.com/privacy)) handle payments.",
-          "Atomic Mail hosts our support mailbox."
+          "Apple (iCloud Mail) hosts our support mailbox."
         ]
       },
       {
@@ -87,7 +87,7 @@
         "body": [
           "In the bot, send /clear in a chat. This deletes that chat's messages, summary and attachments from our database, and the copies of its documents in Google's document search. It works for one chat at a time. The messages you see in Telegram stay there until you delete them in Telegram.",
           "To remove a chat you created, send /clear in it first and then ask Miia to delete the chat.",
-          "To delete everything we hold about you, write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) or to [@mariuschik](https://t.me/mariuschik) on Telegram and give your Telegram username so that we can find your data. We will delete it within 30 days. If you have a subscription, cancel it first: deleting your data does not stop payments, and unused credits are deleted too."
+          "To delete everything we hold about you, write to [marius.chik@icloud.com](mailto:marius.chik@icloud.com) or to [@mariuschik](https://t.me/mariuschik) on Telegram and give your Telegram username so that we can find your data. We will delete it within 30 days. If you have a subscription, cancel it first: deleting your data does not stop payments, and unused credits are deleted too."
         ]
       },
       {
@@ -117,7 +117,7 @@
     "title": "Terms of Use",
     "metaDescription": "The rules for using Miia: credits, plans and packs, payments through Polar, acceptable use and the limits of AI output.",
     "lede": "The rules for using Miia, what the plans include and how payments work.",
-    "updated": "Last updated: December 27, 2026",
+    "updated": "Last updated: December 31, 2026",
     "sections": [
       {
         "id": "acceptance",
@@ -162,7 +162,7 @@
           "Basic: $5 a month, 2,000,000 credits a month.",
           "Intelligent: $8 a month, 4,000,000 credits a month.",
           "Pro: $14 a month, 8,400,000 credits a month.",
-          "Credit pack: $3 once, 1,500,000 credits. Only for subscribers.",
+          "Credit pack: $5 once, 2,000,000 credits. Only for subscribers.",
           "Video packs: 13 clips for $5, 34 clips for $12 or 58 clips for $20, paid once. For everyone, with or without a subscription."
         ]
       },
@@ -262,7 +262,7 @@
         "id": "contact",
         "heading": "Contact",
         "body": [
-          "Questions about these terms: [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) or [@mariuschik](https://t.me/mariuschik) on Telegram."
+          "Questions about these terms: [marius.chik@icloud.com](mailto:marius.chik@icloud.com) or [@mariuschik](https://t.me/mariuschik) on Telegram."
         ]
       }
     ]
@@ -271,7 +271,7 @@
     "title": "Refund Policy",
     "metaDescription": "How refunds work for Miia subscriptions, credit packs and video packs, how to cancel and how to ask for help with a payment.",
     "lede": "When a payment for Miia can be refunded, how to cancel, and how to ask for help.",
-    "updated": "Last updated: December 27, 2026",
+    "updated": "Last updated: December 31, 2026",
     "sections": [
       {
         "id": "digital-service",
@@ -331,7 +331,7 @@
         "id": "how-to-ask",
         "heading": "How to ask",
         "body": [
-          "Write to [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io). We aim to reply within two business days. Never send us your card number. Please include:"
+          "Write to [marius.chik@icloud.com](mailto:marius.chik@icloud.com). We aim to reply within two business days. Never send us your card number. Please include:"
         ],
         "list": [
           "your Telegram username;",

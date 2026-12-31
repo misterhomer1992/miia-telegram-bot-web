@@ -41,7 +41,7 @@ export function Footer() {
           <dl className={styles["foot-small"]}>
             <dt>{t("footer.supportLabel")}</dt>
             <dd>
-              <a href="mailto:miia.bot@atomicmail.io">miia.bot@atomicmail.io</a>{" "}
+              <a href="mailto:marius.chik@icloud.com">marius.chik@icloud.com</a>{" "}
               <a href="https://t.me/mariuschik" target="_blank" rel="noopener noreferrer">
                 @mariuschik
               </a>

@@ -66,7 +66,7 @@
         "list": [
           "Telegram dostarcza wiadomości i przechowuje Państwa czaty oraz pliki ([polityka prywatności](https://telegram.org/privacy)).",
           "Google hostuje bota, jego bazę danych i tę stronę oraz dostarcza Gemini i inne modele do czatu, obrazów, piosenek, mowy, zdjęć, dokumentów, linków i filmów z YouTube. Dostarcza też Google Analytics na tej stronie ([polityka prywatności](https://policies.google.com/privacy)).",
-          "OpenAI dostarcza modele do części czatów oraz do krótkich sprawdzeń, które ustalają, o co prosi wiadomość ([polityka prywatności](https://openai.com/policies/privacy-policy/)).",
+          "OpenAI dostarcza modele do części czatów oraz do krótkich sprawdzeń, które ustalają, o co prosi wiadomość. Wykonuje też automatyczne sprawdzenie bezpieczeństwa każdej prośby o obraz, klip wideo lub piosenkę: otrzymuje tekst prośby i zdjęcia, z których powstaje wynik ([polityka prywatności](https://openai.com/policies/privacy-policy/)).",
           "xAI tworzy klipy wideo: otrzymuje obraz i opis ruchu. Może też odpowiadać w niektórych starszych czatach ([polityka prywatności](https://x.ai/legal/privacy-policy)).",
           "TypeSafe rozpoznaje polecenia w krótkich wiadomościach: otrzymuje wiadomość i, dla kontekstu, kilka ostatnich fragmentów rozmowy ([polityka prywatności](https://typesafe.ai/legal/privacy-policy)).",
           "Polar ([polityka prywatności](https://polar.sh/legal/privacy-policy)) i Stripe ([polityka prywatności](https://stripe.com/privacy)) obsługują płatności.",
@@ -189,7 +189,7 @@
         "id": "acceptable-use",
         "heading": "Czego nie wolno robić",
         "body": [
-          "Firmy AI, z których modeli korzysta Miia, mogą blokować niebezpieczne prośby, a zamiast wyniku pojawia się wtedy informacja o odmowie. Filtry nie są doskonałe, dlatego te zasady obejmują wszystko, co Państwo wysyłają i tworzą, niezależnie od tego, czy filtr zadziałał.",
+          "Firmy AI, z których modeli korzysta Miia, mogą blokować niebezpieczne prośby, a zamiast wyniku pojawia się wtedy informacja o odmowie. Miia sprawdza też automatycznie każdą prośbę o obraz, klip wideo lub piosenkę, zanim ją wykona, i odrzuca prośby o treści dla dorosłych. Filtry nie są doskonałe, dlatego te zasady obejmują wszystko, co Państwo wysyłają i tworzą, niezależnie od tego, czy filtr zadziałał.",
           "Mii nie wolno używać do tego, aby:"
         ],
         "list": [

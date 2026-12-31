@@ -235,8 +235,8 @@
     "extrasTitle": "Pakiety jednorazowe",
     "pack": {
       "name": "Pakiet kredytów",
-      "price": "$3",
-      "amount": "1 500 000 kredytów",
+      "price": "$5",
+      "amount": "2 000 000 kredytów",
       "body": "Dla subskrybentów, gdy plan skończy się wcześniej. Te kredyty przechodzą dalej."
     },
     "video": {
@@ -280,7 +280,7 @@
       },
       {
         "q": "Czy mogę dostać zwrot pieniędzy?",
-        "a": "Zwykle nie: kredyty trafiają do Ciebie od razu po płatności, więc zakupy są co do zasady ostateczne. Jeśli opłata została pobrana dwa razy albo zakup nie dotarł, napisz na miia.bot@atomicmail.io, a zostanie to naprawione.",
+        "a": "Zwykle nie: kredyty trafiają do Ciebie od razu po płatności, więc zakupy są co do zasady ostateczne. Jeśli opłata została pobrana dwa razy albo zakup nie dotarł, napisz na marius.chik@icloud.com, a zostanie to naprawione.",
         "link": { "label": "Zasady zwrotów", "to": "/refund" }
       },
       {
@@ -290,7 +290,7 @@
       },
       {
         "q": "Kto robi Miię?",
-        "a": "Marius Chik, niezależny programista. Możesz do niego napisać na miia.bot@atomicmail.io. Miia nie jest powiązana z Telegramem, OpenAI, Google ani xAI."
+        "a": "Marius Chik, niezależny programista. Możesz do niego napisać na marius.chik@icloud.com. Miia nie jest powiązana z Telegramem, OpenAI, Google ani xAI."
       }
     ]
   },
@@ -320,7 +320,7 @@
     "contact": {
       "meta": {
         "title": "Kontakt | Miia",
-        "description": "Napisz do osoby, która tworzy Miię: miia.bot@atomicmail.io albo @mariuschik w Telegramie."
+        "description": "Napisz do osoby, która tworzy Miię: marius.chik@icloud.com albo @mariuschik w Telegramie."
       },
       "title": "Kontakt",
       "lede": "Pytanie, problem, zwrot albo prośba o usunięcie danych: napisz, odpowie Marius, który tworzy Miię. Staramy się odpowiadać w ciągu dwóch dni roboczych.",
@@ -378,7 +378,7 @@
     "question": "Gdzie są moje kredyty?",
     "answer": "W bocie, w sekcji 💳 Subscription.",
     "cta": "Otwórz Miię w Telegramie",
-    "help": "Po kilku minutach nadal nic? Napisz na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) i podaj e-mail z rachunku.",
+    "help": "Po kilku minutach nadal nic? Napisz na [marius.chik@icloud.com](mailto:marius.chik@icloud.com) i podaj e-mail z rachunku.",
     "close": "Tę kartę możesz zamknąć.",
     "pictureAlt": "Pełny słoik kredytów na półce, zakreślony na czerwono."
   },

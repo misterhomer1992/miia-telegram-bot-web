@@ -3,14 +3,14 @@
     "title": "Polityka prywatności",
     "metaDescription": "Jakie dane zbierają bot Miia w Telegramie i ta strona, które firmy je przetwarzają, jak długo je przechowujemy i jak je usunąć.",
     "lede": "Co Miia o Państwu przechowuje, które firmy to widzą i jak doprowadzić do usunięcia danych.",
-    "updated": "Ostatnia aktualizacja: 27 grudnia 2026 r.",
+    "updated": "Ostatnia aktualizacja: 31 grudnia 2026 r.",
     "sections": [
       {
         "id": "scope",
         "heading": "Czego dotyczy ta polityka",
         "body": [
           "Ta polityka wyjaśnia, jakie dane Miia zbiera, gdy korzystają Państwo z bota w Telegramie ([@miia_ai_assistant_bot](https://t.me/miia_ai_assistant_bot)) lub z tej strony, w jakim celu i jak doprowadzić do ich usunięcia.",
-          "Miię tworzy i prowadzi Marius Chik, niezależny programista. We wszystkich sprawach dotyczących Państwa danych prosimy pisać na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie."
+          "Miię tworzy i prowadzi Marius Chik, niezależny programista. We wszystkich sprawach dotyczących Państwa danych prosimy pisać na [marius.chik@icloud.com](mailto:marius.chik@icloud.com) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie."
         ]
       },
       {
@@ -70,7 +70,7 @@
           "xAI tworzy klipy wideo: otrzymuje obraz i opis ruchu. Może też odpowiadać w niektórych starszych czatach ([polityka prywatności](https://x.ai/legal/privacy-policy)).",
           "TypeSafe rozpoznaje polecenia w krótkich wiadomościach: otrzymuje wiadomość i, dla kontekstu, kilka ostatnich fragmentów rozmowy ([polityka prywatności](https://typesafe.ai/legal/privacy-policy)).",
           "Polar ([polityka prywatności](https://polar.sh/legal/privacy-policy)) i Stripe ([polityka prywatności](https://stripe.com/privacy)) obsługują płatności.",
-          "Atomic Mail obsługuje naszą skrzynkę pomocy."
+          "Apple (iCloud Mail) obsługuje naszą skrzynkę pomocy."
         ]
       },
       {
@@ -87,7 +87,7 @@
         "body": [
           "W bocie prosimy wysłać na czacie polecenie /clear. Usuwa ono z naszej bazy wiadomości, podsumowanie i załączniki tego czatu oraz kopie jego dokumentów w wyszukiwarce dokumentów Google. Polecenie działa na jeden czat. Wiadomości widoczne w Telegramie pozostają tam, dopóki nie usuną ich Państwo w samym Telegramie.",
           "Aby usunąć utworzony przez Państwa czat, prosimy najpierw wysłać w nim /clear, a potem poprosić Miię o usunięcie czatu.",
-          "Aby usunąć wszystko, co o Państwu przechowujemy, prosimy napisać na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie i podać swoją nazwę użytkownika w Telegramie, abyśmy mogli znaleźć dane. Usuniemy je w ciągu 30 dni. Jeśli mają Państwo subskrypcję, prosimy najpierw ją anulować: usunięcie danych nie zatrzymuje płatności, a niewykorzystane kredyty również zostaną usunięte."
+          "Aby usunąć wszystko, co o Państwu przechowujemy, prosimy napisać na [marius.chik@icloud.com](mailto:marius.chik@icloud.com) lub do [@mariuschik](https://t.me/mariuschik) w Telegramie i podać swoją nazwę użytkownika w Telegramie, abyśmy mogli znaleźć dane. Usuniemy je w ciągu 30 dni. Jeśli mają Państwo subskrypcję, prosimy najpierw ją anulować: usunięcie danych nie zatrzymuje płatności, a niewykorzystane kredyty również zostaną usunięte."
         ]
       },
       {
@@ -117,7 +117,7 @@
     "title": "Warunki użytkowania",
     "metaDescription": "Zasady korzystania z Mii: kredyty, plany i pakiety, płatności przez Polar, dozwolone użycie i ograniczenia wyników AI.",
     "lede": "Zasady korzystania z Mii, zawartość planów i sposób działania płatności.",
-    "updated": "Ostatnia aktualizacja: 27 grudnia 2026 r.",
+    "updated": "Ostatnia aktualizacja: 31 grudnia 2026 r.",
     "sections": [
       {
         "id": "acceptance",
@@ -162,7 +162,7 @@
           "Basic: $5 miesięcznie, 2 000 000 kredytów miesięcznie.",
           "Intelligent: $8 miesięcznie, 4 000 000 kredytów miesięcznie.",
           "Pro: $14 miesięcznie, 8 400 000 kredytów miesięcznie.",
-          "Pakiet kredytów: $3 jednorazowo, 1 500 000 kredytów. Tylko dla subskrybentów.",
+          "Pakiet kredytów: $5 jednorazowo, 2 000 000 kredytów. Tylko dla subskrybentów.",
           "Pakiety wideo: 13 klipów za $5, 34 klipy za $12 lub 58 klipów za $20, płatność jednorazowa. Dla wszystkich, z subskrypcją lub bez niej."
         ]
       },
@@ -262,7 +262,7 @@
         "id": "contact",
         "heading": "Kontakt",
         "body": [
-          "Pytania dotyczące tych warunków: [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io) lub [@mariuschik](https://t.me/mariuschik) w Telegramie."
+          "Pytania dotyczące tych warunków: [marius.chik@icloud.com](mailto:marius.chik@icloud.com) lub [@mariuschik](https://t.me/mariuschik) w Telegramie."
         ]
       }
     ]
@@ -271,7 +271,7 @@
     "title": "Polityka zwrotów",
     "metaDescription": "Jak działają zwroty za subskrypcje, pakiety kredytów i pakiety wideo Mii, jak anulować subskrypcję i gdzie zgłosić problem z płatnością.",
     "lede": "Kiedy można zwrócić płatność za Miię, jak anulować subskrypcję i jak poprosić o pomoc.",
-    "updated": "Ostatnia aktualizacja: 27 grudnia 2026 r.",
+    "updated": "Ostatnia aktualizacja: 31 grudnia 2026 r.",
     "sections": [
       {
         "id": "digital-service",
@@ -331,7 +331,7 @@
         "id": "how-to-ask",
         "heading": "Jak się zgłosić",
         "body": [
-          "Prosimy napisać na [miia.bot@atomicmail.io](mailto:miia.bot@atomicmail.io). Staramy się odpowiadać w ciągu dwóch dni roboczych. Prosimy nigdy nie wysyłać nam numeru karty. W wiadomości prosimy podać:"
+          "Prosimy napisać na [marius.chik@icloud.com](mailto:marius.chik@icloud.com). Staramy się odpowiadać w ciągu dwóch dni roboczych. Prosimy nigdy nie wysyłać nam numeru karty. W wiadomości prosimy podać:"
         ],
         "list": [
           "swoją nazwę użytkownika w Telegramie;",

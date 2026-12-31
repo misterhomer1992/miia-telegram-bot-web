@@ -9,7 +9,7 @@ import styles from "./contact.module.css";
 
 export const meta = pageMeta("contact");
 
-const CONTACT_EMAIL = "miia.bot@atomicmail.io";
+const CONTACT_EMAIL = "marius.chik@icloud.com";
 
 export default function Contact() {
   setupI18n(useRouteLocale());

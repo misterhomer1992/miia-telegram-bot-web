@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Miia, asystentka AI w Telegramie",
-    "description": "Pisz do Mii w Telegramie zwykłymi słowami. Odpowiada na pytania, rysuje obrazki, pisze piosenki, robi krótkie klipy, naklejki i pliki PDF. Start za darmo, plany od $5 miesięcznie."
+    "description": "Pisz do Mii w Telegramie zwykłymi słowami. Odpowiada na pytania, rysuje obrazki, pisze piosenki, nagrywa podcasty, robi krótkie klipy, naklejki, pliki PDF i quizy, przypomina o sprawach. Start za darmo, plany od $5 miesięcznie."
   },
   "nav": {
     "label": "Menu główne",
@@ -21,14 +21,18 @@
   },
   "hero": {
     "title": "Miia to asystentka AI w Twoim Telegramie",
-    "lede": "Napisz albo powiedz, czego potrzebujesz, tak jak do człowieka. Miia odpowiada na pytania, rysuje obrazki, pisze piosenki, robi naklejki i pliki PDF, a do tego czyta to, co jej wyślesz.",
+    "lede": "Napisz albo powiedz, czego potrzebujesz, tak jak do człowieka. Miia odpowiada na pytania, rysuje obrazki, pisze piosenki, nagrywa podcasty, robi naklejki i pliki PDF, a do tego czyta to, co jej wyślesz.",
     "cta": "Otwórz Miię w Telegramie",
     "note": "Zaczynasz za darmo i bez rejestracji: uruchom bota i pisz.",
-    "picture": "Rysunek salonu: komoda z gramofonem i papugą, pies w niebieskim fotelu, lampa stojąca, okno, telewizor i lodówka.",
+    "picture": "Rysunek salonu: komoda z gramofonem i papugą, pies w niebieskim fotelu, lampa stojąca, okno z radiem na parapecie, telewizor i lodówka.",
     "find": {
       "intro": "Miia zakreśla rzeczy na Twoich zdjęciach. Spróbuj na tym obrazku:",
       "legend": "Gdzie jest…",
       "items": {
+        "podcast": {
+          "ask": "podcast?",
+          "answer": "W radiu na parapecie. Podaj Mii temat, artykuł albo dokument i powiedz, jaki ma być głos, intonacja i styl. Głos może być jeden albo kilka, do czterech."
+        },
         "collar": {
           "ask": "obroża psa?",
           "answer": "Na psie, w niebieskim fotelu. Wyślij Mii dowolne zdjęcie i zapytaj, gdzie coś jest: wróci z zakreślonym miejscem."
@@ -92,8 +96,8 @@
       "alt": "Latarnia morska jako naklejka z grubą białą obwódką.",
       "button": { "icon": "🗑️", "label": "Remove" },
       "title": "Naklejka",
-      "body": "Wycięta i dodana do Twojego zestawu. Możesz ją wysłać każdemu w Telegramie.",
-      "cost": "Około 40 000-45 000 kredytów"
+      "body": "Wycięta i dodana do Twojego zestawu. Możesz ją wysłać każdemu w Telegramie. A gdy poprosisz o paczkę naklejek, dostaniesz dziewięć naklejek z jednym bohaterem w osobnym zestawie.",
+      "cost": "Około 40 000-45 000 kredytów, paczka 60 000-77 000"
     }
   },
   "song": {
@@ -115,7 +119,7 @@
   },
   "pdf": {
     "title": "PDF z Twoimi liczbami",
-    "body": "Podaj Mii liczby albo poproś, żeby zapisała to, o czym właśnie rozmawialiście. Dostaniesz plik A4 z tekstem, tabelami i wykresami.",
+    "body": "Podaj Mii liczby albo poproś, żeby zapisała to, o czym właśnie rozmawialiście. Plik może też powstać z linku, dokumentu, zdjęcia, filmu z YouTube albo wyszukiwania w internecie. Dostaniesz A4 z tekstem, tabelami i wykresami, a jeśli poprosisz, to i z obrazkami.",
     "ask": "wykres kołowy: czynsz 500, jedzenie 300, rozrywka 120",
     "alt": "Strona pliku PDF: wykres kołowy i tabela miesięcznego budżetu.",
     "file": "Budżet miesięczny.pdf",
@@ -128,6 +132,42 @@
     ],
     "total": ["Razem", "920", "100%"],
     "cost": "Kosztuje mniej więcej tyle, co długa odpowiedź"
+  },
+  "extras": {
+    "title": "Opowie, przepyta i przypomni",
+    "podcast": {
+      "ask": "zrób podcast z tego artykułu: spokojna prowadząca i zdenerwowany prowadzący",
+      "track": "Dlaczego pijemy kawę",
+      "length": "4:10, dwa głosy",
+      "change": "a teraz niech oboje mówią wesoło",
+      "changeNote": "Przyjdzie nowe nagranie, już wesołe.",
+      "title": "Podcast",
+      "body": "Z tematu, artykułu, dokumentu, filmu z YouTube albo Waszej rozmowy. Możesz też poprosić o samo przeczytanie tekstu na głos: jednym głosem albo z podziałem na role, do czterech głosów.",
+      "cost": "Około 18 000 kredytów za minutę, plus scenariusz w cenie długiej odpowiedzi"
+    },
+    "quiz": {
+      "ask": "quiz o stolicach świata, 5 pytań",
+      "question": "1/5. Co jest stolicą Australii?",
+      "options": [
+        "Sydney",
+        "Canberra",
+        "Melbourne"
+      ],
+      "why": "Canberrę zbudowano, żeby nie wybierać między Sydney a Melbourne.",
+      "title": "Quiz",
+      "body": "Na dowolny temat, a także z dokumentu, zdjęcia, linku, filmu z YouTube albo Waszej rozmowy. Do 10 pytań, każde z wyjaśnieniem.",
+      "cost": "Kosztuje mniej więcej tyle, co długa odpowiedź"
+    },
+    "reminder": {
+      "ask": "przypomnij mi jutro o 9, żeby zadzwonić do mamy",
+      "reply": "Reminder",
+      "text": "Zadzwonić do mamy",
+      "repeat": "codziennie o 8 rano wysyłaj mi wiadomości o AI",
+      "repeatNote": "Co rano Miia napisze świeży przegląd.",
+      "title": "Przypomnienie",
+      "body": "Raz, codziennie, w wybrane dni tygodnia albo raz w miesiącu. Jednocześnie możesz mieć do 5 zaplanowanych wiadomości, a w płatnym planie do 20.",
+      "cost": "Przypomnienia są bezpłatne. Teksty, które Miia za każdym razem pisze od nowa, kosztują kredyty: cenę widać przed potwierdzeniem."
+    }
   },
   "reads": {
     "title": "Wyślij to, co masz",
@@ -197,7 +237,7 @@
   },
   "pricing": {
     "title": "Ile to kosztuje",
-    "lede": "Za wszystko, co robi Miia, płaci się kredytami. Część dostajesz za darmo i możesz zostać przy planie darmowym tak długo, jak chcesz. Plany i pakiety kupuje się w samym bocie, w sekcji 💳 Subscription.",
+    "lede": "Prawie za wszystko, co robi Miia, płaci się kredytami. Część dostajesz za darmo i możesz zostać przy planie darmowym tak długo, jak chcesz. Plany i pakiety kupuje się w samym bocie, w sekcji 💳 Subscription.",
     "jarsNote": "Słoiki są narysowane w skali.",
     "perMonth": "miesięcznie",
     "plans": [
@@ -252,8 +292,12 @@
     "costsColumns": ["O co prosisz", "Kredytów, około"],
     "costs": [
       ["Odpowiedź tekstowa", "kilkaset w planie darmowym, do kilku tysięcy w płatnym; więcej przy długich dokumentach i filmach albo gdy poprosisz, żeby pomyślała dokładniej"],
+      ["Przypomnienie", "bezpłatnie"],
+      ["Plik PDF albo quiz", "mniej więcej tyle, co długa odpowiedź"],
       ["Naklejka", "40 000-45 000"],
       ["Obrazek", "56 000"],
+      ["Paczka 9 naklejek", "60 000-77 000"],
+      ["Podcast", "18 000 za minutę plus scenariusz, który kosztuje mniej więcej tyle, co długa odpowiedź"],
       ["Piosenka", "100 000"],
       ["Klip, 6 sekund", "190 000"]
     ],
@@ -268,7 +312,7 @@
     "items": [
       {
         "q": "Czego Miia nie potrafi?",
-        "a": "Nie robi GIF-ów ani animowanych naklejek, nie edytuje Twoich plików wideo i audio, nie ustawia przypomnień, nie tworzy plików Word, Excel ani PowerPoint i nie pobiera filmów z YouTube. I jak każda AI czasem się myli, więc ważne rzeczy sprawdzaj."
+        "a": "Nie robi GIF-ów ani animowanych naklejek, nie edytuje Twoich plików wideo i audio, nie mówi głosem konkretnej osoby, nie tworzy plików Word, Excel ani PowerPoint i nie pobiera filmów z YouTube. I jak każda AI czasem się myli, więc ważne rzeczy sprawdzaj."
       },
       {
         "q": "Czy plan darmowy wystarczy?",
@@ -276,7 +320,7 @@
       },
       {
         "q": "Jak anulować plan?",
-        "a": "W bocie otwórz 👤 My Settings, potem 💳 Subscription i naciśnij 🛑 Deactivate. Plan działa do końca opłaconego okresu, a potem wracasz na darmowy. Nic więcej nie zostanie pobrane."
+        "a": "W bocie otwórz 👤 My Settings, potem 💳 Subscription i naciśnij 🛑 Deactivate. Albo po prostu napisz do Mii, że chcesz anulować subskrypcję. Plan działa do końca opłaconego okresu, a potem wracasz na darmowy. Nic więcej nie zostanie pobrane."
       },
       {
         "q": "Czy mogę dostać zwrot pieniędzy?",
@@ -348,8 +392,12 @@
           "title": "Pliki, piosenki, naklejki i kółko we właściwym miejscu",
           "body": "Duży miesiąc. Wszystko poniżej działa w każdym czacie z Miią.",
           "items": [
-            "Pliki PDF z tabelami i wykresami, z Twojej rozmowy albo Twoich liczb.",
-            "Naklejki z opisu lub zdjęcia, dodawane do Twojego własnego zestawu.",
+            "Pliki PDF z tabelami i wykresami, z Twojej rozmowy albo Twoich liczb, a także z linków, dokumentów, zdjęć, filmów z YouTube i wyszukiwania w internecie.",
+            "Podcasty z tematu, linku albo dokumentu. Głos, intonację i styl wybierasz Ty, a głosów może być do czterech.",
+            "Quizy do 10 pytań z wyjaśnieniami: na temat, z dokumentu, linku albo filmu.",
+            "Przypomnienia i zaplanowane wiadomości: raz, codziennie, co tydzień albo co miesiąc.",
+            "Naklejki z opisu lub zdjęcia, dodawane do Twojego własnego zestawu. Albo cała paczka: dziewięć naklejek z jednym bohaterem.",
+            "Saldo, plan i ustawienia: po prostu zapytaj własnymi słowami.",
             "Piosenki i muzyka instrumentalna, z pomysłu albo z własnego tekstu. Gotową piosenkę można zmienić.",
             "Klipy wideo w każdym czacie: 6 sekund z dźwiękiem, z jednego obrazka.",
             "Zapytaj, gdzie coś jest na zdjęciu, a wróci zakreślone.",

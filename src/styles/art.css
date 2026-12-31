@@ -21,6 +21,7 @@
 
 .scene-art .ring{visibility:hidden}
 .scene-art .ring path{stroke-dasharray:1;stroke-dashoffset:1}
+.find:has(#find-podcast:checked) .ring-podcast{visibility:visible}
 .find:has(#find-collar:checked) .ring-collar{visibility:visible}
 .find:has(#find-picture:checked) .ring-picture{visibility:visible}
 .find:has(#find-clip:checked) .ring-clip{visibility:visible}
@@ -29,6 +30,7 @@
 .find:has(#find-chart:checked) .ring-chart{visibility:visible}
 .find:has(#find-voice:checked) .ring-voice{visibility:visible}
 .find:has(#find-book:checked) .ring-book{visibility:visible}
+.find:has(#find-podcast:checked) .ring-podcast path,
 .find:has(#find-collar:checked) .ring-collar path,
 .find:has(#find-picture:checked) .ring-picture path,
 .find:has(#find-clip:checked) .ring-clip path,
@@ -37,6 +39,7 @@
 .find:has(#find-chart:checked) .ring-chart path,
 .find:has(#find-voice:checked) .ring-voice path,
 .find:has(#find-book:checked) .ring-book path{animation:draw .7s var(--ease) .1s forwards}
+.find:has(#find-podcast:checked) .answer-podcast,
 .find:has(#find-collar:checked) .answer-collar,
 .find:has(#find-picture:checked) .answer-picture,
 .find:has(#find-clip:checked) .answer-clip,
@@ -45,7 +48,7 @@
 .find:has(#find-chart:checked) .answer-chart,
 .find:has(#find-voice:checked) .answer-voice,
 .find:has(#find-book:checked) .answer-book{visibility:visible}
-.find:has(#find-clip:checked) .obj-clip,.find:has(#find-song:checked) .obj-song{--play:running}
+.find:has(#find-clip:checked) .obj-clip,.find:has(#find-song:checked) .obj-song,.find:has(#find-podcast:checked) .obj-podcast{--play:running}
 
 .beam{opacity:.5;transform-origin:201px 63px;animation:beam 3s ease-in-out;animation-iteration-count:var(--loops,infinite);animation-play-state:var(--play,paused)}
 .beam-r{animation-delay:-1.500s}

@@ -4,7 +4,7 @@ The website of [Miia](https://t.me/miia_ai_assistant_bot), an AI helper in Teleg
 
 ## Pages
 
-- Start page, top to bottom: `Nav`, `Room`, `Makes`, `Spread`, `Reads`, `Chats`, `Start`, `Prices`, `Questions`, `Closing`, `Footer` (all in `src/sections/`).
+- Start page, top to bottom: `Nav`, `Room`, `Makes`, `Spread`, `Extras`, `Reads`, `Chats`, `Start`, `Prices`, `Questions`, `Closing`, `Footer` (all in `src/sections/`).
 - `/privacy`, `/terms`, `/refund`: `PolicyPage`, text in `src/i18n/policies/`.
 - `/contact`, `/changelog`: `src/routes/`, on `PageLayout`.
 - `/success-url`: `PaymentSuccess`; `noindex`, no analytics.
